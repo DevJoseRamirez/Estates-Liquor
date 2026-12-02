@@ -369,7 +369,7 @@
           "settings": {
             "collection": "bourbon",
             "label": "Bourbon",
-            "link": "",
+            "link": "https://estatesliquor.com/collections/bourbon?filter.v.availability=1",
             "featured": false
           }
         },
@@ -378,7 +378,7 @@
           "settings": {
             "collection": "scotch",
             "label": "Scotch",
-            "link": "",
+            "link": "https://estatesliquor.com/collections/scotch-100-up?filter.v.availability=1",
             "featured": false
           }
         },
@@ -477,7 +477,7 @@
             "overlay_style": "gradient",
             "overlay_opacity": 80,
             "overlay_reach": 20,
-            "eyebrow": "Black Friday Sale",
+            "eyebrow": "Featured Best Sellers",
             "heading": "<p>Rare & Allocated<br/><em>Now for Less</em></p>",
             "heading_size": "medium",
             "text": "<p>Our best sellers usually go the same week they land.</p>",
@@ -530,6 +530,7 @@
         },
         "cwc_promo_hero_p3": {
           "type": "panel",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Mask_group-2.png",
             "image_mobile": "shopify://shop_images/Mask_group-2_1.png",
@@ -645,7 +646,7 @@
           "settings": {
             "title": "Shop Bourbon",
             "collection": "bourbon",
-            "link": "",
+            "link": "https://estatesliquor.com/collections/bourbon?filter.v.availability=1",
             "image": "shopify://shop_images/Bourbon.png",
             "card_bg": ""
           }
@@ -655,7 +656,7 @@
           "settings": {
             "title": "Shop Scotch",
             "collection": "scotch-100-up",
-            "link": "",
+            "link": "https://estatesliquor.com/collections/scotch-100-up?filter.v.availability=1",
             "image": "shopify://shop_images/Scotch.png",
             "card_bg": ""
           }

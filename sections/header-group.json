@@ -16,17 +16,17 @@
       "blocks": {
         "announcement_bf": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
-            "text": "<p>🎉 <strong>Black Friday:</strong> BF25 = $25 off $250+ | BF60 = $60 off $600+ | BF120 = $120 off $1,200+ | Ends Cyber Monday 11/30&nbsp;</p>",
+            "text": "<p>🎉 <strong>Cyber Monday:</strong> BF25 = $25 off $250+ | BF60 = $60 off $600+ | BF120 = $120 off $1,200+ | Ends Tonight&nbsp;</p>",
             "text_mobile": "",
             "link": "https://estatesliquor.com/discount/BF25?redirect=/collections/all"
           }
         },
         "announcement_rare": {
           "type": "announcement",
-          "disabled": true,
           "settings": {
-            "text": "<p><strong>Rare &amp; Allocated:</strong> Now for less</p>",
+            "text": "<p>Use Code WELCOME15 for $15 Off your first order of $150+</p>",
             "text_mobile": "",
             "link": "shopify://collections/featured-best-sellers"
           }

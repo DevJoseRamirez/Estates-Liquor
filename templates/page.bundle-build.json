@@ -11,11 +11,11 @@
   "sections": {
     "main": {
       "type": "template--page",
+      "disabled": true,
       "settings": {
         "page_title_enabled": true,
         "page_width": "narrow"
-      },
-      "disabled": true
+      }
     },
     "bab_hero": {
       "type": "CWC_bab_hero",
@@ -47,9 +47,20 @@
         "step_2",
         "step_3"
       ],
+      "disabled": true,
       "settings": {
+        "eyebrow": "Build-a-Box",
         "heading": "<p>Build your box. <em>Save up to $120.</em></p>",
-        "subtext": "<p>Pick 3 or more bottles from the shelf below. Reach $250, $600 or $1,200 and take $25, $60 or $120 off your box.</p>"
+        "subtext": "<p>Pick 3 or more bottles from the shelf below. Reach $250, $600 or $1,200 and take $25, $60 or $120 off your box.</p>",
+        "bg_color": "#13241c",
+        "text_color": "#ffffff",
+        "bold_color": "#c49340",
+        "eyebrow_color": "#c49340",
+        "subtext_color": "#cfc8c1",
+        "step_number_color": "#e9a23b",
+        "border_color": "#4a3e37",
+        "padding_top": 80,
+        "padding_bottom": 80
       }
     },
     "bab_builder": {
@@ -57,26 +68,38 @@
       "blocks": {
         "tier_1": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "threshold": 250,
             "reward_type": "amount_off",
-            "reward_value": 25
+            "reward_product": "",
+            "reward_price": 1,
+            "reward_value": 25,
+            "reward_label": ""
           }
         },
         "tier_2": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "threshold": 600,
             "reward_type": "amount_off",
-            "reward_value": 60
+            "reward_product": "",
+            "reward_price": 1,
+            "reward_value": 60,
+            "reward_label": ""
           }
         },
         "tier_3": {
           "type": "tier",
+          "disabled": true,
           "settings": {
             "threshold": 1200,
             "reward_type": "amount_off",
-            "reward_value": 120
+            "reward_product": "",
+            "reward_price": 1,
+            "reward_value": 120,
+            "reward_label": ""
           }
         },
         "tab_1": {
@@ -126,10 +149,82 @@
         "tab_5"
       ],
       "settings": {
-        "min_bottles": 3,
         "show_tiers": false,
+        "eyebrow": "The rewards",
+        "heading": "<p>One box, <em>three tiers.</em></p>",
+        "subtext": "<p>Your highest tier wins. The reward bottle ships in the same box.</p>",
+        "offer_enabled": true,
+        "offer_end_date": "",
+        "off_heading": "<p>The box is <em>restocking.</em></p>",
+        "off_text": "<p>Build-a-Box isn't running right now. Check back soon for the next offer.</p>",
+        "min_bottles": 3,
         "show_all_tab": true,
-        "exclude_tags": ""
+        "exclude_tags": "",
+        "exclude_collection": "",
+        "all_tab_label": "All",
+        "search_placeholder": "Search this offer",
+        "results_text": "[count] bottles in this offer",
+        "results_text_one": "1 bottle in this offer",
+        "empty_search_text": "No bottles in this offer match.",
+        "clear_search_label": "Clear search",
+        "load_more_label": "Load more bottles",
+        "load_more_tab_label": "Load more [tab]",
+        "loading_label": "Loading…",
+        "search_more_text": "Searching the bottles loaded so far.",
+        "sold_out_mode": "hide",
+        "sold_out_label": "Sold out",
+        "low_stock_threshold": 5,
+        "add_label": "Add to box",
+        "in_box_qty_label": "[qty] in box",
+        "in_box_label": "In your box",
+        "tier_next_text": "Next",
+        "tier_to_go_text": "[amount] to go",
+        "tier_active_text": "In your box",
+        "tier_upgraded_text": "Upgraded",
+        "tier_locked_text": "Locked",
+        "free_text": "Free",
+        "box_title": "Your box",
+        "empty_box_text": "Your box is empty. Add bottles from the shelf.",
+        "reward_line_label": "Box reward · [tier] tier",
+        "total_label": "Box total",
+        "est_total_label": "Est. box total",
+        "button_empty_label": "Add [min] bottles to start",
+        "button_few_label": "Add [remaining] more [bottles]",
+        "button_active_label": "Add box to cart · [total]",
+        "button_adding_label": "Adding…",
+        "add_error_text": "Something went wrong adding your box. Please try again.",
+        "only_left_text": "Only [qty] left",
+        "view_box_label": "View box",
+        "keep_shopping_label": "Keep shopping",
+        "bottles_in_box_label": "[count] [bottles] in box",
+        "box_note": "Have a code? Don't forget to enter it at checkout.",
+        "status_empty_bold": "Start your box",
+        "status_empty_sub": "Add [min] or more bottles to unlock rewards.",
+        "status_few_bold": "Add [remaining] more [bottles]",
+        "status_few_sub": "Boxes start at [min] bottles.",
+        "status_under_bold": "[amount] to go",
+        "status_under_sub": "Unlock [reward] [reward_price].",
+        "status_reached_bold": "[reward] added [reward_price]",
+        "status_reached_sub": "[amount] more upgrades it to [next_reward].",
+        "status_top_bold": "Top reward unlocked",
+        "status_top_sub": "[reward] added [reward_price].",
+        "status_no_tiers_bold": "Your box is ready",
+        "bg_color": "#ffffff",
+        "text_color": "#1c1c19",
+        "bold_color": "#8a6a2e",
+        "eyebrow_color": "#8a6a2e",
+        "accent_color": "#e9a23b",
+        "accent_hover_color": "#d68f27",
+        "accent_text_color": "#8a6a2e",
+        "dark_color": "#13241c",
+        "muted_color": "#5c5c57",
+        "border_color": "#ecece8",
+        "input_border_color": "#d9d9d3",
+        "card_bg_color": "#ffffff",
+        "ground_edge_color": "#e4ebe6",
+        "sticky_offset": 24,
+        "padding_top": 80,
+        "padding_bottom": 80
       }
     }
   },
