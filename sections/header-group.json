@@ -18,13 +18,22 @@
           "type": "announcement",
           "disabled": true,
           "settings": {
-            "text": "<p>🎉 <strong>Cyber Monday:</strong> BF25 = $25 off $250+ | BF60 = $60 off $600+ | BF120 = $120 off $1,200+ | Ends Tonight&nbsp;</p>",
+            "text": "<p>🎄 10% off $300+ with XMAS10 | Order by Dec 16 for Christmas delivery🎄</p>",
             "text_mobile": "",
             "link": "https://estatesliquor.com/discount/BF25?redirect=/collections/all"
           }
         },
+        "announcement_p7VV6E": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>🎄 10% off orders $300+ with code XMAS10. Ends Dec 27.🎄</p>",
+            "text_mobile": "",
+            "link": "https://estatesliquor.com/collections/just-landed?sort_by=created-descending&filter.v.availability=1&filter.v.price.gte=100"
+          }
+        },
         "announcement_rare": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "<p>Use Code WELCOME15 for $15 Off your first order of $150+</p>",
             "text_mobile": "",
@@ -52,6 +61,7 @@
       },
       "block_order": [
         "announcement_bf",
+        "announcement_p7VV6E",
         "announcement_rare",
         "announcement_bab",
         "announcement_pairs"
