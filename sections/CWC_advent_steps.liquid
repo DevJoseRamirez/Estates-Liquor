@@ -1,0 +1,173 @@
+{% style %}
+  #cwc_advent-steps-{{ section.id }} {
+    --section-bg: {{ section.settings.bg_color | default: '#FFFFFF' }};
+    --text-color: {{ section.settings.text_color | default: '#4A4A44' }};
+    --highlight-color: {{ section.settings.bold_color | default: '#C49340' }};
+    --title-color: {{ section.settings.card_title_color | default: '#13241C' }};
+    --note-color: {{ section.settings.note_color | default: '#8A6A2E' }};
+    --gold: {{ section.settings.gold_color | default: '#C49340' }};
+    --padding-top: {{ section.settings.padding_top | default: 75 }}px;
+    --padding-bottom: {{ section.settings.padding_bottom | default: 75 }}px;
+    --padding-top-mobile: {{ section.settings.padding_top | default: 75 | times: 0.5 }}px;
+    --padding-bottom-mobile: {{ section.settings.padding_bottom | default: 75 | times: 0.5 }}px;
+  }
+{% endstyle %}
+
+{{ 'CWC_fonts.css' | asset_url | stylesheet_tag }}
+{{ 'CWC_advent_steps.css' | asset_url | stylesheet_tag }}
+
+<section id="cwc_advent-steps-{{ section.id }}" class="cwc_advent-steps">
+  <div class="cwc_advent-steps__container">
+    <div class="cwc_advent-steps__content">
+      <div class="cwc_advent-steps__ornament" aria-hidden="true"><svg class="cwc_advent-steps__ornament-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M12 6l-3-2M12 6l3-2M12 10l-4.5-2.5M12 10l4.5-2.5M12 14l-6-3M12 14l6-3M12 18l-7-3.5M12 18l7-3.5"/></svg></div>
+      {% if section.settings.heading != blank %}
+        <div class="cwc_advent-steps__content-heading cwc-rte">{{ section.settings.heading }}</div>
+      {% endif %}
+      {% if section.settings.subtext != blank %}
+        <div class="cwc_advent-steps__content-subtext cwc-rte">{{ section.settings.subtext }}</div>
+      {% endif %}
+    </div>
+    {% if section.blocks.size > 0 %}
+      <div class="cwc_advent-steps__grid">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'step' %}
+              <div class="cwc_advent-steps__card" {{ block.shopify_attributes }}>
+                <span class="cwc_advent-steps__card-number" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+                <div class="cwc_advent-steps__card-body">
+                  {% if block.settings.title != blank %}<p class="cwc_advent-steps__card-title">{{ block.settings.title | escape }}</p>{% endif %}
+                  {% if block.settings.text != blank %}<div class="cwc_advent-steps__card-text cwc-rte">{{ block.settings.text }}</div>{% endif %}
+                </div>
+              </div>
+          {% endcase %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CWC Advent Steps",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "<p>How It Works</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Section Subtext",
+      "default": "<p>Fifteen doors · One bottle each</p>"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#4A4A44"
+    },
+    {
+      "type": "color",
+      "id": "bold_color",
+      "label": "Heading Bold Color",
+      "default": "#C49340"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card Title Color",
+      "default": "#13241C"
+    },
+    {
+      "type": "color",
+      "id": "note_color",
+      "label": "Small Text Color",
+      "default": "#8A6A2E"
+    },
+    {
+      "type": "color",
+      "id": "gold_color",
+      "label": "Gold Color",
+      "default": "#C49340"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 75
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 75
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Step title"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Step text.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "CWC Advent Steps",
+      "category": "CWC Custom",
+      "blocks": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

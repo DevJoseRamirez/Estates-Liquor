@@ -1,0 +1,195 @@
+{% style %}
+  #cwc_advent-notify-{{ section.id }} {
+    --section-bg: {{ section.settings.bg_color | default: '#6F4822' }};
+    --text-color: {{ section.settings.text_color | default: '#F4F0E8' }};
+    --highlight-color: {{ section.settings.bold_color | default: '#E9A23B' }};
+    --subtext-color: {{ section.settings.subtext_color | default: '#D3C6B7' }};
+    --input-bg: {{ section.settings.input_bg_color | default: '#FFFFFF' }};
+    --input-text: {{ section.settings.input_text_color | default: '#1C1C19' }};
+    --button-bg: {{ section.settings.button_bg_color | default: '#E9A23B' }};
+    --button-text: {{ section.settings.button_text_color | default: '#13241C' }};
+    --padding-top: {{ section.settings.padding_top | default: 55 }}px;
+    --padding-bottom: {{ section.settings.padding_bottom | default: 55 }}px;
+    --padding-top-mobile: {{ section.settings.padding_top | default: 55 | times: 0.5 }}px;
+    --padding-bottom-mobile: {{ section.settings.padding_bottom | default: 55 | times: 0.5 }}px;
+  }
+{% endstyle %}
+
+{{ 'CWC_fonts.css' | asset_url | stylesheet_tag }}
+{{ 'CWC_advent_notify.css' | asset_url | stylesheet_tag }}
+
+<section id="cwc_advent-notify-{{ section.id }}" class="cwc_advent-notify">
+  <div class="cwc_advent-notify__container">
+    <div class="cwc_advent-notify__content">
+      {% if section.settings.heading != blank %}
+        <div class="cwc_advent-notify__content-heading cwc-rte">{{ section.settings.heading }}</div>
+      {% endif %}
+      {% if section.settings.subtext != blank %}
+        <div class="cwc_advent-notify__content-subtext cwc-rte">{{ section.settings.subtext }}</div>
+      {% endif %}
+    </div>
+
+    {% comment %} A Klaviyo embed replaces the built-in form {% endcomment %}
+    {% if section.settings.klaviyo_form_embed != blank %}
+      <div class="cwc_advent-notify__embed">{{ section.settings.klaviyo_form_embed }}</div>
+    {% else %}
+      {% assign form_id = 'advent-notify-' | append: section.id %}
+      {% form 'customer', id: form_id, class: 'cwc_advent-notify__form' %}
+        {% if form.posted_successfully? %}
+          <p class="cwc_advent-notify__message" role="status">{{ section.settings.success_message | escape }}</p>
+        {% else %}
+          {% if form.errors %}
+            <p class="cwc_advent-notify__message" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+          {% endif %}
+          <input type="hidden" name="contact[tags]" value="{{ section.settings.customer_tags | default: 'newsletter' | escape }}">
+          <div class="cwc_advent-notify__row">
+            <label class="cwc_advent-notify__label" for="advent-email-{{ section.id }}">{{ section.settings.placeholder | default: 'Email address' | escape }}</label>
+            <input id="advent-email-{{ section.id }}" class="cwc_advent-notify__input" type="email" name="contact[email]" value="{{ form.email | escape }}" placeholder="{{ section.settings.placeholder | default: 'Email address' | escape }}" autocomplete="email" required>
+            <button type="submit" class="cwc_advent-notify__button">{{ section.settings.button_label | default: 'Notify me' | escape }}</button>
+          </div>
+        {% endif %}
+      {% endform %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CWC Advent Notify",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "<p>Get tomorrow's pour <strong>first.</strong></p>"
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Section Subtext",
+      "default": "<p>One message when the next door opens</p>"
+    },
+    {
+      "type": "header",
+      "content": "Form"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Placeholder",
+      "default": "Email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Notify me"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success Message",
+      "default": "You're on the list."
+    },
+    {
+      "type": "text",
+      "id": "customer_tags",
+      "label": "Customer Tags",
+      "default": "newsletter,advent",
+      "info": "Comma separated. Added to the customer in Shopify."
+    },
+    {
+      "type": "html",
+      "id": "klaviyo_form_embed",
+      "label": "Klaviyo Form Embed",
+      "info": "Replaces the form above."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#6F4822"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#F4F0E8"
+    },
+    {
+      "type": "color",
+      "id": "bold_color",
+      "label": "Heading Bold Color",
+      "default": "#E9A23B"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext Color",
+      "default": "#D3C6B7"
+    },
+    {
+      "type": "color",
+      "id": "input_bg_color",
+      "label": "Input Bg Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "input_text_color",
+      "label": "Input Text Color",
+      "default": "#1C1C19"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Bg Color",
+      "default": "#E9A23B"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#13241C"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 55
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 55
+    }
+  ],
+  "presets": [
+    {
+      "name": "CWC Advent Notify",
+      "category": "CWC Custom"
+    }
+  ]
+}
+{% endschema %}

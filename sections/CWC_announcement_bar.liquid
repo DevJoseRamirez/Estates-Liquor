@@ -1,10 +1,21 @@
+{%- liquid
+  assign holiday = section.settings.holiday_style
+  assign bar_bg = section.settings.bg_color
+  assign bar_bold = section.settings.bold_color
+  if holiday
+    assign bar_bg = section.settings.holiday_bg_color
+    assign bar_bold = section.settings.holiday_accent_color
+  endif
+-%}
 {% style %}
   #cwc_announcement-bar-{{ section.id }} {
-    --section-bg: {{ section.settings.bg_color | default: '#8B5A2B' }};
+    --section-bg: {{ bar_bg | default: '#8B5A2B' }};
     --text-color: {{ section.settings.text_color | default: '#F4F0E8' }};
-    --highlight-color: {{ section.settings.bold_color | default: '#F4F0E8' }};
+    --highlight-color: {{ bar_bold | default: '#F4F0E8' }};
     --arrow-color: {{ section.settings.arrow_color | default: '#F4F0E8' }};
     --dot-color: {{ section.settings.dot_color | default: '#C49340' }};
+    --snow-color: {{ section.settings.holiday_snow_color | default: '#FFFFFF' }};
+    --stripe-color: {{ section.settings.holiday_stripe_color | default: '#F4F0E8' }};
     --text-size: {{ section.settings.text_size | default: 11 }}px;
     --padding-top: {{ section.settings.padding_top | default: 10 }}px;
     --padding-bottom: {{ section.settings.padding_bottom | default: 10 }}px;
@@ -33,7 +44,7 @@
 {% if slide_count > 0 %}
   <section
     id="cwc_announcement-bar-{{ section.id }}"
-    class="cwc_announcement-bar{% if rotates %} cwc_announcement-bar--rotating{% endif %}"
+    class="cwc_announcement-bar{% if rotates %} cwc_announcement-bar--rotating{% endif %}{% if holiday %} cwc_announcement-bar--holiday{% endif %}"
     data-section-id="{{ section.id }}"
     {% if rotates %}
       aria-roledescription="carousel"
@@ -85,7 +96,12 @@
                       {{- block.settings.text | replace: '&middot;', cwc_dot | replace: '·', cwc_dot -}}
                     {%- endif -%}
                   {%- endcapture -%}
+                  {%- comment -%} Drawn trees replace the tree emoji in holiday style {%- endcomment -%}
+                  {%- if holiday -%}
+                    {%- assign message = message | remove: '🎄' -%}
+                  {%- endif -%}
 
+                  {% if holiday %}<svg class="cwc_announcement-bar__tree" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M50 6v110M28 22l22 18 22-18M18 48l32 26 32-26M14 76l36 28 36-28"/></svg>{% endif %}
                   {% if block.settings.link != blank %}
                     <a href="{{ block.settings.link }}" class="cwc_announcement-bar__text cwc_announcement-bar__text--link cwc-rte"{% if slide_index != 1 %} tabindex="-1"{% endif %}>
                       {{ message }}
@@ -95,6 +111,7 @@
                       {{ message }}
                     </div>
                   {% endif %}
+                  {% if holiday %}<svg class="cwc_announcement-bar__tree" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M50 6v110M28 22l22 18 22-18M18 48l32 26 32-26M14 76l36 28 36-28"/></svg>{% endif %}
                 </div>
               {% endif %}
           {% endcase %}
@@ -195,6 +212,41 @@
       "id": "dot_color",
       "label": "Separator Dot Color",
       "default": "#C49340"
+    },
+    {
+      "type": "header",
+      "content": "Holiday Style"
+    },
+    {
+      "type": "checkbox",
+      "id": "holiday_style",
+      "label": "Turn On Holiday Style",
+      "info": "Adds snow, trees and a candy cane edge. Turn off to go back to the regular colors",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "holiday_bg_color",
+      "label": "Holiday Background Color",
+      "default": "#7A2226"
+    },
+    {
+      "type": "color",
+      "id": "holiday_accent_color",
+      "label": "Holiday Accent Color",
+      "default": "#E9A23B"
+    },
+    {
+      "type": "color",
+      "id": "holiday_snow_color",
+      "label": "Holiday Snow Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "holiday_stripe_color",
+      "label": "Holiday Candy Stripe Color",
+      "default": "#F4F0E8"
     },
     {
       "type": "header",

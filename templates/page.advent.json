@@ -1,0 +1,166 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "template--page",
+      "settings": {
+        "page_title_enabled": true,
+        "page_width": "narrow"
+      },
+      "disabled": true
+    },
+    "advent_calendar": {
+      "type": "CWC_advent_calendar",
+      "blocks": {
+        "door_01": {
+          "type": "door",
+          "settings": {
+            "product": "macallan-harmony-collection-rich-cacao-scotch-whisky",
+            "title": "Macallan Harmony Rich Cacao"
+          }
+        },
+        "door_02": {
+          "type": "door",
+          "settings": {
+            "product": "william-larue-weller-2022-124-7-proof",
+            "title": "William Larue Weller 2022"
+          }
+        },
+        "door_03": {
+          "type": "door",
+          "settings": {
+            "product": "buffalo-trace-kosher-wheat-recipe-bourbon-750ml",
+            "title": "Buffalo Trace Kosher Wheat Recipe"
+          }
+        },
+        "door_04": {
+          "type": "door",
+          "settings": {
+            "product": "macallan-edition-no-6-750ml",
+            "title": "Macallan Edition No. 6"
+          }
+        },
+        "door_05": {
+          "type": "door",
+          "settings": {
+            "product": "colonel-eh-taylor-small-batch-bourbon-750ml",
+            "title": "Colonel E.H. Taylor Small Batch"
+          }
+        },
+        "door_06": {
+          "type": "door",
+          "settings": {
+            "product": "blantons-single-barrel",
+            "title": "Blanton's Original Single Barrel",
+            "quote": "<p>The one everybody knows by the horse on the cork. Still the easiest yes under the tree.</p>",
+            "quote_by": "Dillon · Estates Liquor"
+          }
+        },
+        "door_07": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_08": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_09": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_10": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_11": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_12": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_13": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_14": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_15": {
+          "type": "door",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "door_01",
+        "door_02",
+        "door_03",
+        "door_04",
+        "door_05",
+        "door_06",
+        "door_07",
+        "door_08",
+        "door_09",
+        "door_10",
+        "door_11",
+        "door_12",
+        "door_13",
+        "door_14",
+        "door_15"
+      ],
+      "settings": {}
+    },
+    "advent_notify": {
+      "type": "CWC_advent_notify",
+      "settings": {}
+    },
+    "advent_steps": {
+      "type": "CWC_advent_steps",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "A new door every day",
+            "text": "<p>Opens at midnight Pacific, Dec 3 through Dec 17.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Missed a day?",
+            "text": "<p>Earlier doors stay open while the bottles last.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Order by Dec 16",
+            "text": "<p>Day 14 is the last day to order for Christmas delivery.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "advent_calendar",
+    "advent_notify",
+    "advent_steps"
+  ]
+}

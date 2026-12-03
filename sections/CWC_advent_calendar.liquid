@@ -1,0 +1,641 @@
+{% style %}
+  #cwc_advent-calendar-{{ section.id }} {
+    --section-bg: {{ section.settings.bg_color | default: '#F4F0E8' }};
+    --text-color: {{ section.settings.text_color | default: '#13241C' }};
+    --highlight-color: {{ section.settings.bold_color | default: '#E9A23B' }};
+    --hero-bg: {{ section.settings.hero_bg_color | default: '#13241C' }};
+    --hero-glow: {{ section.settings.hero_glow_color | default: '#2A3F2F' }};
+    --hero-edge: {{ section.settings.hero_edge_color | default: '#0E1B15' }};
+    --hero-text: {{ section.settings.hero_text_color | default: '#F4F0E8' }};
+    --gold: {{ section.settings.gold_color | default: '#C49340' }};
+    --muted-gold: {{ section.settings.note_color | default: '#8A6A2E' }};
+    --cutoff: {{ section.settings.cutoff_color | default: '#7A2226' }};
+    --cutoff-text: {{ section.settings.cutoff_text_color | default: '#E7A0A3' }};
+    --card-bg: {{ section.settings.card_bg_color | default: '#FFFFFF' }};
+    --door-top: {{ section.settings.door_top_color | default: '#1F3A2E' }};
+    --door-bottom: {{ section.settings.door_bottom_color | default: '#13241C' }};
+    --latch: {{ section.settings.latch_color | default: '#6F4822' }};
+    --button-bg: {{ section.settings.button_bg_color | default: '#E9A23B' }};
+    --button-text: {{ section.settings.button_text_color | default: '#13241C' }};
+    --padding-top: {{ section.settings.padding_top | default: 80 }}px;
+    --padding-bottom: {{ section.settings.padding_bottom | default: 80 }}px;
+    --padding-top-mobile: {{ section.settings.padding_top | default: 80 | times: 0.5 }}px;
+    --padding-bottom-mobile: {{ section.settings.padding_bottom | default: 80 | times: 0.5 }}px;
+  }
+{% endstyle %}
+
+{{ 'CWC_fonts.css' | asset_url | stylesheet_tag }}
+{{ 'CWC_advent_calendar.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Hero (today's bottle) + calendar, from one list of door blocks: door 1 opens
+  at midnight store time on the start date, then one a day.
+  A closed door never prints its product, so the page source gives nothing away.
+  When a door opens (or the HTML was cached before it did) the JS re-fetches
+  this section with the Section Rendering API.
+{%- endcomment -%}
+{%- liquid
+  assign total = section.blocks.size
+  assign midnight = 'now' | date: ' 00:00:00 %z'
+  assign start_date = section.settings.start_date | strip
+  assign date_parts = start_date | split: '-'
+  assign valid = false
+  if date_parts.size == 3 and start_date.size == 10 and total > 0
+    assign start_ts = start_date | append: midnight | date: '%s' | plus: 0
+    if start_ts > 1000000000
+      assign valid = true
+    endif
+  endif
+
+  if valid
+    assign now_ts = 'now' | date: '%s' | plus: 0
+    assign elapsed = now_ts | minus: start_ts
+    assign today = 0
+    if elapsed >= 0
+      assign today = elapsed | divided_by: 86400 | plus: 1
+    endif
+    if request.design_mode and section.settings.preview_day > 0
+      assign today = section.settings.preview_day
+    endif
+    assign finished = false
+    if today > total
+      assign finished = true
+    endif
+    assign open_count = today | at_most: total
+
+    assign next_ts = 0
+    if today < total
+      assign next_ts = today | times: 86400 | plus: start_ts
+    endif
+
+    assign cutoff_day = 0
+    assign cutoff_date = section.settings.cutoff_date | strip
+    if cutoff_date.size == 10
+      assign cutoff_ts = cutoff_date | append: midnight | date: '%s' | plus: 0
+      assign cutoff_gap = cutoff_ts | minus: start_ts
+      if cutoff_ts > 1000000000 and cutoff_gap >= 0
+        assign cutoff_day = cutoff_gap | divided_by: 86400 | plus: 1
+      endif
+    endif
+
+    assign end_ts = total | minus: 1 | times: 86400 | plus: start_ts | plus: 43200
+    assign start_label = start_ts | plus: 43200 | date: '%b %-d'
+    assign end_label = end_ts | date: '%b %-d'
+    assign eyebrow = section.settings.eyebrow | replace: '[start]', start_label | replace: '[end]', end_label
+    assign hero_text = section.settings.hero_text | replace: '[start]', start_label | replace: '[end]', end_label
+
+    assign featured_index = open_count | minus: 1
+    assign featured = null
+    if open_count > 0
+      assign featured_block = section.blocks[featured_index]
+      assign featured = featured_block.settings.product
+    endif
+    assign featured_num = open_count | at_least: 1 | prepend: '0' | slice: -2, 2
+    assign today_num = open_count | prepend: '0' | slice: -2, 2
+  endif
+-%}
+
+{% if valid %}
+<section
+  id="cwc_advent-calendar-{{ section.id }}"
+  class="cwc_advent-calendar"
+  data-section-id="{{ section.id }}"
+  data-start="{{ start_ts }}"
+  data-total="{{ total }}"
+  data-today="{{ today }}"
+  data-next="{{ next_ts }}"
+  {% if request.design_mode %}data-design-mode{% endif %}
+>
+  <div class="cwc_advent-calendar__hero">
+    <svg class="cwc_advent-calendar__tree cwc_advent-calendar__tree--left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M12 6l-3-2M12 6l3-2M12 10l-4.5-2.5M12 10l4.5-2.5M12 14l-6-3M12 14l6-3M12 18l-7-3.5M12 18l7-3.5"/></svg>
+    <svg class="cwc_advent-calendar__tree cwc_advent-calendar__tree--right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M12 6l-3-2M12 6l3-2M12 10l-4.5-2.5M12 10l4.5-2.5M12 14l-6-3M12 14l6-3M12 18l-7-3.5M12 18l7-3.5"/></svg>
+    <div class="cwc_advent-calendar__container">
+      <div class="cwc_advent-calendar__hero-grid">
+        <div class="cwc_advent-calendar__intro">
+          {% if eyebrow != blank %}
+            <p class="cwc_advent-calendar__eyebrow"><svg class="cwc_advent-calendar__eyebrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M12 6l-3-2M12 6l3-2M12 10l-4.5-2.5M12 10l4.5-2.5M12 14l-6-3M12 14l6-3M12 18l-7-3.5M12 18l7-3.5"/></svg><span>{{ eyebrow | escape }}</span></p>
+          {% endif %}
+          {% if section.settings.hero_heading != blank %}
+            <div class="cwc_advent-calendar__hero-heading cwc-rte">{{ section.settings.hero_heading }}</div>
+          {% endif %}
+          {% if hero_text != blank %}
+            <div class="cwc_advent-calendar__hero-text cwc-rte">{{ hero_text }}</div>
+          {% endif %}
+
+          <div class="cwc_advent-calendar__progress" aria-hidden="true">
+            {% for i in (1..total) %}
+              <span class="cwc_advent-calendar__progress-step{% if i == today %} cwc_advent-calendar__progress-step--today{% elsif i <= open_count %} cwc_advent-calendar__progress-step--done{% endif %}{% if i == cutoff_day %} cwc_advent-calendar__progress-step--cutoff{% endif %}"></span>
+            {% endfor %}
+          </div>
+          <p class="cwc_advent-calendar__status">
+            <span>Day <b>{{ today_num }}</b> of {{ total }}</span>
+            {% if cutoff_day > 0 and cutoff_day <= total %}
+              <span class="cwc_advent-calendar__status-rule" aria-hidden="true">|</span>
+              <span class="cwc_advent-calendar__status-cutoff">Day {{ cutoff_day }} · <span class="cwc_advent-calendar__desktop-only">{{ section.settings.cutoff_label | escape }}</span><span class="cwc_advent-calendar__mobile-only">{{ section.settings.cutoff_label_mobile | escape }}</span></span>
+            {% endif %}
+          </p>
+        </div>
+
+        <div class="cwc_advent-calendar__feature"{% if featured_block %} {{ featured_block.shopify_attributes }}{% endif %}>
+          {% if featured != blank %}
+            {%- liquid
+              assign f_title = featured_block.settings.title | default: featured.title
+              assign f_image = featured_block.settings.image | default: featured.featured_image
+              assign f_variant = featured.selected_or_first_available_variant
+              assign f_label = section.settings.today_label
+              if finished
+                assign f_label = section.settings.finished_label
+              endif
+            -%}
+            <a class="cwc_advent-calendar__feature-media" href="{{ featured.url }}" tabindex="-1" aria-hidden="true">
+              {% if f_image != blank %}
+                <img src="{{ f_image | image_url: width: 800 }}" srcset="{{ f_image | image_url: width: 400 }} 400w, {{ f_image | image_url: width: 800 }} 800w" sizes="(max-width: 768px) 100vw, 340px" alt="" width="800" height="800" fetchpriority="high">
+              {% endif %}
+            </a>
+            <div class="cwc_advent-calendar__feature-body">
+              <span class="cwc_advent-calendar__tag cwc_advent-calendar__tag--today">{{ f_label | escape }} · Day {{ featured_num }}</span>
+              <a class="cwc_advent-calendar__feature-title" href="{{ featured.url }}">{{ f_title | escape }}</a>
+              <p class="cwc_advent-calendar__feature-price">{{ f_variant.price | money }}{% if f_variant.compare_at_price > f_variant.price %} <s>{{ f_variant.compare_at_price | money }}</s>{% endif %}</p>
+              {% if featured_block.settings.quote != blank %}
+                <div class="cwc_advent-calendar__quote cwc-rte">{{ featured_block.settings.quote }}</div>
+                {% if featured_block.settings.quote_by != blank %}
+                  <p class="cwc_advent-calendar__quote-by">{{ featured_block.settings.quote_by | escape }}</p>
+                {% endif %}
+              {% endif %}
+              {% if featured.available %}
+                <button type="button" class="cwc_advent-calendar__button cwc_advent-calendar__button--hero" data-advent-add data-variant-id="{{ f_variant.id }}" aria-label="{{ section.settings.add_label | escape }}: {{ f_title | escape }}">{{ section.settings.add_label | escape }}</button>
+              {% else %}
+                <span class="cwc_advent-calendar__button cwc_advent-calendar__button--hero cwc_advent-calendar__button--soldout">{{ section.settings.sold_out_label | escape }}</span>
+              {% endif %}
+            </div>
+          {% else %}
+            <div class="cwc_advent-calendar__door cwc_advent-calendar__door--feature">
+              <svg class="cwc_advent-calendar__door-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M12 6l-3-2M12 6l3-2M12 10l-4.5-2.5M12 10l4.5-2.5M12 14l-6-3M12 14l6-3M12 18l-7-3.5M12 18l7-3.5"/></svg>
+              <span class="cwc_advent-calendar__door-latch" aria-hidden="true"></span>
+              <span class="cwc_advent-calendar__door-number">{{ featured_num }}</span>
+              <span class="cwc_advent-calendar__door-date">{% if open_count == 0 %}{{ section.settings.opens_label | escape }} {{ start_label }}{% else %}{{ section.settings.empty_label | escape }}{% endif %}</span>
+            </div>
+          {% endif %}
+        </div>
+
+        {% if next_ts > 0 %}
+          <div class="cwc_advent-calendar__countdown" data-advent-countdown role="timer" aria-live="off">
+            <p class="cwc_advent-calendar__countdown-label">{% if open_count == 0 %}{{ section.settings.first_door_label | escape }}{% else %}{{ section.settings.next_door_label | escape }}{% endif %}</p>
+            <div class="cwc_advent-calendar__clock">
+              <span class="cwc_advent-calendar__clock-unit"><b data-advent-h>--</b><i>Hrs</i></span>
+              <span class="cwc_advent-calendar__clock-colon" aria-hidden="true">:</span>
+              <span class="cwc_advent-calendar__clock-unit"><b data-advent-m>--</b><i>Min</i></span>
+              <span class="cwc_advent-calendar__clock-colon" aria-hidden="true">:</span>
+              <span class="cwc_advent-calendar__clock-unit"><b data-advent-s>--</b><i>Sec</i></span>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="cwc_advent-calendar__body">
+    <div class="cwc_advent-calendar__container">
+      <div class="cwc_advent-calendar__content">
+        <div class="cwc_advent-calendar__ornament" aria-hidden="true"><svg class="cwc_advent-calendar__ornament-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M12 6l-3-2M12 6l3-2M12 10l-4.5-2.5M12 10l4.5-2.5M12 14l-6-3M12 14l6-3M12 18l-7-3.5M12 18l7-3.5"/></svg></div>
+        {% if section.settings.heading != blank %}
+          <div class="cwc_advent-calendar__content-heading cwc-rte">{{ section.settings.heading }}</div>
+        {% endif %}
+        {% if section.settings.subtext != blank %}
+          <div class="cwc_advent-calendar__content-subtext cwc-rte">{{ section.settings.subtext }}</div>
+        {% endif %}
+      </div>
+
+      <div class="cwc_advent-calendar__grid" role="list">
+        {% for block in section.blocks %}
+          {%- liquid
+            assign num = forloop.index | prepend: '0' | slice: -2, 2
+            assign door_ts = forloop.index0 | times: 86400 | plus: start_ts | plus: 43200
+            assign door_label = door_ts | date: '%b %-d'
+            assign is_open = false
+            if forloop.index <= open_count and block.settings.product != blank
+              assign is_open = true
+            endif
+          -%}
+          {% if is_open %}
+            {%- liquid
+              assign p = block.settings.product
+              assign p_variant = p.selected_or_first_available_variant
+              assign p_title = block.settings.title | default: p.title
+              assign p_image = block.settings.image | default: p.featured_image
+              assign is_today = false
+              if forloop.index == today
+                assign is_today = true
+              endif
+            -%}
+            <div class="cwc_advent-calendar__card{% if is_today %} cwc_advent-calendar__card--today{% endif %}{% unless p.available %} cwc_advent-calendar__card--soldout{% endunless %}" role="listitem" {{ block.shopify_attributes }}>
+              <div class="cwc_advent-calendar__card-image">
+                {% if p_image != blank %}
+                  <img src="{{ p_image | image_url: width: 500 }}" srcset="{{ p_image | image_url: width: 250 }} 250w, {{ p_image | image_url: width: 500 }} 500w" sizes="(max-width: 768px) 33vw, 240px" alt="" loading="lazy" width="500" height="500">
+                {% endif %}
+                {% unless p.available %}<span class="cwc_advent-calendar__stamp">{{ section.settings.stamp_label | escape }}</span>{% endunless %}
+              </div>
+              <span class="cwc_advent-calendar__tag cwc_advent-calendar__tag--card{% if is_today %} cwc_advent-calendar__tag--today{% endif %}">
+                {%- if is_today -%}Today{%- else -%}Day {{ num }}<span class="cwc_advent-calendar__desktop-only"> · {{ door_label }}</span>{%- endif -%}
+              </span>
+              <div class="cwc_advent-calendar__card-body">
+                <a class="cwc_advent-calendar__card-title" href="{{ p.url }}"><span>{{ p_title | escape }}</span></a>
+                <p class="cwc_advent-calendar__card-price"><span class="cwc_advent-calendar__card-amount">{{ p_variant.price | money }}</span>{% unless p.available %}<span class="cwc_advent-calendar__card-gone">{{ section.settings.sold_out_label | escape }}</span>{% endunless %}</p>
+                {% if p.available %}
+                  <button type="button" class="cwc_advent-calendar__button{% unless is_today %} cwc_advent-calendar__button--outline{% endunless %}" data-advent-add data-variant-id="{{ p_variant.id }}" aria-label="{{ section.settings.add_label | escape }}: {{ p_title | escape }}">{{ section.settings.add_label | escape }}</button>
+                {% else %}
+                  <span class="cwc_advent-calendar__button cwc_advent-calendar__button--soldout">{{ section.settings.sold_out_label | escape }}</span>
+                {% endif %}
+              </div>
+            </div>
+          {% else %}
+            <div class="cwc_advent-calendar__door" role="listitem" {{ block.shopify_attributes }}>
+              {% if forloop.index == cutoff_day %}
+                <span class="cwc_advent-calendar__door-cutoff"><span class="cwc_advent-calendar__desktop-only">{{ section.settings.cutoff_label | escape }}</span><span class="cwc_advent-calendar__mobile-only">{{ section.settings.cutoff_label_mobile | escape }}</span></span>
+              {% else %}
+                <svg class="cwc_advent-calendar__door-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M12 6l-3-2M12 6l3-2M12 10l-4.5-2.5M12 10l4.5-2.5M12 14l-6-3M12 14l6-3M12 18l-7-3.5M12 18l7-3.5"/></svg>
+              {% endif %}
+              <span class="cwc_advent-calendar__door-latch" aria-hidden="true"></span>
+              <span class="cwc_advent-calendar__door-number">{{ num }}</span>
+              <span class="cwc_advent-calendar__door-date">
+                {%- if forloop.index <= open_count -%}{{ section.settings.empty_label | escape }}{%- else -%}<span class="cwc_advent-calendar__desktop-only">{{ section.settings.opens_label | escape }} </span>{{ door_label }}{%- endif -%}
+              </span>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p class="cwc_advent-calendar__live" data-advent-live role="status"></p>
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'CWC_advent_calendar.js' | asset_url }}" defer></script>
+{% elsif request.design_mode %}
+  <p class="cwc_advent-calendar__notice">Advent calendar: add at least one door, and enter the start date as YYYY-MM-DD, for example 2026-12-03.</p>
+{% endif %}
+
+{% schema %}
+{
+  "name": "CWC Advent Calendar",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Schedule"
+    },
+    {
+      "type": "text",
+      "id": "start_date",
+      "label": "Start Date",
+      "default": "2026-12-03",
+      "info": "YYYY-MM-DD. Door 1 opens at midnight store time on this date, then one door a day."
+    },
+    {
+      "type": "text",
+      "id": "cutoff_date",
+      "label": "Christmas Cutoff Date",
+      "default": "2026-12-16",
+      "info": "YYYY-MM-DD. Marks that day's door. Leave blank to hide."
+    },
+    {
+      "type": "range",
+      "id": "preview_day",
+      "label": "Preview Day",
+      "min": 0,
+      "max": 25,
+      "step": 1,
+      "default": 0,
+      "info": "Theme editor only. 0 shows the real day. Shoppers never see this."
+    },
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "[start] to [end]",
+      "info": "[start] and [end] show the first and last door dates."
+    },
+    {
+      "type": "richtext",
+      "id": "hero_heading",
+      "label": "Hero Heading",
+      "default": "<p>15 Days <strong>of Pour</strong></p>",
+      "info": "Bold text is gold and italic."
+    },
+    {
+      "type": "richtext",
+      "id": "hero_text",
+      "label": "Hero Text",
+      "default": "<p>A new bottle behind every door. One opens each day until the 17th.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "<p>The Calendar</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Section Subtext",
+      "default": "<p>Past doors stay open while stock lasts</p>"
+    },
+    {
+      "type": "header",
+      "content": "Labels"
+    },
+    {
+      "type": "text",
+      "id": "today_label",
+      "label": "Today's Bottle",
+      "default": "Today's pour"
+    },
+    {
+      "type": "text",
+      "id": "finished_label",
+      "label": "Last Bottle (After The End)",
+      "default": "Final pour"
+    },
+    {
+      "type": "text",
+      "id": "next_door_label",
+      "label": "Countdown",
+      "default": "Next door opens in"
+    },
+    {
+      "type": "text",
+      "id": "first_door_label",
+      "label": "Countdown (Before Day 1)",
+      "default": "First door opens in"
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add To Cart",
+      "default": "Add to cart"
+    },
+    {
+      "type": "text",
+      "id": "sold_out_label",
+      "label": "Sold Out",
+      "default": "Sold out"
+    },
+    {
+      "type": "text",
+      "id": "stamp_label",
+      "label": "Sold Out Stamp",
+      "default": "Poured out"
+    },
+    {
+      "type": "text",
+      "id": "opens_label",
+      "label": "Door Date Prefix",
+      "default": "Opens"
+    },
+    {
+      "type": "text",
+      "id": "empty_label",
+      "label": "Open Door Without A Product",
+      "default": "Coming soon"
+    },
+    {
+      "type": "text",
+      "id": "cutoff_label",
+      "label": "Cutoff",
+      "default": "Christmas cutoff"
+    },
+    {
+      "type": "text",
+      "id": "cutoff_label_mobile",
+      "label": "Cutoff (Mobile)",
+      "default": "Cutoff"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#F4F0E8"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#13241C"
+    },
+    {
+      "type": "color",
+      "id": "bold_color",
+      "label": "Heading Bold Color",
+      "default": "#E9A23B"
+    },
+    {
+      "type": "color",
+      "id": "hero_bg_color",
+      "label": "Hero Bg Color",
+      "default": "#13241C"
+    },
+    {
+      "type": "color",
+      "id": "hero_glow_color",
+      "label": "Hero Glow Color",
+      "default": "#2A3F2F"
+    },
+    {
+      "type": "color",
+      "id": "hero_edge_color",
+      "label": "Hero Edge Color",
+      "default": "#0E1B15"
+    },
+    {
+      "type": "color",
+      "id": "hero_text_color",
+      "label": "Hero Text Color",
+      "default": "#F4F0E8"
+    },
+    {
+      "type": "color",
+      "id": "gold_color",
+      "label": "Gold Color",
+      "default": "#C49340"
+    },
+    {
+      "type": "color",
+      "id": "note_color",
+      "label": "Small Text Color",
+      "default": "#8A6A2E"
+    },
+    {
+      "type": "color",
+      "id": "cutoff_color",
+      "label": "Cutoff Color",
+      "default": "#7A2226"
+    },
+    {
+      "type": "color",
+      "id": "cutoff_text_color",
+      "label": "Cutoff Text Color",
+      "default": "#E7A0A3"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "door_top_color",
+      "label": "Door Top Color",
+      "default": "#1F3A2E"
+    },
+    {
+      "type": "color",
+      "id": "door_bottom_color",
+      "label": "Door Bottom Color",
+      "default": "#13241C"
+    },
+    {
+      "type": "color",
+      "id": "latch_color",
+      "label": "Latch Color",
+      "default": "#6F4822"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button Bg Color",
+      "default": "#E9A23B"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#13241C"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "door",
+      "name": "Door",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "Stays hidden until this door opens."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title Override",
+          "info": "Shorter name for the card."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image Override"
+        },
+        {
+          "type": "richtext",
+          "id": "quote",
+          "label": "Staff Quote",
+          "info": "Shown in the hero on this door's day."
+        },
+        {
+          "type": "text",
+          "id": "quote_by",
+          "label": "Quote By"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 25,
+  "presets": [
+    {
+      "name": "CWC Advent Calendar",
+      "category": "CWC Custom",
+      "blocks": [
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

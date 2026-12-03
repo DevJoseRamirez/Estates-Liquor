@@ -152,6 +152,65 @@
   }
 }
 
+/* === Holiday Style === */
+.cwc_announcement-bar--holiday {
+  --ab-stripe: 4px;
+  position: relative;
+  overflow: hidden;
+  min-height: 36px;
+  border-bottom: var(--ab-stripe) solid transparent;
+  background:
+    linear-gradient(var(--section-bg), var(--section-bg)) padding-box,
+    repeating-linear-gradient(-45deg, var(--stripe-color) 0 8px, var(--section-bg) 8px 16px) border-box;
+}
+
+/* Snow: a repeating tile, moved down by two whole tiles per loop so it never jumps */
+.cwc_announcement-bar--holiday::before {
+  content: '';
+  position: absolute;
+  inset: -160px 0 0;
+  opacity: 0.5;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12px 20px, var(--snow-color) 1.5px, transparent 2px),
+    radial-gradient(circle at 58px 60px, var(--snow-color) 1px, transparent 1.5px),
+    radial-gradient(circle at 96px 32px, var(--snow-color) 2px, transparent 2.5px),
+    radial-gradient(circle at 136px 40px, var(--snow-color) 1px, transparent 1.5px),
+    radial-gradient(circle at 34px 70px, var(--snow-color) 1px, transparent 1.5px),
+    radial-gradient(circle at 120px 66px, var(--snow-color) 1.5px, transparent 2px);
+  background-size: 160px 80px;
+  /* Keeps snow out of the middle so flakes never look like punctuation */
+  mask-image: linear-gradient(to right, #000 0 calc(50% - 400px), transparent calc(50% - 320px) calc(50% + 320px), #000 calc(50% + 400px));
+  animation: cwc-announcement-bar-snow 12s linear infinite;
+}
+
+.cwc_announcement-bar--holiday .cwc_announcement-bar__container {
+  position: relative;
+}
+
+.cwc_announcement-bar--holiday .cwc_announcement-bar__slide {
+  gap: 14px;
+}
+
+.cwc_announcement-bar__tree {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 18px;
+  color: var(--highlight-color);
+}
+
+@keyframes cwc-announcement-bar-snow {
+  to {
+    transform: translateY(160px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cwc_announcement-bar--holiday::before {
+    animation: none;
+  }
+}
+
 /* ==============================
    Tablet Responsive
    ============================== */

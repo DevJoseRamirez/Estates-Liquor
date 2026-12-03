@@ -1,0 +1,205 @@
+{% style %}
+  #cwc_christmas-cutoff-{{ section.id }} {
+    --section-bg: {{ section.settings.bg_color | default: '#7A2226' }};
+    --text-color: {{ section.settings.text_color | default: '#F4F0E8' }};
+    --heading-color: {{ section.settings.heading_color | default: '#FFFFFF' }};
+    --highlight-color: {{ section.settings.bold_color | default: '#E9A23B' }};
+    --border-color: {{ section.settings.border_color | default: '#C49340' }};
+    --calendar-bg: {{ section.settings.calendar_bg_color | default: '#F4F0E8' }};
+    --calendar-bar: {{ section.settings.calendar_bar_color | default: '#55161A' }};
+    --calendar-text: {{ section.settings.calendar_text_color | default: '#13241C' }};
+    --button-bg: {{ section.settings.button_bg_color | default: '#E9A23B' }};
+    --button-text: {{ section.settings.button_text_color | default: '#13241C' }};
+    --padding-top: {{ section.settings.padding_top | default: 30 }}px;
+    --padding-bottom: {{ section.settings.padding_bottom | default: 30 }}px;
+    --padding-top-mobile: {{ section.settings.padding_top | default: 30 | times: 0.5 }}px;
+    --padding-bottom-mobile: {{ section.settings.padding_bottom | default: 30 | times: 0.5 }}px;
+  }
+{% endstyle %}
+
+{{ 'CWC_fonts.css' | asset_url | stylesheet_tag }}
+{{ 'CWC_christmas_cutoff.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Everything date related comes from one setting (cutoff_date, YYYY-MM-DD).
+  The cutoff is the end of that day in the store's time zone. Liquid output can
+  be cached, so the JS recounts the days and hides the bar once it has passed.
+{%- endcomment -%}
+{%- liquid
+  assign cutoff_date = section.settings.cutoff_date | strip
+  assign date_parts = cutoff_date | split: '-'
+  assign cutoff_valid = false
+  if date_parts.size == 3 and cutoff_date.size == 10
+    assign day_end = 'now' | date: ' 23:59:59 %z'
+    assign cutoff_end = cutoff_date | append: day_end | date: '%s' | plus: 0
+    if cutoff_end > 1000000000
+      assign cutoff_valid = true
+    endif
+  endif
+
+  assign show_bar = false
+  if cutoff_valid
+    assign now_seconds = 'now' | date: '%s' | plus: 0
+    assign seconds_left = cutoff_end | minus: now_seconds
+    assign days_left = seconds_left | divided_by: 86400
+    if seconds_left >= 0 or request.design_mode
+      assign show_bar = true
+    endif
+    if seconds_left < 0
+      assign days_left = 0
+    endif
+
+    assign cal_month = cutoff_date | date: '%b'
+    assign cal_day = cutoff_date | date: '%-d'
+    assign cal_weekday = cutoff_date | date: '%a'
+    assign short_date = cal_month | append: '&nbsp;' | append: cal_day
+    assign full_date = cal_weekday | append: ', ' | append: short_date
+
+    assign heading = section.settings.heading | replace: '[date]', full_date | replace: '[short_date]', short_date
+    assign subtext = section.settings.subtext | replace: '[date]', full_date | replace: '[short_date]', short_date
+    assign subtext_mobile = section.settings.subtext_mobile | replace: '[date]', full_date | replace: '[short_date]', short_date
+  endif
+-%}
+
+{% if show_bar %}
+  <section
+    id="cwc_christmas-cutoff-{{ section.id }}"
+    class="cwc_christmas-cutoff"
+    aria-label="{{ section.settings.eyebrow | default: 'Delivery cutoff' | escape }}"
+    data-cutoff-end="{{ cutoff_end }}"
+    data-label-many="{{ section.settings.days_label | escape }}"
+    data-label-one="{{ section.settings.day_label | escape }}"
+    data-label-today="{{ section.settings.today_label | escape }}"
+    {% if request.design_mode %}data-design-mode{% endif %}
+  >
+    <div class="cwc_christmas-cutoff__container">
+      {% if section.settings.show_tree %}
+        <svg class="cwc_christmas-cutoff__tree" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M50 4v114M32 10l18 14 18-14M22 30l28 22 28-22M14 54l36 28 36-28M10 80l40 30 40-30"/>
+        </svg>
+      {% endif %}
+
+      <div class="cwc_christmas-cutoff__calendar" aria-hidden="true">
+        <span class="cwc_christmas-cutoff__calendar-month">{{ cal_month }}</span>
+        <span class="cwc_christmas-cutoff__calendar-day">{{ cal_day }}</span>
+        <span class="cwc_christmas-cutoff__calendar-weekday">{{ cal_weekday }}</span>
+      </div>
+
+      <div class="cwc_christmas-cutoff__content">
+        {% if section.settings.eyebrow != blank %}
+          <p class="cwc_christmas-cutoff__eyebrow">
+            <svg class="cwc_christmas-cutoff__eyebrow-icon" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <path d="M50 6v110M28 22l22 18 22-18M18 48l32 26 32-26M14 76l36 28 36-28"/>
+            </svg>
+            <span{% if section.settings.eyebrow_mobile != blank %} class="cwc_christmas-cutoff__desktop-only"{% endif %}>{{ section.settings.eyebrow | escape }}</span>
+            {% if section.settings.eyebrow_mobile != blank %}
+              <span class="cwc_christmas-cutoff__mobile-only">{{ section.settings.eyebrow_mobile | escape }}</span>
+            {% endif %}
+          </p>
+        {% endif %}
+
+        {% if heading != blank %}
+          <div class="cwc_christmas-cutoff__content-heading cwc-rte">{{ heading }}</div>
+        {% endif %}
+      </div>
+
+      {% if subtext != blank %}
+        <div class="cwc_christmas-cutoff__content-subtext cwc-rte{% if subtext_mobile != blank %} cwc_christmas-cutoff__desktop-only{% endif %}">{{ subtext }}</div>
+      {% endif %}
+      {% if subtext_mobile != blank %}
+        <div class="cwc_christmas-cutoff__content-subtext cwc-rte cwc_christmas-cutoff__mobile-only">{{ subtext_mobile }}</div>
+      {% endif %}
+
+      <div class="cwc_christmas-cutoff__actions">
+        {% if section.settings.show_countdown %}
+          <div class="cwc_christmas-cutoff__countdown{% if days_left == 0 %} cwc_christmas-cutoff__countdown--today{% endif %}">
+            <span class="cwc_christmas-cutoff__countdown-number">{{ days_left }}</span>
+            <span class="cwc_christmas-cutoff__countdown-label">
+              {%- if days_left == 0 -%}
+                {{ section.settings.today_label | escape }}
+              {%- elsif days_left == 1 -%}
+                {{ section.settings.day_label | escape }}
+              {%- else -%}
+                {{ section.settings.days_label | escape }}
+              {%- endif -%}
+            </span>
+          </div>
+        {% endif %}
+
+        {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+          <a class="cwc_christmas-cutoff__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <script src="{{ 'CWC_christmas_cutoff.js' | asset_url }}" defer></script>
+{% elsif request.design_mode %}
+  <p class="cwc_christmas-cutoff__notice">Christmas cutoff: enter the date as YYYY-MM-DD, for example 2026-12-16.</p>
+{% endif %}
+
+{% schema %}
+{
+  "name": "CWC Christmas Cutoff",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Cutoff Date" },
+    {
+      "type": "text",
+      "id": "cutoff_date",
+      "label": "Last Order Date",
+      "default": "2026-12-16",
+      "info": "Use YYYY-MM-DD. The bar hides itself after this day ends, store time. It stays visible in the theme editor."
+    },
+    { "type": "header", "content": "Section Header" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Christmas delivery cutoff" },
+    { "type": "text", "id": "eyebrow_mobile", "label": "Eyebrow (Mobile)", "default": "Christmas cutoff" },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "<p>Order by <strong>[date]</strong></p>",
+      "info": "[date] shows as Wed, Dec 16. [short_date] shows as Dec 16. Bold text is gold and italic."
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Section Subtext",
+      "default": "<p>Last day to order for delivery by Christmas. Orders placed after [short_date] aren't guaranteed to arrive by the 25th.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "subtext_mobile",
+      "label": "Section Subtext (Mobile)",
+      "default": "<p>Orders placed after [short_date] aren't guaranteed to arrive by Christmas.</p>"
+    },
+    { "type": "header", "content": "Countdown" },
+    { "type": "checkbox", "id": "show_countdown", "label": "Show Days Left", "default": true },
+    { "type": "text", "id": "days_label", "label": "Label", "default": "Days left" },
+    { "type": "text", "id": "day_label", "label": "Label (One Day)", "default": "Day left" },
+    { "type": "text", "id": "today_label", "label": "Label (Last Day)", "default": "Last day" },
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "button_label", "label": "Button Label", "default": "Shop gifts" },
+    { "type": "url", "id": "button_link", "label": "Button Link", "info": "The button is hidden until a link is set." },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#7A2226" },
+    { "type": "color", "id": "text_color", "label": "Text Color", "default": "#F4F0E8" },
+    { "type": "color", "id": "heading_color", "label": "Heading Color", "default": "#FFFFFF" },
+    { "type": "color", "id": "bold_color", "label": "Heading Bold Color", "default": "#E9A23B" },
+    { "type": "color", "id": "border_color", "label": "Border Color", "default": "#C49340" },
+    { "type": "header", "content": "Calendar Colors" },
+    { "type": "color", "id": "calendar_bg_color", "label": "Calendar Background Color", "default": "#F4F0E8" },
+    { "type": "color", "id": "calendar_bar_color", "label": "Calendar Bar Color", "default": "#55161A" },
+    { "type": "color", "id": "calendar_text_color", "label": "Calendar Text Color", "default": "#13241C" },
+    { "type": "header", "content": "Button Colors" },
+    { "type": "color", "id": "button_bg_color", "label": "Button Background Color", "default": "#E9A23B" },
+    { "type": "color", "id": "button_text_color", "label": "Button Text Color", "default": "#13241C" },
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "show_tree", "label": "Show Tree Watermark", "default": true },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Padding Top", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 30 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding Bottom", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 30 }
+  ],
+  "presets": [{ "name": "CWC Christmas Cutoff", "category": "CWC Custom" }]
+}
+{% endschema %}
