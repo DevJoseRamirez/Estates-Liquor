@@ -19,6 +19,19 @@
     if (!sectionEl || sectionEl.dataset.adventReady) return;
     sectionEl.dataset.adventReady = 'true';
     centerToday(sectionEl);
+
+    // On the section, so it still works after a refresh swaps the HTML
+    sectionEl.addEventListener('click', function (event) {
+      const button = event.target.closest('[data-advent-scroll]');
+      const track = sectionEl.querySelector('[data-advent-track]');
+      if (!button || !track) return;
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollBy({
+        left: Number(button.dataset.adventScroll) * track.clientWidth * 0.8,
+        behavior: calm ? 'auto' : 'smooth'
+      });
+    });
+
     if ('designMode' in sectionEl.dataset) return;
 
     let tries = 0;

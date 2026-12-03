@@ -3,7 +3,11 @@
   assign bar_bg = section.settings.bg_color
   assign bar_icon = section.settings.icon_color
   assign bar_border = section.settings.border_color
+  assign bar_text = section.settings.text_color
+  assign bar_hover = section.settings.bold_color
   if holiday
+    assign bar_text = section.settings.holiday_text_color
+    assign bar_hover = section.settings.holiday_accent_color
     assign bar_bg = section.settings.holiday_bg_color
     assign bar_icon = section.settings.holiday_accent_color
     assign bar_border = section.settings.holiday_border_color
@@ -12,8 +16,8 @@
 {% style %}
   #cwc_trust-ribbon-{{ section.id }} {
     --section-bg: {{ bar_bg | default: '#8B5A2B' }};
-    --text-color: {{ section.settings.text_color | default: '#F4F0E8' }};
-    --highlight-color: {{ section.settings.bold_color | default: '#F4F0E8' }};
+    --text-color: {{ bar_text | default: '#F4F0E8' }};
+    --highlight-color: {{ bar_hover | default: '#F4F0E8' }};
     --icon-color: {{ bar_icon | default: '#F4F0E8' }};
     --diamond-color: {{ section.settings.diamond_color | default: '#C49340' }};
     --border-color: {{ bar_border | default: '#A5805A' }};
@@ -190,14 +194,20 @@
       "type": "checkbox",
       "id": "holiday_style",
       "label": "Turn On Holiday Style",
-      "info": "Uses the dark green colors below. Turn off to go back to the regular colors",
+      "info": "Uses the colors below. Turn off to go back to the regular colors",
       "default": false
     },
     {
       "type": "color",
       "id": "holiday_bg_color",
       "label": "Holiday Background Color",
-      "default": "#13241C"
+      "default": "#1F4A36"
+    },
+    {
+      "type": "color",
+      "id": "holiday_text_color",
+      "label": "Holiday Text Color",
+      "default": "#F4F0E8"
     },
     {
       "type": "color",

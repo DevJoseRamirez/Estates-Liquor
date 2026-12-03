@@ -80,9 +80,9 @@
         "holiday_style": true,
         "padding_top": 2,
         "padding_bottom": 2,
-        "holiday_bg_color": "#e9a23b",
-        "holiday_accent_color": "#13241c",
-        "holiday_text_color": "#13241c"
+        "holiday_bg_color": "#7a2226",
+        "holiday_accent_color": "#e9a23b",
+        "holiday_text_color": "#f4f0e8"
       }
     },
     "cwc_header_JMrPr8": {
@@ -301,7 +301,7 @@
         "drawer_footer_bg_color": "#13241c",
         "padding_top": 15,
         "padding_bottom": 15,
-        "show_lights": true
+        "show_lights": false
       }
     },
     "cwc_trust_ribbon": {
@@ -360,7 +360,10 @@
         "holiday_style": true,
         "padding_top": 4,
         "padding_bottom": 4,
-        "holiday_bg_color": "#13241c"
+        "holiday_bg_color": "#1f4a36",
+        "holiday_text_color": "#f4f0e8",
+        "holiday_accent_color": "#e9a23b",
+        "holiday_border_color": "#c49340"
       }
     },
     "cwc_christmas_cutoff": {
@@ -372,7 +375,7 @@
         "button_2_link": "/pages/bundle-builder",
         "show_tree": false,
         "show_snow": true,
-        "show_lights": false
+        "show_lights": true
       }
     },
     "header": {

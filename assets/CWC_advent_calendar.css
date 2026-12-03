@@ -71,7 +71,8 @@
 }
 
 /* === Hero Scene === */
-.cwc_advent-calendar__scene {
+/* Two classes so the theme's svg overflow rule can't clip the sky */
+.cwc_advent-calendar .cwc_advent-calendar__scene {
   position: absolute;
   left: 0;
   bottom: 0;

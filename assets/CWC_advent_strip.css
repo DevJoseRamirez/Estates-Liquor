@@ -26,14 +26,60 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
+  position: relative;
+  overflow: hidden;
   gap: 28px;
-  padding: 26px 30px;
+  padding: 26px 30px 44px;
   background-color: var(--panel-bg);
   border-top: 3px solid var(--gold);
 }
 
 .cwc_advent-strip .cwc_advent-strip__mobile-only {
   display: none;
+}
+
+.cwc_advent-strip__container > :not(.cwc_advent-strip__scene) {
+  position: relative;
+}
+
+/* === Scene === */
+.cwc_advent-strip .cwc_advent-strip__scene {
+  position: absolute;
+  left: 0;
+  bottom: calc(22px - 3.4vw);
+  width: 100%;
+  height: 190px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* The panel is too short for a sky */
+.cwc_advent-strip__scene-stars {
+  display: none;
+}
+
+.cwc_advent-strip__scene-hill,
+.cwc_advent-strip__scene-back {
+  fill: var(--door-top);
+  opacity: 0.7;
+}
+
+.cwc_advent-strip__scene-front,
+.cwc_advent-strip__scene-wall {
+  fill: color-mix(in srgb, var(--panel-bg) 70%, #000000);
+}
+
+.cwc_advent-strip__scene-light {
+  fill: var(--highlight-color);
+}
+
+.cwc_advent-strip__scene-snow {
+  fill: var(--text-color);
+}
+
+/* Smaller cabin, in the gap left of the doors */
+.cwc_advent-strip__scene-cabin {
+  transform: translate(-134px, 137px) scale(0.6);
 }
 
 /* === Section Header === */
@@ -98,19 +144,21 @@
 /* === Doors === */
 .cwc_advent-strip__track {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(13, minmax(0, 1fr));
-  gap: 5px;
-  width: 100%;
-  max-width: 1250px;
-  justify-self: end;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
 }
 
 .cwc_advent-strip__card,
 .cwc_advent-strip__door {
   position: relative;
-  flex: 1 1 0;
+  flex: 0 0 104px;
   min-width: 0;
+  scroll-snap-align: start;
   aspect-ratio: 60 / 82;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -234,14 +282,39 @@
   color: var(--text-color);
 }
 
-/* Door 25 is double width, which fills two even rows */
-.cwc_advent-strip__track > :nth-child(25) {
-  grid-column: span 2;
-  aspect-ratio: auto;
+/* === Arrows (desktop) === */
+.cwc_advent-strip__nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
 }
 
-.cwc_advent-strip__track > :nth-child(25) .cwc_advent-strip__door-number {
-  width: 38%;
+.cwc_advent-strip__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--gold);
+  border-radius: 0;
+  background: transparent;
+  color: var(--highlight-color);
+  cursor: pointer;
+}
+
+.cwc_advent-strip__arrow:hover {
+  background-color: var(--door-top);
+}
+
+.cwc_advent-strip__arrow:focus-visible {
+  outline: 2px solid var(--highlight-color);
+  outline-offset: 2px;
+}
+
+.cwc_advent-strip__arrow svg {
+  width: 18px;
+  height: 18px;
 }
 
 /* === Progress (scrolling layout only) === */
@@ -290,7 +363,15 @@
   .cwc_advent-strip__container {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
-    padding: 20px 0 22px;
+    padding: 20px 0 34px;
+  }
+
+  .cwc_advent-strip .cwc_advent-strip__scene {
+    bottom: -8px;
+  }
+
+  .cwc_advent-strip__scene-cabin {
+    display: none;
   }
 
   .cwc_advent-strip__content {
@@ -327,10 +408,7 @@
   }
 
   .cwc_advent-strip__track {
-    display: flex;
     gap: 9px;
-    max-width: none;
-    box-sizing: border-box;
     padding: 0 1.25rem;
     overflow-x: auto;
     scroll-snap-type: x proximity;
@@ -346,15 +424,10 @@
   .cwc_advent-strip__door {
     flex: 0 0 78px;
     aspect-ratio: 78 / 108;
-    scroll-snap-align: start;
   }
 
-  .cwc_advent-strip__track > :nth-child(25) {
-    aspect-ratio: 78 / 108;
-  }
-
-  .cwc_advent-strip__track > :nth-child(25) .cwc_advent-strip__door-number {
-    width: 74%;
+  .cwc_advent-strip__nav {
+    display: none;
   }
 
   .cwc_advent-strip__tag {

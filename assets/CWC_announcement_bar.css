@@ -165,7 +165,7 @@
 .cwc_announcement-bar--holiday .cwc_announcement-bar__text strong {
   display: inline-block;
   padding: 0 8px;
-  background-color: var(--highlight-color);
+  background-color: var(--tag-bg);
   color: var(--section-bg);
 }
 

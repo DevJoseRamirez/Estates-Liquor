@@ -20,6 +20,7 @@
     --highlight-color: {{ bar_bold | default: '#F4F0E8' }};
     --arrow-color: {{ bar_arrow | default: '#F4F0E8' }};
     --dot-color: {{ bar_dot | default: '#C49340' }};
+    --tag-bg: {{ section.settings.holiday_tag_bg_color | default: '#FFFFFF' }};
     --text-size: {{ section.settings.text_size | default: 11 }}px;
     --padding-top: {{ section.settings.padding_top | default: 10 }}px;
     --padding-bottom: {{ section.settings.padding_bottom | default: 10 }}px;
@@ -232,20 +233,26 @@
       "type": "color",
       "id": "holiday_bg_color",
       "label": "Holiday Background Color",
-      "default": "#E9A23B"
+      "default": "#7A2226"
     },
     {
       "type": "color",
       "id": "holiday_accent_color",
       "label": "Holiday Accent Color",
-      "info": "Trees and the tag behind bold text",
-      "default": "#13241C"
+      "info": "Trees",
+      "default": "#E9A23B"
+    },
+    {
+      "type": "color",
+      "id": "holiday_tag_bg_color",
+      "label": "Holiday Tag Background Color",
+      "default": "#FFFFFF"
     },
     {
       "type": "color",
       "id": "holiday_text_color",
       "label": "Holiday Text Color",
-      "default": "#13241C"
+      "default": "#F4F0E8"
     },
     {
       "type": "header",
