@@ -33,6 +33,8 @@
   A closed door never prints its product, so the page source gives nothing away.
   When a door opens (or the HTML was cached before it did) the JS re-fetches
   this section with the Section Rendering API.
+  With a collection set, door N shows product N of it. A door block's title,
+  image and quote are only used if its product is blank or the same bottle.
 {%- endcomment -%}
 {%- liquid
   assign total = section.blocks.size
@@ -48,6 +50,11 @@
   endif
 
   if valid
+    assign use_collection = false
+    if section.settings.collection != blank
+      assign use_collection = true
+      assign door_products = section.settings.collection.products
+    endif
     assign now_ts = 'now' | date: '%s' | plus: 0
     assign elapsed = now_ts | minus: start_ts
     assign today = 0
@@ -89,6 +96,13 @@
     if open_count > 0
       assign featured_block = section.blocks[featured_index]
       assign featured = featured_block.settings.product
+      assign f_own = featured_block.settings
+      if use_collection
+        assign featured = door_products[featured_index]
+        if featured_block.settings.product != blank and featured_block.settings.product.id != featured.id
+          assign f_own = null
+        endif
+      endif
     endif
     assign featured_num = open_count | at_least: 1 | prepend: '0' | slice: -2, 2
     assign today_num = open_count | prepend: '0' | slice: -2, 2
@@ -107,8 +121,21 @@
   {% if request.design_mode %}data-design-mode{% endif %}
 >
   <div class="cwc_advent-calendar__hero">
+    {% if section.settings.hero_image != blank %}
+      <img class="cwc_advent-calendar__hero-image" src="{{ section.settings.hero_image | image_url: width: 2000 }}" srcset="{{ section.settings.hero_image | image_url: width: 900 }} 900w, {{ section.settings.hero_image | image_url: width: 2000 }} 2000w" sizes="100vw" alt="" width="{{ section.settings.hero_image.width }}" height="{{ section.settings.hero_image.height }}">
+    {% elsif section.settings.show_scene %}
+      <svg class="cwc_advent-calendar__scene" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <g class="cwc_advent-calendar__scene-stars"><circle cx="673" cy="-211" r="1.3"/><circle cx="1343" cy="-224" r="1"/><circle cx="1107" cy="-218" r="1.3"/><circle cx="1203" cy="-223" r="1.8"/><circle cx="449" cy="-226" r="1"/><circle cx="898" cy="-177" r="1"/><circle cx="502" cy="-219" r="1.8"/><circle cx="879" cy="-223" r="1.8"/><circle cx="263" cy="-202" r="1.8"/><circle cx="1294" cy="-156" r="1"/><circle cx="1191" cy="-156" r="1.3"/><circle cx="111" cy="-202" r="1"/><circle cx="1150" cy="-213" r="1.3"/><circle cx="868" cy="-212" r="1.8"/><circle cx="251" cy="-157" r="1.3"/><circle cx="1157" cy="-207" r="1"/><circle cx="1201" cy="-157" r="1.8"/><circle cx="394" cy="-183" r="1"/><circle cx="1131" cy="-222" r="1.8"/><circle cx="132" cy="-204" r="1.3"/><circle cx="1403" cy="-162" r="1.3"/><circle cx="653" cy="-171" r="1.8"/><circle cx="938" cy="-184" r="1.3"/><circle cx="518" cy="-207" r="1.8"/><circle cx="509" cy="-220" r="1.8"/><circle cx="624" cy="-163" r="1.3"/><circle cx="713" cy="-173" r="1.3"/><circle cx="1257" cy="-221" r="1"/><circle cx="1058" cy="-177" r="1"/><circle cx="1560" cy="-187" r="1"/><circle cx="1011" cy="-177" r="1"/><circle cx="1378" cy="-221" r="1.8"/><circle cx="1183" cy="-190" r="1.3"/><circle cx="1433" cy="-186" r="1.8"/><circle cx="36" cy="-103" r="1.4"/><circle cx="22" cy="-119" r="1.4"/><circle cx="1569" cy="-5" r="1.4"/><circle cx="1579" cy="-139" r="1.4"/><circle cx="34" cy="162" r="1.4"/><circle cx="12" cy="-39" r="1.4"/><circle cx="54" cy="-24" r="1.4"/><circle cx="1580" cy="-109" r="1.4"/><circle cx="1587" cy="131" r="1.4"/><circle cx="1547" cy="131" r="1.4"/><circle cx="1583" cy="44" r="1.4"/><circle cx="19" cy="-60" r="1.4"/><circle cx="14" cy="-144" r="1.4"/><circle cx="1553" cy="-6" r="1.4"/><circle cx="1548" cy="123" r="1.4"/><circle cx="28" cy="113" r="1.4"/></g>
+        <path class="cwc_advent-calendar__scene-hill" d="M0 290Q220 215 470 275T930 255T1330 265T1600 235V420H0Z"/>
+        <path class="cwc_advent-calendar__scene-back" d="M-20 249L-10 279H-14L-5 303H-12L0 330H-17V336H-23V330H-40L-28 303H-35L-26 279H-30ZM13 261L22 288H18L27 310H20L31 334H16V340H10V334H-5L6 310H-1L8 288H4ZM45 268L54 295H50L59 316H52L63 341H48V346H42V341H27L38 316H31L40 295H36ZM79 245L91 278H85L96 306H88L102 336H82V343H76V336H56L70 306H62L73 278H67ZM115 247L126 278H121L131 303H123L136 331H118V337H112V331H94L107 303H99L109 278H104ZM148 244L159 275H154L164 300H156L169 329H151V335H145V329H127L140 300H132L142 275H137ZM194 245L205 276H200L210 302H202L215 331H197V337H191V331H173L186 302H178L188 276H183ZM227 248L238 278H233L242 303H235L247 330H230V336H224V330H207L219 303H212L221 278H216ZM269 267L277 290H273L281 310H275L285 331H271V336H267V331H253L263 310H257L265 290H261ZM312 274L320 296H316L323 314H318L327 334H314V338H310V334H297L306 314H301L308 296H304ZM351 231L363 265H358L369 294H360L374 325H354V332H348V325H328L342 294H333L344 265H339ZM386 237L398 270H392L403 297H395L408 327H389V334H383V327H364L377 297H369L380 270H374ZM430 280L437 300H434L440 317H436L444 336H432V340H428V336H416L424 317H420L426 300H423ZM466 278L474 301H470L478 320H472L482 341H468V346H464V341H450L460 320H454L462 301H458ZM519 228L532 264H526L537 293H529L543 326H522V333H516V326H495L509 293H501L512 264H506ZM578 246L590 280H584L595 308H587L601 339H581V346H575V339H555L569 308H561L572 280H566ZM620 242L631 274H626L636 300H629L642 329H623V336H617V329H598L611 300H604L614 274H609ZM679 284L686 305H683L690 322H685L693 342H681V346H677V342H665L673 322H668L675 305H672ZM713 262L723 290H718L728 313H721L732 339H716V345H710V339H694L705 313H698L708 290H703ZM748 238L759 270H754L765 297H757L770 326H751V333H745V326H726L739 297H731L742 270H737ZM806 279L813 300H810L817 317H812L820 337H808V341H804V337H792L800 317H795L802 300H799ZM841 240L853 275H848L859 304H850L865 336H844V343H838V336H817L832 304H823L834 275H829ZM897 252L908 283H903L913 308H905L918 337H900V343H894V337H876L889 308H881L891 283H886ZM930 280L938 302H934L941 320H936L945 340H932V344H928V340H915L924 320H919L926 302H922ZM987 261L996 285H992L1000 306H994L1004 328H989V333H985V328H970L980 306H974L982 285H978ZM1021 268L1029 292H1026L1033 312H1028L1037 334H1023V339H1019V334H1005L1014 312H1009L1016 292H1013ZM1077 239L1089 273H1083L1094 300H1086L1100 331H1080V338H1074V331H1054L1068 300H1060L1071 273H1065ZM1117 240L1129 275H1124L1135 304H1126L1141 336H1120V343H1114V336H1093L1108 304H1099L1110 275H1105ZM1154 234L1166 269H1161L1172 298H1164L1178 331H1157V338H1151V331H1130L1144 298H1136L1147 269H1142ZM1197 273L1205 296H1201L1209 315H1203L1212 335H1199V340H1195V335H1182L1191 315H1185L1193 296H1189ZM1230 254L1239 281H1235L1244 303H1237L1248 327H1233V333H1227V327H1212L1223 303H1216L1225 281H1221ZM1285 254L1296 285H1291L1301 311H1293L1306 340H1288V346H1282V340H1264L1277 311H1269L1279 285H1274ZM1334 251L1345 283H1340L1350 309H1343L1356 338H1337V345H1331V338H1312L1325 309H1318L1328 283H1323ZM1372 270L1380 292H1376L1383 310H1378L1387 330H1374V334H1370V330H1357L1366 310H1361L1368 292H1364ZM1420 272L1428 294H1424L1432 313H1426L1435 333H1422V338H1418V333H1405L1414 313H1408L1416 294H1412ZM1475 275L1483 297H1479L1486 315H1481L1490 335H1477V339H1473V335H1460L1469 315H1464L1471 297H1467ZM1526 268L1535 293H1531L1539 314H1533L1543 337H1528V342H1524V337H1509L1519 314H1513L1521 293H1517ZM1570 266L1578 289H1574L1582 308H1576L1586 329H1572V334H1568V329H1554L1564 308H1558L1566 289H1562ZM1618 257L1627 284H1623L1632 305H1625L1636 330H1621V335H1615V330H1600L1611 305H1604L1613 284H1609ZM0 330H1600V420H0Z"/>
+        <path class="cwc_advent-calendar__scene-front" d="M20 202L43 267H32L53 320H37L64 379H26V392H14V379H-24L3 320H-13L8 267H-3ZM95 262L111 306H103L118 343H107L125 383H99V392H91V383H65L83 343H72L87 306H79ZM420 282L433 319H427L439 350H430L445 384H424V392H416V384H395L410 350H401L413 319H407ZM690 227L710 283H701L719 329H705L728 380H695V392H685V380H652L675 329H661L679 283H670ZM760 287L773 323H767L778 352H770L784 385H763V392H757V385H736L750 352H742L753 323H747ZM1180 272L1194 313H1188L1201 346H1191L1208 384H1184V392H1176V384H1152L1169 346H1159L1172 313H1166ZM1460 257L1476 303H1469L1484 341H1472L1491 383H1464V392H1456V383H1429L1448 341H1436L1451 303H1444ZM1540 187L1565 257H1553L1576 314H1559L1587 378H1547V392H1533V378H1493L1521 314H1504L1527 257H1515ZM1610 242L1628 293H1620L1636 335H1624L1644 382H1615V392H1605V382H1576L1596 335H1584L1600 293H1592Z"/>
+        <g class="cwc_advent-calendar__scene-cabin"><path class="cwc_advent-calendar__scene-wall" d="M520 338H610V392H520Z"/><path class="cwc_advent-calendar__scene-wall" d="M586 296h14v26h-14z"/><path class="cwc_advent-calendar__scene-snow" d="M508 342L565 300L622 342L616 346L565 312L514 346ZM584 293h18v6h-18z"/><path class="cwc_advent-calendar__scene-light" d="M532 354h18v18h-18zM580 354h18v18h-18zM557 358h16v34h-16z"/></g>
+        <path class="cwc_advent-calendar__scene-snow" d="M0 386Q200 366 430 386T860 384T1260 388T1600 376V420H0Z"/>
+      </svg>
+    {% else %}
     <svg class="cwc_advent-calendar__tree cwc_advent-calendar__tree--left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M12 6l-3-2M12 6l3-2M12 10l-4.5-2.5M12 10l4.5-2.5M12 14l-6-3M12 14l6-3M12 18l-7-3.5M12 18l7-3.5"/></svg>
     <svg class="cwc_advent-calendar__tree cwc_advent-calendar__tree--right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M12 6l-3-2M12 6l3-2M12 10l-4.5-2.5M12 10l4.5-2.5M12 14l-6-3M12 14l6-3M12 18l-7-3.5M12 18l7-3.5"/></svg>
+    {% endif %}
     <div class="cwc_advent-calendar__container">
       <div class="cwc_advent-calendar__hero-grid">
         <div class="cwc_advent-calendar__intro">
@@ -139,8 +166,8 @@
         <div class="cwc_advent-calendar__feature"{% if featured_block %} {{ featured_block.shopify_attributes }}{% endif %}>
           {% if featured != blank %}
             {%- liquid
-              assign f_title = featured_block.settings.title | default: featured.title
-              assign f_image = featured_block.settings.image | default: featured.featured_image
+              assign f_title = f_own.title | default: featured.title
+              assign f_image = f_own.image | default: featured.featured_image
               assign f_variant = featured.selected_or_first_available_variant
               assign f_label = section.settings.today_label
               if finished
@@ -156,10 +183,10 @@
               <span class="cwc_advent-calendar__tag cwc_advent-calendar__tag--today">{{ f_label | escape }} · Day {{ featured_num }}</span>
               <a class="cwc_advent-calendar__feature-title" href="{{ featured.url }}">{{ f_title | escape }}</a>
               <p class="cwc_advent-calendar__feature-price">{{ f_variant.price | money }}{% if f_variant.compare_at_price > f_variant.price %} <s>{{ f_variant.compare_at_price | money }}</s>{% endif %}</p>
-              {% if featured_block.settings.quote != blank %}
-                <div class="cwc_advent-calendar__quote cwc-rte">{{ featured_block.settings.quote }}</div>
-                {% if featured_block.settings.quote_by != blank %}
-                  <p class="cwc_advent-calendar__quote-by">{{ featured_block.settings.quote_by | escape }}</p>
+              {% if f_own.quote != blank %}
+                <div class="cwc_advent-calendar__quote cwc-rte">{{ f_own.quote }}</div>
+                {% if f_own.quote_by != blank %}
+                  <p class="cwc_advent-calendar__quote-by">{{ f_own.quote_by | escape }}</p>
                 {% endif %}
               {% endif %}
               {% if featured.available %}
@@ -212,17 +239,24 @@
             assign num = forloop.index | prepend: '0' | slice: -2, 2
             assign door_ts = forloop.index0 | times: 86400 | plus: start_ts | plus: 43200
             assign door_label = door_ts | date: '%b %-d'
+            assign p = block.settings.product
+            assign own = block.settings
+            if use_collection
+              assign p = door_products[forloop.index0]
+              if block.settings.product != blank and block.settings.product.id != p.id
+                assign own = null
+              endif
+            endif
             assign is_open = false
-            if forloop.index <= open_count and block.settings.product != blank
+            if forloop.index <= open_count and p != blank
               assign is_open = true
             endif
           -%}
           {% if is_open %}
             {%- liquid
-              assign p = block.settings.product
               assign p_variant = p.selected_or_first_available_variant
-              assign p_title = block.settings.title | default: p.title
-              assign p_image = block.settings.image | default: p.featured_image
+              assign p_title = own.title | default: p.title
+              assign p_image = own.image | default: p.featured_image
               assign is_today = false
               if forloop.index == today
                 assign is_today = true
@@ -271,7 +305,7 @@
 
 <script src="{{ 'CWC_advent_calendar.js' | asset_url }}" defer></script>
 {% elsif request.design_mode %}
-  <p class="cwc_advent-calendar__notice">Advent calendar: add at least one door, and enter the start date as YYYY-MM-DD, for example 2026-12-03.</p>
+  <p class="cwc_advent-calendar__notice">Advent calendar: add at least one door, and enter the start date as YYYY-MM-DD, for example 2026-12-01.</p>
 {% endif %}
 
 {% schema %}
@@ -286,7 +320,7 @@
       "type": "text",
       "id": "start_date",
       "label": "Start Date",
-      "default": "2026-12-03",
+      "default": "2026-12-01",
       "info": "YYYY-MM-DD. Door 1 opens at midnight store time on this date, then one door a day."
     },
     {
@@ -295,6 +329,12 @@
       "label": "Christmas Cutoff Date",
       "default": "2026-12-16",
       "info": "YYYY-MM-DD. Marks that day's door. Leave blank to hide."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Bottle Collection",
+      "info": "Product 1 is door 1, product 2 is door 2, and so on. Set the collection's sort to Manual. A door with no product stays closed. Replaces the products picked on the doors. Use the same one on the home page strip."
     },
     {
       "type": "range",
@@ -321,14 +361,26 @@
       "type": "richtext",
       "id": "hero_heading",
       "label": "Hero Heading",
-      "default": "<p>15 Days <strong>of Pour</strong></p>",
+      "default": "<p>25 Days <strong>of Christmas</strong></p>",
       "info": "Bold text is gold and italic."
     },
     {
       "type": "richtext",
       "id": "hero_text",
       "label": "Hero Text",
-      "default": "<p>A new bottle behind every door. One opens each day until the 17th.</p>"
+      "default": "<p>A new bottle behind every door. One opens each day through Christmas.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scene",
+      "label": "Show Christmas Scene",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Background Image",
+      "info": "Optional. Replaces the Christmas scene and is darkened so the text stays readable."
     },
     {
       "type": "header",
@@ -589,6 +641,36 @@
       "name": "CWC Advent Calendar",
       "category": "CWC Custom",
       "blocks": [
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
+        {
+          "type": "door"
+        },
         {
           "type": "door"
         },

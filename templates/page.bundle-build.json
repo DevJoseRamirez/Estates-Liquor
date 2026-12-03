@@ -30,15 +30,15 @@
         "step_2": {
           "type": "step",
           "settings": {
-            "label": "Reach $250, $600 or $1,200",
-            "label_mobile": "Reach a tier"
+            "label": "Reach $300",
+            "label_mobile": "Reach $300"
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "label": "Save $25, $60 or $120",
-            "label_mobile": "Save"
+            "label": "Get 10% off with XMAS10",
+            "label_mobile": "10% off"
           }
         }
       },
@@ -50,8 +50,8 @@
       "disabled": true,
       "settings": {
         "eyebrow": "Build-a-Box",
-        "heading": "<p>Build your box. <em>Save up to $120.</em></p>",
-        "subtext": "<p>Pick 3 or more bottles from the shelf below. Reach $250, $600 or $1,200 and take $25, $60 or $120 off your box.</p>",
+        "heading": "<p>Build your box. <em>Get 10% off.</em></p>",
+        "subtext": "<p>Pick 3 or more bottles from the shelf below. Reach $300 and take 10% off with code XMAS10.</p>",
         "bg_color": "#13241c",
         "text_color": "#ffffff",
         "bold_color": "#c49340",
@@ -66,6 +66,17 @@
     "bab_builder": {
       "type": "CWC_bab_builder",
       "blocks": {
+        "tier_xmas": {
+          "type": "tier",
+          "settings": {
+            "threshold": 300,
+            "reward_type": "percent_off",
+            "reward_product": "",
+            "reward_price": 1,
+            "reward_value": 10,
+            "reward_label": "10% off with XMAS10"
+          }
+        },
         "tier_1": {
           "type": "tier",
           "disabled": true,
@@ -139,6 +150,7 @@
         }
       },
       "block_order": [
+        "tier_xmas",
         "tier_1",
         "tier_2",
         "tier_3",
@@ -150,9 +162,9 @@
       ],
       "settings": {
         "show_tiers": false,
-        "eyebrow": "The rewards",
-        "heading": "<p>One box, <em>three tiers.</em></p>",
-        "subtext": "<p>Your highest tier wins. The reward bottle ships in the same box.</p>",
+        "eyebrow": "Holiday offer",
+        "heading": "<p>Reach $300, <em>get 10% off.</em></p>",
+        "subtext": "<p>Pick 3 or more bottles and enter code XMAS10 at checkout.</p>",
         "offer_enabled": true,
         "offer_end_date": "",
         "off_heading": "<p>The box is <em>restocking.</em></p>",
@@ -185,29 +197,29 @@
         "free_text": "Free",
         "box_title": "Your box",
         "empty_box_text": "Your box is empty. Add bottles from the shelf.",
-        "reward_line_label": "Box reward · [tier] tier",
+        "reward_line_label": "Enter code at checkout",
         "total_label": "Box total",
-        "est_total_label": "Est. box total",
+        "est_total_label": "Total with XMAS10",
         "button_empty_label": "Add [min] bottles to start",
         "button_few_label": "Add [remaining] more [bottles]",
-        "button_active_label": "Add box to cart · [total]",
+        "button_active_label": "Add box to cart",
         "button_adding_label": "Adding…",
         "add_error_text": "Something went wrong adding your box. Please try again.",
         "only_left_text": "Only [qty] left",
         "view_box_label": "View box",
         "keep_shopping_label": "Keep shopping",
         "bottles_in_box_label": "[count] [bottles] in box",
-        "box_note": "Have a code? Don't forget to enter it at checkout.",
+        "box_note": "10% off orders $300+. Ends Dec 27.",
         "status_empty_bold": "Start your box",
-        "status_empty_sub": "Add [min] or more bottles to unlock rewards.",
+        "status_empty_sub": "Add [min] or more bottles. Reach $300 to get 10% off.",
         "status_few_bold": "Add [remaining] more [bottles]",
-        "status_few_sub": "Boxes start at [min] bottles.",
+        "status_few_sub": "Boxes start at [min] bottles. Reach $300 to get 10% off.",
         "status_under_bold": "[amount] to go",
-        "status_under_sub": "Unlock [reward] [reward_price].",
+        "status_under_sub": "Reach $300 to get 10% off with code XMAS10.",
         "status_reached_bold": "[reward] added [reward_price]",
         "status_reached_sub": "[amount] more upgrades it to [next_reward].",
-        "status_top_bold": "Top reward unlocked",
-        "status_top_sub": "[reward] added [reward_price].",
+        "status_top_bold": "You unlocked 10% off",
+        "status_top_sub": "Enter code XMAS10 at checkout.",
         "status_no_tiers_bold": "Your box is ready",
         "bg_color": "#ffffff",
         "text_color": "#1c1c19",
@@ -224,7 +236,11 @@
         "ground_edge_color": "#e4ebe6",
         "sticky_offset": 24,
         "padding_top": 80,
-        "padding_bottom": 80
+        "padding_bottom": 80,
+        "code": "XMAS10",
+        "code_text": "Don't forget your code at checkout",
+        "code_copy_label": "Copy",
+        "code_copied_label": "Copied"
       }
     }
   },

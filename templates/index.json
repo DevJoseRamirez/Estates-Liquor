@@ -575,6 +575,154 @@
         "bg_color": "#ffffff"
       }
     },
+    "cwc_advent_strip": {
+      "type": "CWC_advent_strip",
+      "blocks": {
+        "door_01": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_02": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_03": {
+          "type": "door",
+          "settings": {
+            "product": "macallan-harmony-collection-rich-cacao-scotch-whisky"
+          }
+        },
+        "door_04": {
+          "type": "door",
+          "settings": {
+            "product": "william-larue-weller-2022-124-7-proof"
+          }
+        },
+        "door_05": {
+          "type": "door",
+          "settings": {
+            "product": "buffalo-trace-kosher-wheat-recipe-bourbon-750ml"
+          }
+        },
+        "door_06": {
+          "type": "door",
+          "settings": {
+            "product": "macallan-edition-no-6-750ml"
+          }
+        },
+        "door_07": {
+          "type": "door",
+          "settings": {
+            "product": "colonel-eh-taylor-small-batch-bourbon-750ml"
+          }
+        },
+        "door_08": {
+          "type": "door",
+          "settings": {
+            "product": "blantons-single-barrel"
+          }
+        },
+        "door_09": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_10": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_11": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_12": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_13": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_14": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_15": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_16": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_17": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_18": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_19": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_20": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_21": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_22": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_23": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_24": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_25": {
+          "type": "door",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "door_01",
+        "door_02",
+        "door_03",
+        "door_04",
+        "door_05",
+        "door_06",
+        "door_07",
+        "door_08",
+        "door_09",
+        "door_10",
+        "door_11",
+        "door_12",
+        "door_13",
+        "door_14",
+        "door_15",
+        "door_16",
+        "door_17",
+        "door_18",
+        "door_19",
+        "door_20",
+        "door_21",
+        "door_22",
+        "door_23",
+        "door_24",
+        "door_25"
+      ],
+      "settings": {
+        "link": "/pages/25-days-of-christmas",
+        "collection": "25-days-of-christmas"
+      }
+    },
     "cwc_review_strip": {
       "type": "CWC_review_strip",
       "blocks": {
@@ -1683,6 +1831,7 @@
     "cwc_home_hero",
     "cwc_quick_links",
     "cwc_promo_hero",
+    "cwc_advent_strip",
     "cwc_review_strip",
     "cwc_category_tiles",
     "cwc_product_tabs",

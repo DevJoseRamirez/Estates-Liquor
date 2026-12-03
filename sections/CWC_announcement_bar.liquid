@@ -2,20 +2,24 @@
   assign holiday = section.settings.holiday_style
   assign bar_bg = section.settings.bg_color
   assign bar_bold = section.settings.bold_color
+  assign bar_text = section.settings.text_color
+  assign bar_arrow = section.settings.arrow_color
+  assign bar_dot = section.settings.dot_color
   if holiday
     assign bar_bg = section.settings.holiday_bg_color
     assign bar_bold = section.settings.holiday_accent_color
+    assign bar_text = section.settings.holiday_text_color
+    assign bar_arrow = section.settings.holiday_text_color
+    assign bar_dot = section.settings.holiday_accent_color
   endif
 -%}
 {% style %}
   #cwc_announcement-bar-{{ section.id }} {
     --section-bg: {{ bar_bg | default: '#8B5A2B' }};
-    --text-color: {{ section.settings.text_color | default: '#F4F0E8' }};
+    --text-color: {{ bar_text | default: '#F4F0E8' }};
     --highlight-color: {{ bar_bold | default: '#F4F0E8' }};
-    --arrow-color: {{ section.settings.arrow_color | default: '#F4F0E8' }};
-    --dot-color: {{ section.settings.dot_color | default: '#C49340' }};
-    --snow-color: {{ section.settings.holiday_snow_color | default: '#FFFFFF' }};
-    --stripe-color: {{ section.settings.holiday_stripe_color | default: '#F4F0E8' }};
+    --arrow-color: {{ bar_arrow | default: '#F4F0E8' }};
+    --dot-color: {{ bar_dot | default: '#C49340' }};
     --text-size: {{ section.settings.text_size | default: 11 }}px;
     --padding-top: {{ section.settings.padding_top | default: 10 }}px;
     --padding-bottom: {{ section.settings.padding_bottom | default: 10 }}px;
@@ -221,32 +225,27 @@
       "type": "checkbox",
       "id": "holiday_style",
       "label": "Turn On Holiday Style",
-      "info": "Adds snow, trees and a candy cane edge. Turn off to go back to the regular colors",
+      "info": "Adds a small tree on each side and puts bold text in a tag. Turn off to go back to the regular colors",
       "default": false
     },
     {
       "type": "color",
       "id": "holiday_bg_color",
       "label": "Holiday Background Color",
-      "default": "#7A2226"
+      "default": "#E9A23B"
     },
     {
       "type": "color",
       "id": "holiday_accent_color",
       "label": "Holiday Accent Color",
-      "default": "#E9A23B"
+      "info": "Trees and the tag behind bold text",
+      "default": "#13241C"
     },
     {
       "type": "color",
-      "id": "holiday_snow_color",
-      "label": "Holiday Snow Color",
-      "default": "#FFFFFF"
-    },
-    {
-      "type": "color",
-      "id": "holiday_stripe_color",
-      "label": "Holiday Candy Stripe Color",
-      "default": "#F4F0E8"
+      "id": "holiday_text_color",
+      "label": "Holiday Text Color",
+      "default": "#13241C"
     },
     {
       "type": "header",

@@ -54,6 +54,89 @@
   pointer-events: none;
 }
 
+/* === Snow ===
+   Masked to the open areas so flakes never drift behind the copy */
+.cwc_christmas-cutoff__snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.55;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, #000 calc(50% - 560px), transparent calc(50% - 500px) calc(50% + 180px), #000 calc(50% + 260px));
+}
+
+/* Repeating 180px tile, moved down by exactly one tile per loop */
+.cwc_christmas-cutoff__snow::before {
+  content: '';
+  position: absolute;
+  inset: -180px 0 0;
+  background-image:
+    radial-gradient(circle at 20px 30px, var(--snow-color) 2px, transparent 2.5px),
+    radial-gradient(circle at 70px 110px, var(--snow-color) 1.5px, transparent 2px),
+    radial-gradient(circle at 115px 55px, var(--snow-color) 2.5px, transparent 3px),
+    radial-gradient(circle at 155px 145px, var(--snow-color) 1.5px, transparent 2px),
+    radial-gradient(circle at 40px 165px, var(--snow-color) 1px, transparent 1.5px);
+  background-size: 180px 180px;
+  animation: cwc-christmas-cutoff-snow 14s linear infinite;
+}
+
+@keyframes cwc-christmas-cutoff-snow {
+  to {
+    transform: translateY(180px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cwc_christmas-cutoff__snow::before {
+    animation: none;
+  }
+}
+
+/* === String Lights === */
+.cwc_christmas-cutoff--lights {
+  padding-top: calc(var(--padding-top) + 10px);
+}
+
+.cwc_christmas-cutoff__lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.cwc_christmas-cutoff__wire {
+  stroke: var(--border-color);
+  stroke-width: 1.2;
+}
+
+.cwc_christmas-cutoff__bulb {
+  fill: var(--light-gold);
+  animation: cwc-christmas-cutoff-twinkle 2.4s ease-in-out infinite;
+}
+
+.cwc_christmas-cutoff__bulb--b {
+  fill: var(--light-white);
+  animation-delay: -0.8s;
+}
+
+.cwc_christmas-cutoff__bulb--c {
+  fill: var(--light-green);
+  animation-delay: -1.6s;
+}
+
+@keyframes cwc-christmas-cutoff-twinkle {
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cwc_christmas-cutoff__bulb {
+    animation: none;
+  }
+}
+
 /* === Calendar === */
 .cwc_christmas-cutoff__calendar {
   grid-area: calendar;
@@ -190,7 +273,7 @@
   min-height: 106px;
   padding: 10px 14px;
   border: 1px solid var(--border-color);
-  background-color: rgba(255, 255, 255, 0.04);
+  background: linear-gradient(rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.04)) var(--section-bg);
 }
 
 .cwc_christmas-cutoff__countdown-number {
@@ -216,6 +299,12 @@
   white-space: nowrap;
 }
 
+.cwc_christmas-cutoff__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .cwc_christmas-cutoff__button {
   display: inline-flex;
   align-items: center;
@@ -234,9 +323,24 @@
   transition: filter 0.2s ease;
 }
 
+.cwc_christmas-cutoff__buttons--pair .cwc_christmas-cutoff__button {
+  min-height: 48px;
+}
+
+.cwc_christmas-cutoff__button--secondary {
+  background-color: var(--button-2-bg);
+  border: 1px solid var(--button-2-border);
+  color: var(--button-2-text);
+}
+
 .cwc_christmas-cutoff__button:hover {
   color: var(--button-text);
   filter: brightness(0.92);
+}
+
+.cwc_christmas-cutoff__button--secondary:hover {
+  background-color: var(--button-2-bg);
+  color: var(--button-2-text);
 }
 
 .cwc_christmas-cutoff__button:focus-visible {
@@ -249,6 +353,12 @@
   margin: 0;
   padding: 1rem;
   text-align: center;
+}
+
+@media screen and (max-width: 1360px) {
+  .cwc_christmas-cutoff__snow {
+    mask-image: linear-gradient(to right, transparent calc(100% - 380px), #000 calc(100% - 300px));
+  }
 }
 
 /* ==============================
@@ -311,6 +421,10 @@
     padding-bottom: var(--padding-bottom-mobile);
   }
 
+  .cwc_christmas-cutoff--lights {
+    padding-top: calc(var(--padding-top-mobile) + 10px);
+  }
+
   .cwc_christmas-cutoff__container {
     padding: 5px 1rem 0;
     grid-template-columns: auto minmax(0, 1fr);
@@ -331,6 +445,11 @@
 
   .cwc_christmas-cutoff div.cwc_christmas-cutoff__mobile-only {
     display: block;
+  }
+
+  /* Only the open corner beside the date */
+  .cwc_christmas-cutoff__snow {
+    mask-image: radial-gradient(ellipse 110px 100px at 100% 0, #000 60%, transparent);
   }
 
   .cwc_christmas-cutoff__tree {
@@ -408,8 +527,13 @@
     font-size: 0.625rem;
   }
 
-  .cwc_christmas-cutoff__button {
+  .cwc_christmas-cutoff__buttons {
     flex: 1 1 auto;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .cwc_christmas-cutoff__button {
     padding: 0 16px;
   }
 }

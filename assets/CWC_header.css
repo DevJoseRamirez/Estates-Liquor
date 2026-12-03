@@ -2345,3 +2345,52 @@ html.cwc-menu-locked {
     display: none;
   }
 }
+
+/* === Holiday Lights ===
+   Hang from the top edge of the top bar */
+.cwc_header__lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.cwc_header__wire {
+  stroke: var(--bar-accent);
+  stroke-width: 1.2;
+}
+
+.cwc_header__bulb {
+  fill: var(--light-red);
+  animation: cwc-header-twinkle 2.4s ease-in-out infinite;
+}
+
+.cwc_header__bulb--b {
+  fill: var(--light-gold);
+  animation-delay: -0.8s;
+}
+
+.cwc_header__bulb--c {
+  fill: var(--light-white);
+  animation-delay: -1.6s;
+}
+
+@keyframes cwc-header-twinkle {
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cwc_header__bulb {
+    animation: none;
+  }
+}
+
+/* Phones have less room above the logo, so clear the bulbs */
+@media screen and (max-width: 768px) {
+  .cwc_header--lights .cwc_header__top {
+    padding-top: calc(var(--padding-top-mobile) + 8px);
+  }
+}

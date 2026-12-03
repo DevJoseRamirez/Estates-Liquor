@@ -8,8 +8,15 @@
     --calendar-bg: {{ section.settings.calendar_bg_color | default: '#F4F0E8' }};
     --calendar-bar: {{ section.settings.calendar_bar_color | default: '#55161A' }};
     --calendar-text: {{ section.settings.calendar_text_color | default: '#13241C' }};
+    --snow-color: {{ section.settings.snow_color | default: '#FFFFFF' }};
+    --light-gold: {{ section.settings.light_gold_color | default: '#F2B84B' }};
+    --light-white: {{ section.settings.light_white_color | default: '#FFF6E0' }};
+    --light-green: {{ section.settings.light_green_color | default: '#58A77C' }};
     --button-bg: {{ section.settings.button_bg_color | default: '#E9A23B' }};
     --button-text: {{ section.settings.button_text_color | default: '#13241C' }};
+    --button-2-bg: {{ section.settings.button_2_bg_color | default: '#F4F0E8' }};
+    --button-2-text: {{ section.settings.button_2_text_color | default: '#13241C' }};
+    --button-2-border: {{ section.settings.button_2_border_color | default: '#F4F0E8' }};
     --padding-top: {{ section.settings.padding_top | default: 30 }}px;
     --padding-bottom: {{ section.settings.padding_bottom | default: 30 }}px;
     --padding-top-mobile: {{ section.settings.padding_top | default: 30 | times: 0.5 }}px;
@@ -55,6 +62,15 @@
     assign short_date = cal_month | append: '&nbsp;' | append: cal_day
     assign full_date = cal_weekday | append: ', ' | append: short_date
 
+    assign show_button = false
+    if section.settings.button_label != blank and section.settings.button_link != blank
+      assign show_button = true
+    endif
+    assign show_button_2 = false
+    if section.settings.button_2_label != blank and section.settings.button_2_link != blank
+      assign show_button_2 = true
+    endif
+
     assign heading = section.settings.heading | replace: '[date]', full_date | replace: '[short_date]', short_date
     assign subtext = section.settings.subtext | replace: '[date]', full_date | replace: '[short_date]', short_date
     assign subtext_mobile = section.settings.subtext_mobile | replace: '[date]', full_date | replace: '[short_date]', short_date
@@ -64,7 +80,7 @@
 {% if show_bar %}
   <section
     id="cwc_christmas-cutoff-{{ section.id }}"
-    class="cwc_christmas-cutoff"
+    class="cwc_christmas-cutoff{% if section.settings.show_lights %} cwc_christmas-cutoff--lights{% endif %}"
     aria-label="{{ section.settings.eyebrow | default: 'Delivery cutoff' | escape }}"
     data-cutoff-end="{{ cutoff_end }}"
     data-label-many="{{ section.settings.days_label | escape }}"
@@ -72,6 +88,20 @@
     data-label-today="{{ section.settings.today_label | escape }}"
     {% if request.design_mode %}data-design-mode{% endif %}
   >
+    {% if section.settings.show_snow %}
+      <div class="cwc_christmas-cutoff__snow" aria-hidden="true"></div>
+    {% endif %}
+    {% if section.settings.show_lights %}
+      <svg class="cwc_christmas-cutoff__lights" width="100%" height="18" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="cwc_christmas-cutoff-lights-{{ section.id }}" width="120" height="18" patternUnits="userSpaceOnUse">
+            <path class="cwc_christmas-cutoff__wire" d="M0 1Q20 12 40 1M40 1Q60 12 80 1M80 1Q100 12 120 1" fill="none"/>
+            <path class="cwc_christmas-cutoff__bulb cwc_christmas-cutoff__bulb--a" d="M20 7c-3.4 2.4-3.4 7 0 9 3.4-2 3.4-6.6 0-9z"/><path class="cwc_christmas-cutoff__bulb cwc_christmas-cutoff__bulb--b" d="M60 7c-3.4 2.4-3.4 7 0 9 3.4-2 3.4-6.6 0-9z"/><path class="cwc_christmas-cutoff__bulb cwc_christmas-cutoff__bulb--c" d="M100 7c-3.4 2.4-3.4 7 0 9 3.4-2 3.4-6.6 0-9z"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="18" fill="url(#cwc_christmas-cutoff-lights-{{ section.id }})"/>
+      </svg>
+    {% endif %}
     <div class="cwc_christmas-cutoff__container">
       {% if section.settings.show_tree %}
         <svg class="cwc_christmas-cutoff__tree" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true" focusable="false">
@@ -126,8 +156,15 @@
           </div>
         {% endif %}
 
-        {% if section.settings.button_label != blank and section.settings.button_link != blank %}
-          <a class="cwc_christmas-cutoff__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+        {% if show_button or show_button_2 %}
+          <div class="cwc_christmas-cutoff__buttons{% if show_button and show_button_2 %} cwc_christmas-cutoff__buttons--pair{% endif %}">
+            {% if show_button %}
+              <a class="cwc_christmas-cutoff__button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+            {% endif %}
+            {% if show_button_2 %}
+              <a class="cwc_christmas-cutoff__button cwc_christmas-cutoff__button--secondary" href="{{ section.settings.button_2_link }}">{{ section.settings.button_2_label | escape }}</a>
+            {% endif %}
+          </div>
         {% endif %}
       </div>
     </div>
@@ -181,12 +218,19 @@
     { "type": "header", "content": "Button" },
     { "type": "text", "id": "button_label", "label": "Button Label", "default": "Shop gifts" },
     { "type": "url", "id": "button_link", "label": "Button Link", "info": "The button is hidden until a link is set." },
+    { "type": "header", "content": "Second Button" },
+    { "type": "text", "id": "button_2_label", "label": "Button Label", "default": "Build a box" },
+    { "type": "url", "id": "button_2_link", "label": "Button Link", "info": "The button is hidden until a link is set." },
     { "type": "header", "content": "Colors" },
     { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#7A2226" },
     { "type": "color", "id": "text_color", "label": "Text Color", "default": "#F4F0E8" },
     { "type": "color", "id": "heading_color", "label": "Heading Color", "default": "#FFFFFF" },
     { "type": "color", "id": "bold_color", "label": "Heading Bold Color", "default": "#E9A23B" },
     { "type": "color", "id": "border_color", "label": "Border Color", "default": "#C49340" },
+    { "type": "color", "id": "snow_color", "label": "Snow Color", "default": "#FFFFFF" },
+    { "type": "color", "id": "light_gold_color", "label": "Light Color 1", "default": "#F2B84B" },
+    { "type": "color", "id": "light_white_color", "label": "Light Color 2", "default": "#FFF6E0" },
+    { "type": "color", "id": "light_green_color", "label": "Light Color 3", "default": "#58A77C" },
     { "type": "header", "content": "Calendar Colors" },
     { "type": "color", "id": "calendar_bg_color", "label": "Calendar Background Color", "default": "#F4F0E8" },
     { "type": "color", "id": "calendar_bar_color", "label": "Calendar Bar Color", "default": "#55161A" },
@@ -194,8 +238,14 @@
     { "type": "header", "content": "Button Colors" },
     { "type": "color", "id": "button_bg_color", "label": "Button Background Color", "default": "#E9A23B" },
     { "type": "color", "id": "button_text_color", "label": "Button Text Color", "default": "#13241C" },
+    { "type": "header", "content": "Second Button Colors" },
+    { "type": "color", "id": "button_2_bg_color", "label": "Button Background Color", "default": "#F4F0E8" },
+    { "type": "color", "id": "button_2_text_color", "label": "Button Text Color", "default": "#13241C" },
+    { "type": "color", "id": "button_2_border_color", "label": "Button Border Color", "default": "#F4F0E8" },
     { "type": "header", "content": "Layout" },
-    { "type": "checkbox", "id": "show_tree", "label": "Show Tree Watermark", "default": true },
+    { "type": "checkbox", "id": "show_tree", "label": "Show Tree Watermark", "default": false },
+    { "type": "checkbox", "id": "show_lights", "label": "Show String Lights", "default": true },
+    { "type": "checkbox", "id": "show_snow", "label": "Show Falling Snow", "default": true },
     { "type": "header", "content": "Spacing" },
     { "type": "range", "id": "padding_top", "label": "Padding Top", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 30 },
     { "type": "range", "id": "padding_bottom", "label": "Padding Bottom", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 30 }

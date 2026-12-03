@@ -45,6 +45,8 @@
   background: radial-gradient(ellipse 55% 80% at 78% 50%, var(--hero-glow) 0%, var(--hero-bg) 60%, var(--hero-edge) 100%);
   border-bottom: 3px solid var(--gold);
   color: var(--hero-text);
+  /* tersting */
+  border-bottom: none !important;
 }
 
 .cwc_advent-calendar__tree {
@@ -66,6 +68,54 @@
   width: 160px;
   opacity: 0.1;
   transform: rotate(18deg);
+}
+
+/* === Hero Scene === */
+.cwc_advent-calendar__scene {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 300px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cwc_advent-calendar__scene-stars {
+  fill: var(--hero-text);
+  opacity: 0.45;
+}
+
+.cwc_advent-calendar__scene-hill {
+  fill: var(--hero-glow);
+  opacity: 0.55;
+}
+
+.cwc_advent-calendar__scene-back {
+  fill: var(--door-top);
+  opacity: 0.8;
+}
+
+.cwc_advent-calendar__scene-front,
+.cwc_advent-calendar__scene-wall {
+  fill: var(--hero-edge);
+}
+
+.cwc_advent-calendar__scene-light {
+  fill: var(--highlight-color);
+}
+
+.cwc_advent-calendar__scene-snow {
+  fill: var(--hero-text);
+}
+
+.cwc_advent-calendar__hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45);
 }
 
 .cwc_advent-calendar__hero-grid {
@@ -107,15 +157,15 @@
   margin-top: 22px;
 }
 
-.cwc_advent-calendar__hero-heading > * {
+.cwc_advent-calendar__hero-heading>* {
   font-family: var(--cwc-font-heading);
-  font-size: 5.25rem;
+  font-size: 4.5rem;
   font-weight: 400;
   line-height: 0.98;
   color: var(--hero-text);
 }
 
-.cwc_advent-calendar__hero-heading > * strong {
+.cwc_advent-calendar__hero-heading>* strong {
   display: block;
   font-weight: 400;
   font-style: italic;
@@ -127,7 +177,7 @@
   margin-top: 22px;
 }
 
-.cwc_advent-calendar__hero-text > * {
+.cwc_advent-calendar__hero-text>* {
   font-size: 1.125rem;
   line-height: 1.5;
   color: var(--hero-text);
@@ -333,7 +383,7 @@
   border-left: 2px solid var(--gold);
 }
 
-.cwc_advent-calendar__quote > * {
+.cwc_advent-calendar__quote>* {
   font-family: var(--cwc-font-heading);
   font-size: 1rem;
   font-style: italic;
@@ -412,14 +462,15 @@
   letter-spacing: 0.18em;
 }
 
-.cwc_advent-calendar__quote ~ .cwc_advent-calendar__button--hero,
-.cwc_advent-calendar__feature-price + .cwc_advent-calendar__button--hero {
+.cwc_advent-calendar__quote~.cwc_advent-calendar__button--hero,
+.cwc_advent-calendar__feature-price+.cwc_advent-calendar__button--hero {
   margin-top: auto;
 }
 
 /* === Section Header === */
 .cwc_advent-calendar__body {
-  padding-top: var(--padding-top);
+  background-color: #ffffff;
+  padding-top: calc(var(--padding-top) * 0.5);
   padding-bottom: var(--padding-bottom);
 }
 
@@ -454,7 +505,7 @@
   margin-top: 14px;
 }
 
-.cwc_advent-calendar__content-heading > * {
+.cwc_advent-calendar__content-heading>* {
   font-family: var(--cwc-font-heading);
   font-size: 2.75rem;
   font-weight: 400;
@@ -462,7 +513,7 @@
   color: var(--text-color);
 }
 
-.cwc_advent-calendar__content-heading > * strong {
+.cwc_advent-calendar__content-heading>* strong {
   font-weight: 400;
   font-style: italic;
   color: var(--highlight-color);
@@ -472,7 +523,7 @@
   margin-top: 10px;
 }
 
-.cwc_advent-calendar__content-subtext > * {
+.cwc_advent-calendar__content-subtext>* {
   font-family: var(--cwc-font-mono);
   font-size: 0.6875rem;
   line-height: 1.5;
@@ -613,7 +664,7 @@
   opacity: 0.14;
 }
 
-.cwc_advent-calendar__door > * {
+.cwc_advent-calendar__door>* {
   position: absolute;
   z-index: 1;
 }
@@ -702,8 +753,8 @@
    Tablet Responsive
    ============================== */
 @media screen and (max-width: 1199px) {
-  .cwc_advent-calendar__hero-heading > * {
-    font-size: 4rem;
+  .cwc_advent-calendar__hero-heading>* {
+    font-size: 3.5rem;
   }
 
   .cwc_advent-calendar__hero-grid {
@@ -742,7 +793,7 @@
     grid-template-rows: none;
   }
 
-  .cwc_advent-calendar__hero-heading > * strong {
+  .cwc_advent-calendar__hero-heading>* strong {
     display: inline;
   }
 
@@ -762,16 +813,26 @@
   .cwc_advent-calendar__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  /* Door 25 would sit alone on its row, so it fills the row */
+  .cwc_advent-calendar__grid> :last-child:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ==============================
    Mobile Responsive
    ============================== */
 @media screen and (max-width: 768px) {
+
   .cwc_advent-calendar__hero,
   .cwc_advent-calendar__body {
     padding-top: var(--padding-top-mobile);
     padding-bottom: var(--padding-bottom-mobile);
+  }
+
+  .cwc_advent-calendar__body {
+    padding-top: calc(var(--padding-top-mobile) * 0.5);
   }
 
   .cwc_advent-calendar__hero {
@@ -811,7 +872,7 @@
     margin-top: 16px;
   }
 
-  .cwc_advent-calendar__hero-heading > * {
+  .cwc_advent-calendar__hero-heading>* {
     font-size: clamp(2.5rem, 13vw, 3.25rem);
   }
 
@@ -819,7 +880,7 @@
     margin-top: 12px;
   }
 
-  .cwc_advent-calendar__hero-text > * {
+  .cwc_advent-calendar__hero-text>* {
     font-size: 0.9375rem;
   }
 
@@ -892,11 +953,11 @@
     margin-bottom: 28px;
   }
 
-  .cwc_advent-calendar__content-heading > * {
+  .cwc_advent-calendar__content-heading>* {
     font-size: 2rem;
   }
 
-  .cwc_advent-calendar__content-subtext > * {
+  .cwc_advent-calendar__content-subtext>* {
     font-size: 0.625rem;
     letter-spacing: 0.12em;
   }

@@ -27,7 +27,7 @@
           "type": "announcement",
           "settings": {
             "text": "<p>🎄 10% off orders $300+ with code <strong>XMAS10</strong>. Ends Dec 27.🎄</p>",
-            "text_mobile": "",
+            "text_mobile": "<p>10% off $300+ with <strong>XMAS10</strong></p>",
             "link": "https://estatesliquor.com/collections/just-landed?sort_by=created-descending&filter.v.availability=1&filter.v.price.gte=100"
           }
         },
@@ -79,7 +79,10 @@
         "dot_color": "#c49340",
         "holiday_style": true,
         "padding_top": 2,
-        "padding_bottom": 2
+        "padding_bottom": 2,
+        "holiday_bg_color": "#e9a23b",
+        "holiday_accent_color": "#13241c",
+        "holiday_text_color": "#13241c"
       }
     },
     "cwc_header_JMrPr8": {
@@ -297,7 +300,8 @@
         "promo_price_color": "#e9a23b",
         "drawer_footer_bg_color": "#13241c",
         "padding_top": 15,
-        "padding_bottom": 15
+        "padding_bottom": 15,
+        "show_lights": true
       }
     },
     "cwc_trust_ribbon": {
@@ -355,14 +359,20 @@
         "mobile_speed": 20,
         "holiday_style": true,
         "padding_top": 4,
-        "padding_bottom": 4
+        "padding_bottom": 4,
+        "holiday_bg_color": "#13241c"
       }
     },
     "cwc_christmas_cutoff": {
       "type": "CWC_christmas_cutoff",
       "settings": {
         "cutoff_date": "2026-12-16",
-        "button_link": "shopify://collections/bundles-gifts"
+        "button_link": "shopify://collections/bundles-gifts",
+        "button_2_label": "Build a box",
+        "button_2_link": "/pages/bundle-builder",
+        "show_tree": false,
+        "show_snow": true,
+        "show_lights": false
       }
     },
     "header": {

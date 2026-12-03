@@ -22,40 +22,48 @@
       "blocks": {
         "door_01": {
           "type": "door",
+          "settings": {}
+        },
+        "door_02": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_03": {
+          "type": "door",
           "settings": {
             "product": "macallan-harmony-collection-rich-cacao-scotch-whisky",
             "title": "Macallan Harmony Rich Cacao"
           }
         },
-        "door_02": {
+        "door_04": {
           "type": "door",
           "settings": {
             "product": "william-larue-weller-2022-124-7-proof",
             "title": "William Larue Weller 2022"
           }
         },
-        "door_03": {
+        "door_05": {
           "type": "door",
           "settings": {
             "product": "buffalo-trace-kosher-wheat-recipe-bourbon-750ml",
             "title": "Buffalo Trace Kosher Wheat Recipe"
           }
         },
-        "door_04": {
+        "door_06": {
           "type": "door",
           "settings": {
             "product": "macallan-edition-no-6-750ml",
             "title": "Macallan Edition No. 6"
           }
         },
-        "door_05": {
+        "door_07": {
           "type": "door",
           "settings": {
             "product": "colonel-eh-taylor-small-batch-bourbon-750ml",
             "title": "Colonel E.H. Taylor Small Batch"
           }
         },
-        "door_06": {
+        "door_08": {
           "type": "door",
           "settings": {
             "product": "blantons-single-barrel",
@@ -63,14 +71,6 @@
             "quote": "<p>The one everybody knows by the horse on the cork. Still the easiest yes under the tree.</p>",
             "quote_by": "Dillon · Estates Liquor"
           }
-        },
-        "door_07": {
-          "type": "door",
-          "settings": {}
-        },
-        "door_08": {
-          "type": "door",
-          "settings": {}
         },
         "door_09": {
           "type": "door",
@@ -99,6 +99,46 @@
         "door_15": {
           "type": "door",
           "settings": {}
+        },
+        "door_16": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_17": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_18": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_19": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_20": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_21": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_22": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_23": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_24": {
+          "type": "door",
+          "settings": {}
+        },
+        "door_25": {
+          "type": "door",
+          "settings": {}
         }
       },
       "block_order": [
@@ -116,51 +156,25 @@
         "door_12",
         "door_13",
         "door_14",
-        "door_15"
+        "door_15",
+        "door_16",
+        "door_17",
+        "door_18",
+        "door_19",
+        "door_20",
+        "door_21",
+        "door_22",
+        "door_23",
+        "door_24",
+        "door_25"
       ],
-      "settings": {}
-    },
-    "advent_notify": {
-      "type": "CWC_advent_notify",
-      "settings": {}
-    },
-    "advent_steps": {
-      "type": "CWC_advent_steps",
-      "blocks": {
-        "step_1": {
-          "type": "step",
-          "settings": {
-            "title": "A new door every day",
-            "text": "<p>Opens at midnight Pacific, Dec 3 through Dec 17.</p>"
-          }
-        },
-        "step_2": {
-          "type": "step",
-          "settings": {
-            "title": "Missed a day?",
-            "text": "<p>Earlier doors stay open while the bottles last.</p>"
-          }
-        },
-        "step_3": {
-          "type": "step",
-          "settings": {
-            "title": "Order by Dec 16",
-            "text": "<p>Day 14 is the last day to order for Christmas delivery.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "step_1",
-        "step_2",
-        "step_3"
-      ],
-      "settings": {}
+      "settings": {
+        "collection": "25-days-of-christmas"
+      }
     }
   },
   "order": [
     "main",
-    "advent_calendar",
-    "advent_notify",
-    "advent_steps"
+    "advent_calendar"
   ]
 }

@@ -113,72 +113,6 @@
   color: #5C5C57;
 }
 
-/* === Holiday Style === */
-.cwc_trust-ribbon--holiday {
-  padding-top: 0;
-  padding-bottom: calc(var(--padding-bottom) + 4px);
-  border-bottom-width: 0;
-}
-
-.cwc_trust-ribbon__lights {
-  display: block;
-  margin-bottom: 4px;
-}
-
-.cwc_trust-ribbon__wire {
-  stroke: var(--border-color);
-  stroke-width: 1.2;
-}
-
-.cwc_trust-ribbon__bulb {
-  fill: var(--light-red);
-  animation: cwc-trust-ribbon-twinkle 2.4s ease-in-out infinite;
-}
-
-.cwc_trust-ribbon__bulb--b {
-  fill: var(--light-gold);
-  animation-delay: -0.8s;
-}
-
-.cwc_trust-ribbon__bulb--c {
-  fill: var(--light-white);
-  animation-delay: -1.6s;
-}
-
-.cwc_trust-ribbon__card-flake {
-  display: none;
-  flex: 0 0 auto;
-  width: 12px;
-  height: 12px;
-  margin-right: 8px;
-  color: var(--icon-color);
-}
-
-/* A snowflake takes the place of each divider line */
-.cwc_trust-ribbon--holiday.cwc_trust-ribbon--dividers .cwc_trust-ribbon__card+.cwc_trust-ribbon__card::before {
-  display: none;
-}
-
-.cwc_trust-ribbon--holiday.cwc_trust-ribbon--dividers .cwc_trust-ribbon__card+.cwc_trust-ribbon__card .cwc_trust-ribbon__card-flake {
-  display: block;
-  position: absolute;
-  left: -6px;
-  top: 50%;
-  margin: -6px 0 0;
-}
-
-@keyframes cwc-trust-ribbon-twinkle {
-  50% {
-    opacity: 0.65;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cwc_trust-ribbon__bulb {
-    animation: none;
-  }
-}
-
 /* ==============================
    Tablet Responsive
    ============================== */
@@ -200,11 +134,6 @@
     --tr-icon-size: 14px;
     padding-top: var(--padding-top-mobile);
     padding-bottom: var(--padding-bottom-mobile);
-  }
-
-  .cwc_trust-ribbon--holiday {
-    padding-top: 0;
-    padding-bottom: calc(var(--padding-bottom-mobile) + 4px);
   }
 
   .cwc_trust-ribbon__container {
@@ -253,23 +182,6 @@
 
   .cwc_trust-ribbon__card-icon {
     margin-right: 8px;
-  }
-
-  /* Snowflakes stand in for the diamonds */
-  .cwc_trust-ribbon--holiday .cwc_trust-ribbon__card .cwc_trust-ribbon__card-diamond {
-    display: none;
-  }
-
-  .cwc_trust-ribbon--holiday.cwc_trust-ribbon--dividers .cwc_trust-ribbon__card .cwc_trust-ribbon__card-flake,
-  .cwc_trust-ribbon--holiday.cwc_trust-ribbon--dividers .cwc_trust-ribbon__card+.cwc_trust-ribbon__card .cwc_trust-ribbon__card-flake {
-    display: none;
-  }
-
-  .cwc_trust-ribbon--holiday.cwc_trust-ribbon--mobile-diamonds .cwc_trust-ribbon__card .cwc_trust-ribbon__card-flake,
-  .cwc_trust-ribbon--holiday.cwc_trust-ribbon--mobile-diamonds .cwc_trust-ribbon__card+.cwc_trust-ribbon__card .cwc_trust-ribbon__card-flake {
-    display: block;
-    position: static;
-    margin: 0 8px 0 0;
   }
 }
 

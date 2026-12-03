@@ -37,6 +37,9 @@
     --pn-highlight: {{ section.settings.bold_color | default: '#8A6A2E' }};
     --pn-hover: {{ section.settings.hover_bg_color | default: '#F4F0E8' }};
     --pn-line: {{ section.settings.border_color | default: '#ECECE8' }};
+    --light-red: {{ section.settings.light_red_color | default: '#E5484D' }};
+    --light-gold: {{ section.settings.light_gold_color | default: '#F2B84B' }};
+    --light-white: {{ section.settings.light_white_color | default: '#FFF6E0' }};
     --logo-width: {{ section.settings.logo_width | default: 150 }}px;
     --logo-width-mobile: {{ section.settings.logo_width_mobile | default: 130 }}px;
     --padding-top: {{ section.settings.padding_top | default: 15 }}px;
@@ -153,7 +156,7 @@
 
 <header
   id="cwc_header-{{ section.id }}"
-  class="cwc_header cwc_header--mode-{{ scroll_mode }}{% if section.settings.enable_sticky %} cwc_header--sticky{% endif %}{% if section.settings.show_border %} cwc_header--bordered{% endif %}{% if section.settings.desktop_layout == 'logo_center' %} cwc_header--logo-center{% endif %}"
+  class="cwc_header{% if section.settings.show_lights %} cwc_header--lights{% endif %} cwc_header--mode-{{ scroll_mode }}{% if section.settings.enable_sticky %} cwc_header--sticky{% endif %}{% if section.settings.show_border %} cwc_header--bordered{% endif %}{% if section.settings.desktop_layout == 'logo_center' %} cwc_header--logo-center{% endif %}"
   data-section-id="{{ section.id }}"
   data-sticky="{{ section.settings.enable_sticky }}"
   data-hide-on-scroll="{{ section.settings.hide_on_scroll }}"
@@ -164,6 +167,17 @@
     under this bar (keep logo and search) or this bar slides away (keep menu).
   {% endcomment %}
   <div class="cwc_header__top" data-cwc-header-top>
+    {% if section.settings.show_lights %}
+      <svg class="cwc_header__lights" width="100%" height="18" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="cwc_header-lights-{{ section.id }}" width="120" height="18" patternUnits="userSpaceOnUse">
+            <path class="cwc_header__wire" d="M0 1Q20 12 40 1M40 1Q60 12 80 1M80 1Q100 12 120 1" fill="none"/>
+            <path class="cwc_header__bulb cwc_header__bulb--a" d="M20 7c-3.4 2.4-3.4 7 0 9 3.4-2 3.4-6.6 0-9z"/><path class="cwc_header__bulb cwc_header__bulb--b" d="M60 7c-3.4 2.4-3.4 7 0 9 3.4-2 3.4-6.6 0-9z"/><path class="cwc_header__bulb cwc_header__bulb--c" d="M100 7c-3.4 2.4-3.4 7 0 9 3.4-2 3.4-6.6 0-9z"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="18" fill="url(#cwc_header-lights-{{ section.id }})"/>
+      </svg>
+    {% endif %}
     <div class="cwc_header__container cwc_header__top-inner">
 
       <div class="cwc_header__mobile-actions">
@@ -878,6 +892,34 @@
       "id": "drawer_footer_bg_color",
       "label": "Footer Background",
       "default": "#13241C"
+    },
+    {
+      "type": "header",
+      "content": "Holiday Lights"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_lights",
+      "label": "Show String Lights",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "light_red_color",
+      "label": "Light Color 1",
+      "default": "#E5484D"
+    },
+    {
+      "type": "color",
+      "id": "light_gold_color",
+      "label": "Light Color 2",
+      "default": "#F2B84B"
+    },
+    {
+      "type": "color",
+      "id": "light_white_color",
+      "label": "Light Color 3",
+      "default": "#FFF6E0"
     },
     {
       "type": "header",

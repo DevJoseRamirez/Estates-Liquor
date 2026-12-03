@@ -1051,6 +1051,62 @@
   cursor: pointer;
 }
 
+/* Discount code: dashed until the tier is reached, then filled */
+.cwc_bab-builder__code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--accent-text);
+}
+
+.cwc_bab-builder__code--ready {
+  border: 1px solid var(--accent-color);
+  background-color: color-mix(in srgb, var(--accent-color) 18%, var(--card-bg));
+}
+
+.cwc_bab-builder__code p {
+  margin: 0;
+}
+
+.cwc_bab-builder__code-text {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.cwc_bab-builder__code-value {
+  font-family: var(--cwc-font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  color: var(--dark-color);
+}
+
+.cwc_bab-builder__code-copy {
+  flex: 0 0 auto;
+  min-width: 84px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--dark-color);
+  color: #ffffff;
+  font-family: var(--cwc-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cwc_bab-builder__code-copy:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
 .cwc_bab-builder__box-note {
   margin-top: 12px !important;
   font-size: 12px;

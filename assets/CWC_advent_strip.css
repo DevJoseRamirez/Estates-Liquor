@@ -1,0 +1,412 @@
+/* ==============================
+   CWC Advent Strip
+   Home page teaser for the advent calendar.
+   ============================== */
+
+/* === Section Wrapper === */
+.cwc_advent-strip {
+  --line: rgba(196, 147, 64, 0.5);
+
+  background-color: var(--section-bg);
+  color: var(--text-color);
+  padding: var(--padding-top) var(--side-gap) var(--padding-bottom);
+  font-family: var(--cwc-font-body);
+}
+
+.cwc_advent-strip[hidden] {
+  display: none;
+}
+
+.cwc_advent-strip p {
+  margin: 0;
+}
+
+/* Full width, to line up with the hero cards above */
+.cwc_advent-strip__container {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding: 26px 30px;
+  background-color: var(--panel-bg);
+  border-top: 3px solid var(--gold);
+}
+
+.cwc_advent-strip .cwc_advent-strip__mobile-only {
+  display: none;
+}
+
+/* === Section Header === */
+.cwc_advent-strip__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--cwc-font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--gold);
+}
+
+.cwc_advent-strip__eyebrow-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.cwc_advent-strip__content-heading > * {
+  padding: 8px 0 10px;
+  font-family: var(--cwc-font-heading);
+  font-size: 1.875rem;
+  font-weight: 400;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--text-color);
+}
+
+.cwc_advent-strip__content-heading > * strong {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--highlight-color);
+}
+
+.cwc_advent-strip__link {
+  display: inline-block;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--cwc-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--text-color);
+}
+
+.cwc_advent-strip__link:hover {
+  color: var(--highlight-color);
+}
+
+.cwc_advent-strip a:focus-visible {
+  outline: 2px solid var(--highlight-color);
+  outline-offset: 2px;
+}
+
+/* === Doors === */
+.cwc_advent-strip__track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+  max-width: 1250px;
+  justify-self: end;
+}
+
+.cwc_advent-strip__card,
+.cwc_advent-strip__door {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 60 / 82;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.cwc_advent-strip__card {
+  background: radial-gradient(ellipse 70% 75% at 50% 48%, #ffffff 0%, #e4ebe6 100%);
+}
+
+.cwc_advent-strip__card img {
+  position: absolute;
+  left: 8%;
+  top: 25%;
+  width: 84%;
+  height: 68%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.3s ease;
+}
+
+.cwc_advent-strip__card:hover img {
+  transform: scale(1.05);
+}
+
+.cwc_advent-strip__card--soldout img {
+  opacity: 0.35;
+}
+
+.cwc_advent-strip__card--today,
+.cwc_advent-strip__door--today {
+  border: 2px solid var(--highlight-color);
+}
+
+.cwc_advent-strip__tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 5px;
+  background-color: #f4f0e8;
+  font-family: var(--cwc-font-mono);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--panel-bg);
+}
+
+.cwc_advent-strip__card--today .cwc_advent-strip__tag {
+  background-color: var(--highlight-color);
+}
+
+.cwc_advent-strip__door {
+  background: linear-gradient(165deg, var(--door-top) 0%, var(--door-bottom) 70%);
+}
+
+.cwc_advent-strip__door::before,
+.cwc_advent-strip__door::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--gold);
+  opacity: 0.3;
+}
+
+.cwc_advent-strip__door::after {
+  inset: 8px;
+  opacity: 0.14;
+}
+
+.cwc_advent-strip__door > span {
+  position: absolute;
+  z-index: 1;
+}
+
+.cwc_advent-strip__door-number {
+  left: 50%;
+  top: 46%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 74%;
+  aspect-ratio: 45 / 33;
+  transform: translate(-50%, -50%);
+  border-radius: 99px;
+  background: linear-gradient(180deg, #e3c27a 0%, var(--gold) 45%, #8a6a2e 100%);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  font-family: var(--cwc-font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--door-bottom);
+}
+
+.cwc_advent-strip__door-date {
+  left: 0;
+  right: 0;
+  bottom: 12%;
+  text-align: center;
+  font-family: var(--cwc-font-mono);
+  font-size: 0.5625rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--gold);
+}
+
+.cwc_advent-strip__cutoff {
+  top: 6px;
+  left: 50%;
+  padding: 2px 4px;
+  transform: translateX(-50%);
+  background-color: var(--cutoff);
+  font-family: var(--cwc-font-mono);
+  font-size: 0.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+
+/* Door 25 is double width, which fills two even rows */
+.cwc_advent-strip__track > :nth-child(25) {
+  grid-column: span 2;
+  aspect-ratio: auto;
+}
+
+.cwc_advent-strip__track > :nth-child(25) .cwc_advent-strip__door-number {
+  width: 38%;
+}
+
+/* === Progress (scrolling layout only) === */
+.cwc_advent-strip__progress {
+  display: none;
+}
+
+.cwc_advent-strip__step {
+  position: relative;
+  flex: 1 1 0;
+  height: 6px;
+  border: 1px solid var(--line);
+}
+
+.cwc_advent-strip__step--done {
+  background-color: var(--gold);
+  border-color: var(--gold);
+}
+
+.cwc_advent-strip__step--today {
+  background-color: var(--highlight-color);
+  border-color: var(--highlight-color);
+  box-shadow: 0 0 0 3px rgba(233, 162, 59, 0.25);
+}
+
+.cwc_advent-strip__step--cutoff::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 1px;
+  height: 8px;
+  background-color: #b4494e;
+}
+
+/* === Theme Editor Notice === */
+.cwc_advent-strip__notice {
+  padding: 1rem;
+  text-align: center;
+}
+
+/* ==============================
+   Tablet Responsive: doors scroll sideways
+   ============================== */
+@media screen and (max-width: 1199px) {
+  .cwc_advent-strip__container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 0 22px;
+  }
+
+  .cwc_advent-strip__content {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 1.25rem;
+  }
+
+  .cwc_advent-strip__eyebrow {
+    display: none;
+  }
+
+  .cwc_advent-strip__content-heading > * {
+    padding: 0;
+    font-size: 1.5rem;
+  }
+
+  .cwc_advent-strip__link {
+    padding: 8px 0;
+    border: 0;
+    font-size: 0.625rem;
+    font-weight: 500;
+    color: var(--gold);
+  }
+
+  .cwc_advent-strip .cwc_advent-strip__desktop-only {
+    display: none;
+  }
+
+  .cwc_advent-strip .cwc_advent-strip__mobile-only {
+    display: inline;
+  }
+
+  .cwc_advent-strip__track {
+    display: flex;
+    gap: 9px;
+    max-width: none;
+    box-sizing: border-box;
+    padding: 0 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 1.25rem;
+    scrollbar-width: none;
+  }
+
+  .cwc_advent-strip__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cwc_advent-strip__card,
+  .cwc_advent-strip__door {
+    flex: 0 0 78px;
+    aspect-ratio: 78 / 108;
+    scroll-snap-align: start;
+  }
+
+  .cwc_advent-strip__track > :nth-child(25) {
+    aspect-ratio: 78 / 108;
+  }
+
+  .cwc_advent-strip__track > :nth-child(25) .cwc_advent-strip__door-number {
+    width: 74%;
+  }
+
+  .cwc_advent-strip__tag {
+    padding: 3px 6px;
+  }
+
+  .cwc_advent-strip__door-date {
+    font-size: 0.625rem;
+  }
+
+  .cwc_advent-strip__door-number {
+    font-size: 1.375rem;
+  }
+
+  .cwc_advent-strip__progress {
+    display: flex;
+    gap: 4px;
+    padding: 0 1.25rem 10px;
+  }
+}
+
+/* ==============================
+   Mobile Responsive: edge to edge
+   ============================== */
+@media screen and (max-width: 768px) {
+  .cwc_advent-strip {
+    padding: var(--padding-top-mobile) 0 var(--padding-bottom-mobile);
+  }
+
+  .cwc_advent-strip__content,
+  .cwc_advent-strip__track {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .cwc_advent-strip__track {
+    scroll-padding: 0 1rem;
+  }
+
+  .cwc_advent-strip__progress {
+    padding: 0 1rem 10px;
+  }
+}
+
+@media screen and (max-width: 359px) {
+  .cwc_advent-strip__content-heading > * {
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cwc_advent-strip__card img {
+    transition: none;
+  }
+}

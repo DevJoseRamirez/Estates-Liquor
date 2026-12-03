@@ -431,6 +431,9 @@
         if (list) renderLines(list);
         renderReward(box, p);
 
+        var codeBox = box.querySelector('[data-bab-code-box]');
+        if (codeBox) codeBox.classList.toggle('cwc_bab-builder__code--ready', Boolean(p.activeTier));
+
         var totalEl = box.querySelector('[data-bab-total]');
         if (totalEl) totalEl.textContent = store.money(p.eligible ? store.total() : p.subtotal);
         var totalLabel = box.querySelector('[data-bab-total-label]');
@@ -466,6 +469,20 @@
         el.textContent = message || '';
         el.hidden = !message;
       });
+    }
+
+    /* If the browser blocks copying, the code is still on screen to type */
+    function copyCode(btn) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(btn.dataset.babCopy).then(
+        function () {
+          btn.textContent = btn.dataset.done || 'Copied';
+          setTimeout(function () {
+            btn.textContent = btn.dataset.label || 'Copy';
+          }, 2000);
+        },
+        function () {}
+      );
     }
 
     function setBusy(on) {
@@ -648,6 +665,8 @@
         if (sheet && typeof sheet.showModal === 'function') sheet.showModal();
       } else if (btn.hasAttribute('data-bab-close')) {
         if (sheet && sheet.open) sheet.close();
+      } else if (btn.hasAttribute('data-bab-copy')) {
+        copyCode(btn);
       } else if (btn.hasAttribute('data-bab-submit')) {
         addBoxToCart();
       }

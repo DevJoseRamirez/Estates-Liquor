@@ -198,6 +198,24 @@
         <span class="cwc_bab-builder__box-total-label" data-bab-total-label>{{ section.settings.total_label | default: 'Box total' }}</span>
         <span class="cwc_bab-builder__box-total-value" data-bab-total></span>
       </div>
+      {% if section.settings.code != blank %}
+        <div class="cwc_bab-builder__code" data-bab-code-box>
+          <div class="cwc_bab-builder__code-info">
+            {% if section.settings.code_text != blank %}
+              <p class="cwc_bab-builder__code-text">{{ section.settings.code_text | escape }}</p>
+            {% endif %}
+            <p class="cwc_bab-builder__code-value">{{ section.settings.code | strip | escape }}</p>
+          </div>
+          <button
+            type="button"
+            class="cwc_bab-builder__code-copy"
+            data-bab-copy="{{ section.settings.code | strip | escape }}"
+            data-label="{{ section.settings.code_copy_label | escape }}"
+            data-done="{{ section.settings.code_copied_label | escape }}"
+            aria-label="{{ section.settings.code_copy_label | escape }} {{ section.settings.code | strip | escape }}"
+          >{{ section.settings.code_copy_label | escape }}</button>
+        </div>
+      {% endif %}
       <button type="button" class="cwc_bab-builder__button" data-bab-submit disabled></button>
       <p class="cwc_bab-builder__error" data-bab-error role="alert" hidden></p>
       <button type="button" class="cwc_bab-builder__keep" data-bab-close>
@@ -907,6 +925,34 @@
       "id": "box_note",
       "label": "Note under button",
       "default": "Have a code? Don't forget to enter it at checkout."
+    },
+    {
+      "type": "header",
+      "content": "Discount Code"
+    },
+    {
+      "type": "text",
+      "id": "code",
+      "label": "Code",
+      "info": "Shown in the box with a copy button. Leave blank to hide. The code itself must exist in Shopify discounts."
+    },
+    {
+      "type": "text",
+      "id": "code_text",
+      "label": "Code Text",
+      "default": "Don't forget your code at checkout"
+    },
+    {
+      "type": "text",
+      "id": "code_copy_label",
+      "label": "Copy Button",
+      "default": "Copy"
+    },
+    {
+      "type": "text",
+      "id": "code_copied_label",
+      "label": "Copy Button (Copied)",
+      "default": "Copied"
     },
     {
       "type": "header",
