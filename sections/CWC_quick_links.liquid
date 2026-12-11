@@ -31,6 +31,19 @@
   <div class="cwc_quick-links__container">
     {% if section.blocks.size > 0 %}
       <nav class="cwc_quick-links__nav" aria-label="{{ section.settings.nav_label | default: 'Shop by category' | escape }}">
+        {%- liquid
+          assign filter_params = ''
+          if section.settings.filter_in_stock
+            assign filter_params = 'filter.v.availability=1'
+          endif
+          assign filter_min = section.settings.filter_min_price | default: 0
+          if filter_min > 0
+            if filter_params != ''
+              assign filter_params = filter_params | append: '&'
+            endif
+            assign filter_params = filter_params | append: 'filter.v.price.gte=' | append: filter_min
+          endif
+        -%}
         <ul class="cwc_quick-links__list" role="list">
           {% for block in section.blocks %}
             {%- liquid
@@ -50,6 +63,18 @@
                 assign chip_link = chip_collection.url
               else
                 assign chip_link = nil
+              endif
+
+              # Section-wide filters (in stock / min price) added to each chip
+              # link, unless the chip opts out or its link already filters
+              if chip_link and block.settings.apply_filters != false and filter_params != ''
+                unless chip_link contains 'filter.'
+                  if chip_link contains '?'
+                    assign chip_link = chip_link | append: '&' | append: filter_params
+                  else
+                    assign chip_link = chip_link | append: '?' | append: filter_params
+                  endif
+                endunless
               endif
             -%}
 
@@ -90,6 +115,23 @@
       "label": "Accessible Label",
       "info": "Read by screen readers; not shown.",
       "default": "Shop by category"
+    },
+    {
+      "type": "header",
+      "content": "Link Filters"
+    },
+    {
+      "type": "checkbox",
+      "id": "filter_in_stock",
+      "label": "In-Stock Only",
+      "info": "Adds the in-stock filter to every chip link.",
+      "default": false
+    },
+    {
+      "type": "number",
+      "id": "filter_min_price",
+      "label": "Minimum Price",
+      "info": "Whole dollars, added to every chip link. 0 = no price filter."
     },
     {
       "type": "header",
@@ -208,6 +250,12 @@
           "label": "Featured Style",
           "info": "Dark chip with gold text (e.g. The Allocation).",
           "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "apply_filters",
+          "label": "Apply Section Link Filters",
+          "default": true
         }
       ]
     }
@@ -217,12 +265,43 @@
       "name": "Quick Links",
       "category": "CWC Custom",
       "blocks": [
-        { "type": "link", "settings": { "label": "The Allocation", "featured": true } },
-        { "type": "link", "settings": { "label": "Bourbon" } },
-        { "type": "link", "settings": { "label": "Scotch" } },
-        { "type": "link", "settings": { "label": "Tequila" } },
-        { "type": "link", "settings": { "label": "Rye" } },
-        { "type": "link", "settings": { "label": "Gifts" } }
+        {
+          "type": "link",
+          "settings": {
+            "label": "The Allocation",
+            "featured": true
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Bourbon"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Scotch"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Tequila"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Rye"
+          }
+        },
+        {
+          "type": "link",
+          "settings": {
+            "label": "Gifts"
+          }
+        }
       ]
     }
   ]

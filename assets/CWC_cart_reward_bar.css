@@ -4,9 +4,9 @@
    No band: one line and a thin bar on the drawer's white, lined up with
    the cart title. Color carries the state:
    - Under the threshold: amount in bold oxblood, oxblood bar.
-   - Threshold met or code applied: the code becomes a yellow label (like
-     the brand's ESTATES PICK badge) and the bar turns yellow, the same
-     yellow as Add to Cart, so it catches the eye.
+   - Threshold met or code applied: the bar and the code label both turn
+     the header menu bar's deep green; the code text is yellow, like the
+     header's promo labels.
    All colors are brand tokens from assets/estates-tokens.css.
    ============================== */
 
@@ -20,13 +20,14 @@
 
 .cwc_cart-reward--reached,
 .cwc_cart-reward--applied {
-  --cwc-reward-fill: var(--el-accent);
+  --cwc-reward-fill: var(--el-dark);
 }
 
 /* === Message === */
 .cwc_cart-reward__message {
   margin: 0 0 var(--el-space-2);
   font-size: 14px;
+  font-weight: 600;
   line-height: 1.5;
   color: var(--el-ink);
 }
@@ -39,13 +40,14 @@
   white-space: nowrap;
 }
 
-/* Unlocked: the code as a yellow label */
+/* Unlocked: the code as a deep green label, matching the full bar, with
+   yellow text like the header's promo labels */
 .cwc_cart-reward--reached .cwc_cart-reward__message strong,
 .cwc_cart-reward--applied .cwc_cart-reward__message strong {
   display: inline-block;
   padding: 3px 8px;
-  background-color: var(--el-accent);
-  color: var(--el-dark);
+  background-color: var(--cwc-reward-fill);
+  color: var(--el-accent);
   font-size: 12px;
   line-height: 1.2;
   letter-spacing: 0.12em;

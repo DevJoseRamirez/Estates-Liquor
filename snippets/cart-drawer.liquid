@@ -339,11 +339,13 @@
             </div>
 
             <div class="cart-drawer__empty-btn-container">
+              {% # CWC: empty-cart links open with in-stock and $100+ filters on %}
+              {%- assign cwc_empty_filters = '?filter.v.availability=1&filter.v.price.gte=100' -%}
               {% if settings.empty_cart_collections != blank %}
                 {% for empty_cart_collection in settings.empty_cart_collections %}
                   <a
                     class="btn cart-drawer__empty-btn"
-                    href="{{ empty_cart_collection.url }}"
+                    href="{{ empty_cart_collection.url }}{{ cwc_empty_filters }}"
                   >
                     Shop {{ empty_cart_collection.title -}}
                   </a>
@@ -351,7 +353,7 @@
               {% else %}
                 <a
                   class="btn cart-drawer__empty-btn"
-                  href="{{ routes.all_products_collection_url }}"
+                  href="{{ routes.all_products_collection_url }}{{ cwc_empty_filters }}"
                 >
                   {{- 'cart.general.return_to_shop' | t -}}
                 </a>
@@ -431,8 +433,10 @@
                     </cart-recommendations>
                   {% else %}
                     <div class="cart-drawer__recommendations-grid cart-drawer__recommendations-grid--empty">
+                      {%- assign empty_cart_min_cents = settings.empty_cart_min_price | default: 0 | times: 100 -%}
                       {% for recommendation in settings.empty_cart_products.products %}
-                        {% if recommendation.available %}
+                        {% comment %} Empty cart: in stock and at/above the minimum price only {% endcomment %}
+                        {% if recommendation.available and recommendation.price >= empty_cart_min_cents %}
                           {% render 'product-card-basic',
                             card_product: recommendation,
                             show_vendor: settings.cart_vendor_enable

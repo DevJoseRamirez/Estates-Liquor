@@ -276,6 +276,10 @@
     input.setAttribute('aria-controls', results.id);
     input.setAttribute('aria-expanded', 'false');
 
+    // Panel shown before typing (popular searches + bottles), rendered by
+    // Liquid into a <template> so it opens instantly with no fetch
+    const defaultTemplate = wrapper.querySelector('template[data-cwc-search-default]');
+
     function isOpen() {
       return !results.hidden;
     }
@@ -288,6 +292,18 @@
     function show() {
       results.hidden = false;
       input.setAttribute('aria-expanded', 'true');
+    }
+
+    function showDefault() {
+      if (!defaultTemplate) return false;
+      if (controller) controller.abort();
+      results.textContent = '';
+      // Same content and order on every search (desktop, mobile row, menu)
+      results.appendChild(defaultTemplate.content.cloneNode(true));
+      results.dataset.mode = 'default';
+      if (status) status.textContent = '';
+      show();
+      return true;
     }
 
     function el(tag, className, text) {
@@ -386,6 +402,7 @@
       const collections = (res.collections || []).slice(0, maxItems);
 
       results.textContent = '';
+      delete results.dataset.mode;
 
       // An X pinned top right of the panel closes it (and drops the keyboard
       // on phones, where there's no Escape key)
@@ -498,7 +515,7 @@
         const query = input.value.trim();
         if (query.length < 2) {
           if (controller) controller.abort();
-          hide();
+          if (!showDefault()) hide();
           return;
         }
         debounce = window.setTimeout(function () {
@@ -511,7 +528,22 @@
     input.addEventListener(
       'focus',
       function () {
-        if (results.childElementCount && input.value.trim().length >= 2) show();
+        if (input.value.trim().length >= 2) {
+          if (results.childElementCount) show();
+        } else {
+          showDefault();
+        }
+      },
+      { signal: signal }
+    );
+
+    // Close button inside the before-typing panel (cloned from the template)
+    results.addEventListener(
+      'click',
+      function (event) {
+        if (!event.target.closest('[data-cwc-search-close]')) return;
+        hide();
+        input.blur();
       },
       { signal: signal }
     );

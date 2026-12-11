@@ -127,6 +127,12 @@
                       if product.tags contains 'no-feed' or product.tags contains 'no_feed'
                         continue
                       endif
+                      comment
+                        In-stock only: skip products with no purchasable variant
+                      endcomment
+                      unless product.available
+                        continue
+                      endunless
                       if shown >= products_limit
                         break
                       endif
@@ -168,7 +174,7 @@
 
               {% if tab_collection != blank and section.settings.show_view_all %}
                 <div class="cwc_product-tabs__button">
-                  <a href="{{ tab_collection.url }}" class="cwc_product-tabs__button-link">
+                  <a href="{{ tab_collection.url }}?filter.v.availability=1&filter.v.price.gte=100" class="cwc_product-tabs__button-link">
                     {%- if block.settings.view_all_label != blank -%}
                       {{ block.settings.view_all_label | escape }}
                     {%- else -%}

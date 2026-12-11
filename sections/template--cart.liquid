@@ -370,13 +370,14 @@
         <p data-animate data-animate-order="2">{{ settings.empty_cart_message }}</p>
         <div class="cart--empty-btn-container">
           {% assign animation_order = 2 %}
+          {%- assign cwc_empty_filters = '?filter.v.availability=1&filter.v.price.gte=100' -%}
           {% if settings.empty_cart_collections != blank %}
             {% for empty_cart_collection in settings.empty_cart_collections %}
-              <a class="btn cart--empty-btn" href="{{ empty_cart_collection.url }}" data-animate data-animate-order="{{ animation_order | plus: 1 }}">{{ empty_cart_collection.title }}</a>
+              <a class="btn cart--empty-btn" href="{{ empty_cart_collection.url }}{{ cwc_empty_filters }}" data-animate data-animate-order="{{ animation_order | plus: 1 }}">{{ empty_cart_collection.title }}</a>
               {% assign animation_order = animation_order | plus: 1 %}
             {% endfor %}
           {% else %}
-            <a href="{{ routes.all_products_collection_url }}" class="btn" data-animate data-animate-order="{{ animation_order | plus: 1 }}">{{ 'general.continue_shopping' | t }}</a>
+            <a href="{{ routes.all_products_collection_url }}{{ cwc_empty_filters }}" class="btn" data-animate data-animate-order="{{ animation_order | plus: 1 }}">{{ 'general.continue_shopping' | t }}</a>
           {% endif %}
         </div>
       </div>
@@ -446,8 +447,16 @@
                 data-animate-overflow-container
               >
                 <div class="swiper-wrapper">
+                  {%- assign empty_cart_min_cents = settings.empty_cart_min_price | default: 0 | times: 100 -%}
                   {% for recommendation in cart_recommendations %}
-                    {% if recommendation.available %}
+                    {% comment %} Empty cart: in stock and at/above the minimum price only. With items, Shopify's recommendations show as before {% endcomment %}
+                    {%- liquid
+                      assign rec_show = recommendation.available
+                      if rec_show and cart.item_count == 0 and recommendation.price < empty_cart_min_cents
+                        assign rec_show = false
+                      endif
+                    -%}
+                    {% if rec_show %}
                       <div
                         class="grid__item large--one-quarter medium--one-third small--one-half swiper-slide"
                         data-animate

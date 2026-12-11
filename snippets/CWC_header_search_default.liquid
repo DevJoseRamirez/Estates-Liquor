@@ -1,0 +1,133 @@
+{%- comment -%}
+  CWC Header: search panel shown before typing
+  Rendered server-side into a <template> inside each header search wrapper.
+  CWC_header.js clones it into the results panel when the search box is
+  focused with fewer than 2 characters, so the panel opens instantly and
+  is replaced by live predictive results once the shopper types.
+
+  Markup mirrors what CWC_header.js builds for live results, so it picks
+  up the same panel, group and product card styles.
+
+  Params:
+    settings — the CWC_header section settings
+{%- endcomment -%}
+
+{%- liquid
+  assign sd_terms = settings.search_default_terms | split: ','
+  # No collection picked: draw from every product in the store
+  assign sd_collection = settings.search_default_collection
+  if sd_collection == blank
+    assign sd_collection = collections.all
+  endif
+  assign sd_limit = settings.search_default_count | default: 5
+  assign sd_min_price = settings.search_default_min_price | default: 0 | times: 100
+  assign sd_shown = 0
+  assign sd_has_terms = false
+  for t in sd_terms
+    assign t_clean = t | strip
+    if t_clean != blank
+      assign sd_has_terms = true
+      break
+    endif
+  endfor
+  assign sd_has_products = false
+  if sd_collection != blank and sd_collection.products_count > 0
+    assign sd_has_products = true
+  endif
+-%}
+
+{%- liquid
+  assign sd_show = false
+  if settings.show_search_default
+    if sd_has_terms or sd_has_products
+      assign sd_show = true
+    endif
+  endif
+-%}
+
+{%- if sd_show -%}
+  <template data-cwc-search-default>
+    <div class="cwc_header__search-close-row">
+      <button type="button" class="cwc_header__search-close" aria-label="Close search" data-cwc-search-close>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"/></svg>
+      </button>
+    </div>
+
+    <div class="cwc_header__search-panel cwc_header__search-panel--default{% unless sd_has_terms %} cwc_header__search-panel--single{% endunless %}">
+      {%- if sd_has_terms -%}
+        <div class="cwc_header__search-aside">
+          <div class="cwc_header__search-group">
+            <p class="cwc_header__search-group-title">{{ settings.search_default_terms_heading | default: 'Popular searches' | escape }}</p>
+            <ul class="cwc_header__search-list">
+              {%- for t in sd_terms -%}
+                {%- assign t_clean = t | strip -%}
+                {%- if t_clean != blank -%}
+                  <li>
+                    <a class="cwc_header__search-item" href="{{ routes.search_url }}?type=product&options%5Bprefix%5D=last&q={{ t_clean | url_encode }}">{{ t_clean | escape }}</a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="cwc_header__search-main">
+        {%- if sd_has_products -%}
+          <div class="cwc_header__search-group">
+            <p class="cwc_header__search-group-title">{{ settings.search_default_products_heading | default: 'Best sellers' | escape }}</p>
+            <ul class="cwc_header__search-list cwc_header__search-list--products">
+              {%- for product in sd_collection.products -%}
+                {%- liquid
+                  if sd_shown >= sd_limit
+                    break
+                  endif
+                  if product.tags contains 'no_feed' or product.tags contains 'no-feed'
+                    continue
+                  endif
+                  if settings.search_default_in_stock and product.available == false
+                    continue
+                  endif
+                  if product.price < sd_min_price
+                    continue
+                  endif
+                  assign sd_shown = sd_shown | plus: 1
+                -%}
+                <li>
+                  <a class="cwc_header__search-item cwc_header__search-item--product" href="{{ product.url }}">
+                    <span class="cwc_header__search-media">
+                      {%- if product.featured_image -%}
+                        <img class="cwc_header__search-thumb" src="{{ product.featured_image | image_url: width: 360 }}" alt="" width="180" height="180" loading="lazy">
+                      {%- endif -%}
+                    </span>
+                    <span class="cwc_header__search-body">
+                      {%- if product.vendor != blank -%}<span class="cwc_header__search-vendor">{{ product.vendor | escape }}</span>{%- endif -%}
+                      <span class="cwc_header__search-name">{{ product.title | escape }}</span>
+                      <span class="cwc_header__search-price">{{ product.price | money }}</span>
+                    </span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+          {%- liquid
+            # "Shop all" link carries the same in-stock / min-price filters
+            assign sd_link = sd_collection.url
+            assign sd_params = ''
+            if settings.search_default_in_stock
+              assign sd_params = sd_params | append: '&filter.v.availability=1'
+            endif
+            if sd_min_price > 0
+              assign sd_min_dollars = sd_min_price | divided_by: 100
+              assign sd_params = sd_params | append: '&filter.v.price.gte=' | append: sd_min_dollars
+            endif
+            if sd_params != ''
+              assign sd_link = sd_link | append: '?' | append: sd_params | remove_first: '&'
+            endif
+          -%}
+          <a class="cwc_header__search-all" href="{{ sd_link }}">{{ settings.search_default_link_label | default: 'Shop all best sellers' | escape }} →</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </template>
+{%- endif -%}

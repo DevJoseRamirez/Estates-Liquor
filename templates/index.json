@@ -369,7 +369,7 @@
           "settings": {
             "collection": "bourbon",
             "label": "Bourbon",
-            "link": "https://estatesliquor.com/collections/bourbon?filter.v.availability=1",
+            "link": "https://estatesliquor.com/collections/bourbon?filter.v.availability=1&filter.v.price.gte=100",
             "featured": false
           }
         },
@@ -378,7 +378,7 @@
           "settings": {
             "collection": "scotch",
             "label": "Scotch",
-            "link": "https://estatesliquor.com/collections/scotch-100-up?filter.v.availability=1",
+            "link": "https://estatesliquor.com/collections/scotch?filter.v.availability=1&filter.v.price.gte=100",
             "featured": false
           }
         },
@@ -457,6 +457,8 @@
         "featured_bg_color": "#13241c",
         "featured_text_color": "#c49340",
         "border_color": "#ecece8",
+        "filter_in_stock": true,
+        "filter_min_price": 100,
         "mobile_only": true,
         "show_border": false,
         "padding_top": 28,
@@ -487,7 +489,7 @@
             "bold_color": "#e9a23b",
             "button_label": "Shop Allocated Deals",
             "button_style": "solid",
-            "link": "shopify://collections/featured-best-sellers",
+            "link": "https://estatesliquor.com/collections/featured-best-sellers?filter.v.availability=1&filter.v.price.gte=100",
             "link_whole_panel": true,
             "button_bg_color": "#e9a23b",
             "button_text_color": "#13241c",
@@ -550,7 +552,7 @@
             "bold_color": "#e9a23b",
             "button_label": "Shop the Pairs",
             "button_style": "link",
-            "link": "shopify://collections/buy-2-save-60",
+            "link": "https://estatesliquor.com/collections/buy-2-save-60?filter.v.availability=1&filter.v.price.gte=100",
             "link_whole_panel": true,
             "button_bg_color": "#e9a23b",
             "button_text_color": "#13241c",
@@ -934,7 +936,7 @@
             "bold_color": "#e9a23b",
             "button_label": "Shop bundles",
             "button_style": "solid",
-            "link": "shopify://collections/bundles-100-up",
+            "link": "https://estatesliquor.com/collections/bundles-100-up?filter.v.availability=1&filter.v.price.gte=100",
             "link_whole_card": true,
             "button_bg_color": "#e9a23b",
             "button_text_color": "#13241c"
@@ -956,7 +958,7 @@
             "bold_color": "#e9a23b",
             "button_label": "Shop best sellers",
             "button_style": "solid",
-            "link": "shopify://collections/best-selling-products",
+            "link": "https://estatesliquor.com/collections/best-selling-products?filter.v.availability=1&filter.v.price.gte=100",
             "link_whole_card": true,
             "button_bg_color": "#e9a23b",
             "button_text_color": "#13241c"
@@ -978,7 +980,7 @@
             "bold_color": "#e9a23b",
             "button_label": "Learn more",
             "button_style": "solid",
-            "link": "shopify://collections/engraving",
+            "link": "https://estatesliquor.com/collections/engraving?filter.v.availability=1&filter.v.price.gte=100",
             "link_whole_card": true,
             "button_bg_color": "#e9a23b",
             "button_text_color": "#13241c"
@@ -1037,7 +1039,7 @@
         "subtext": "<p>Allocated releases arrive a few bottles at a time. We list them at fair retail the day they land, with no lottery and no waitlist.</p>",
         "collection": "",
         "button_label": "Shop the Allocation",
-        "button_link": "shopify://collections/rare-limited",
+        "button_link": "https://estatesliquor.com/collections/rare-limited?filter.v.availability=1&filter.v.price.gte=100",
         "button_2_label": "",
         "button_2_link": "",
         "bg_color": "#ffffff",

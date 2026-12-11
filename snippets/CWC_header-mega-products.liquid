@@ -77,7 +77,7 @@
           {% unless forloop.first %}hidden{% endunless %}
         >
           <div class="cwc_header__mega-stage-head">
-            <a href="{{ child.url }}" class="cwc_header__mega-stage-title">{{ child.title | escape }}</a>
+            <a href="{{ child.url }}{% if tab_collection != nil %}?filter.v.availability=1{% endif %}" class="cwc_header__mega-stage-title">{{ child.title | escape }}</a>
             {%- if block.settings.grid_note != blank -%}
               <span class="cwc_header__mega-stage-note">{{ block.settings.grid_note | escape }}</span>
             {%- endif -%}
@@ -85,8 +85,21 @@
 
           {%- if tab_collection != nil and tab_collection.products_count > 0 -%}
             <ul class="cwc_header__mega-products" style="--mega-cols: {{ per_tab }};">
-              {%- for product in tab_collection.products limit: per_tab -%}
+              {%- assign shown = 0 -%}
+              {%- for product in tab_collection.products limit: 50 -%}
                 {%- liquid
+                  comment
+                    In-stock only: skip sold-out products and keep filling
+                    the row from the next ones, up to per_tab
+                  endcomment
+                  unless product.available
+                    continue
+                  endunless
+                  if shown >= per_tab
+                    break
+                  endif
+                  assign shown = shown | plus: 1
+
                   assign badge_label = ''
                   if product.tags contains 'Allocated' or product.tags contains 'allocated'
                     assign badge_label = 'Allocated'

@@ -828,7 +828,7 @@
       {"type": "text", "id": "cart_reward_threshold", "label": "Threshold amount", "info": "Whole number in store currency, e.g. 300", "default": "300", "visible_if": "{{ settings.cart_reward_enable }}"},
       {"type": "text", "id": "cart_reward_end_date", "label": "End date (YYYY-MM-DD)", "info": "Bar hides automatically after this date. Leave blank to always show.", "default": "2026-12-27", "visible_if": "{{ settings.cart_reward_enable }}"},
       {"type": "text", "id": "cart_reward_remaining_text", "label": "Message: below threshold", "default": "You're [amount] away from 10% off your order", "visible_if": "{{ settings.cart_reward_enable }}"},
-      {"type": "text", "id": "cart_reward_reached_text", "label": "Message: threshold reached", "default": "10% off unlocked: use code [code]", "visible_if": "{{ settings.cart_reward_enable }}"},
+      {"type": "text", "id": "cart_reward_reached_text", "label": "Message: threshold reached", "default": "10% off unlocked: use code [code] at checkout", "visible_if": "{{ settings.cart_reward_enable }}"},
       {"type": "text", "id": "cart_reward_applied_text", "label": "Message: code applied", "default": "[code] applied", "visible_if": "{{ settings.cart_reward_enable }}"},
       {
         "type": "header",
@@ -849,6 +849,12 @@
         "id": "empty_cart_products",
         "label": "t:settings_schema.Cart.settings.empty_cart.empty_cart_products",
         "info": "t:all.Optional"
+      },
+      {
+        "type": "number",
+        "id": "empty_cart_min_price",
+        "label": "Empty cart products: minimum price",
+        "info": "Whole dollars. Products under this price are hidden from the empty cart suggestions (sold-out products are always hidden). 0 = no minimum."
       },
       {
         "type": "inline_richtext",

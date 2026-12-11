@@ -257,6 +257,7 @@
             </button>
           </form>
           <div class="cwc_header__search-results" id="cwc_header-search-results-{{ section.id }}" data-cwc-search-results hidden></div>
+          {% render 'CWC_header_search_default', settings: section.settings %}
           <span class="cwc_header__visually-hidden" data-cwc-search-status aria-live="polite"></span>
         </div>
       {% endif %}
@@ -339,6 +340,7 @@
             </button>
           </form>
           <div class="cwc_header__search-results" id="cwc_header-msearch-results-{{ section.id }}" data-cwc-search-results hidden></div>
+          {% render 'CWC_header_search_default', settings: section.settings %}
           <span class="cwc_header__visually-hidden" data-cwc-search-status aria-live="polite"></span>
         </div>
       </div>
@@ -612,6 +614,16 @@
       "label": "Show Suggestions While Typing",
       "default": true
     },
+    {"type": "header", "content": "Search: Before Typing"},
+    {"type": "checkbox", "id": "show_search_default", "label": "Show Panel Before Typing", "info": "Opens the search panel as soon as the box is clicked, with popular searches and bottles, before live results come in", "default": true},
+    {"type": "text", "id": "search_default_terms_heading", "label": "Popular Searches Heading", "default": "Popular searches", "visible_if": "{{ section.settings.show_search_default }}"},
+    {"type": "textarea", "id": "search_default_terms", "label": "Popular Searches", "info": "Comma separated. Each one links to the search results for that term.", "default": "Blanton's, Weller, E.H. Taylor, Macallan, Don Julio 1942, Clase Azul, Champagne", "visible_if": "{{ section.settings.show_search_default }}"},
+    {"type": "collection", "id": "search_default_collection", "label": "Bottles Collection", "info": "Leave blank to pick from every product in the store.", "visible_if": "{{ section.settings.show_search_default }}"},
+    {"type": "text", "id": "search_default_products_heading", "label": "Bottles Heading", "default": "Best sellers", "visible_if": "{{ section.settings.show_search_default }}"},
+    {"type": "range", "id": "search_default_count", "label": "Bottles To Show", "min": 2, "max": 10, "step": 1, "default": 5, "visible_if": "{{ section.settings.show_search_default }}"},
+    {"type": "checkbox", "id": "search_default_in_stock", "label": "In-Stock Bottles Only", "default": true, "visible_if": "{{ section.settings.show_search_default }}"},
+    {"type": "number", "id": "search_default_min_price", "label": "Minimum Bottle Price", "info": "Whole dollars. 0 shows every price.", "default": 0, "visible_if": "{{ section.settings.show_search_default }}"},
+    {"type": "text", "id": "search_default_link_label", "label": "Collection Link Label", "default": "Shop all best sellers", "visible_if": "{{ section.settings.show_search_default }}"},
     {
       "type": "checkbox",
       "id": "enable_search_overlay",

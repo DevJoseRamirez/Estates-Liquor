@@ -77,6 +77,7 @@
           </button>
         </form>
         <div class="cwc_header__search-results cwc_header__menu-search-results" id="cwc_header-menu-search-results-{{ section.id }}" data-cwc-search-results hidden></div>
+        {% render 'CWC_header_search_default', settings: section.settings %}
         <span class="cwc_header__visually-hidden" data-cwc-search-status aria-live="polite"></span>
       </div>
     {% endif %}
