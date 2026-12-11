@@ -378,7 +378,7 @@
         "show_borders": true,
         "show_dividers": true,
         "mobile_diamonds": true,
-        "mobile_speed": 20,
+        "mobile_speed": 24,
         "holiday_style": true,
         "padding_top": 4,
         "padding_bottom": 4,
