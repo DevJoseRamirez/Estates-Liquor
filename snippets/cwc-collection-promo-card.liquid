@@ -12,6 +12,10 @@
   assign promo_image = block.settings.image
   assign promo_overlay = block.settings.overlay_opacity | default: 30 | divided_by: 100.0
   assign promo_span = block.settings.width | default: '1'
+  assign promo_scene = false
+  if block.settings.show_scene and promo_image == blank
+    assign promo_scene = true
+  endif
 -%}
 
 <li
@@ -19,11 +23,15 @@
   {{ block.shopify_attributes }}
 >
   <div
-    class="cwc_collection-grid__promo{% if promo_image != blank %} cwc_collection-grid__promo--has-image{% endif %} cwc_collection-grid__promo--{{ block.settings.content_layout | default: 'split' }}"
+    class="cwc_collection-grid__promo{% if promo_image != blank %} cwc_collection-grid__promo--has-image{% endif %}{% if promo_scene %} cwc_collection-grid__promo--scene{% endif %} cwc_collection-grid__promo--{{ block.settings.content_layout | default: 'split' }}"
     style="--promo-bg: {{ block.settings.bg_color | default: '#13241C' }}; --promo-text: {{ block.settings.text_color | default: '#FFFFFF' }}; --promo-eyebrow: {{ block.settings.eyebrow_color | default: '#E9A23B' }}; --promo-highlight: {{ block.settings.bold_color | default: '#E9A23B' }}; --promo-btn-bg: {{ block.settings.button_bg_color | default: '#E9A23B' }}; --promo-btn-text: {{ block.settings.button_text_color | default: '#13241C' }}; --promo-overlay: {{ block.settings.overlay_color | default: '#000000' }}; --promo-overlay-opacity: {{ promo_overlay }};"
   >
     {%- if promo_link != blank -%}
       <a class="cwc_collection-grid__promo-link" href="{{ promo_link }}" aria-label="{{ block.settings.button_label | default: block.settings.eyebrow | default: 'Shop now' | escape }}"></a>
+    {%- endif -%}
+
+    {%- if promo_scene -%}
+      {% render 'CWC_advent_scene', prefix: 'cwc_collection-grid' %}
     {%- endif -%}
 
     {%- if promo_image != blank -%}

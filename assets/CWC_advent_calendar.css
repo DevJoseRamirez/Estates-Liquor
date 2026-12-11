@@ -551,6 +551,30 @@
   border: 1px solid #e4ebe6;
 }
 
+/* Per-card tints: six soft festive colors that repeat along the grid.
+   Applied as --card-tint; the image area fades from a light center to the
+   full tint (the bottle photo multiplies onto it), the body takes a
+   lighter wash of the same color. */
+.cwc_advent-calendar__card--tint-1 { --card-tint: #DCE7DF; } /* pine */
+.cwc_advent-calendar__card--tint-2 { --card-tint: #F0DCDA; } /* cranberry */
+.cwc_advent-calendar__card--tint-3 { --card-tint: #F3E5C8; } /* gold */
+.cwc_advent-calendar__card--tint-4 { --card-tint: #DFE6EE; } /* frost */
+.cwc_advent-calendar__card--tint-5 { --card-tint: #EBDFD2; } /* cinnamon */
+.cwc_advent-calendar__card--tint-6 { --card-tint: #E6E1EC; } /* plum */
+
+.cwc_advent-calendar__card[class*='--tint-'] {
+  background-color: color-mix(in srgb, var(--card-tint) 35%, #ffffff);
+}
+
+/* Today keeps its gold border */
+.cwc_advent-calendar__card[class*='--tint-']:not(.cwc_advent-calendar__card--today) {
+  border-color: color-mix(in srgb, var(--card-tint) 90%, #000000);
+}
+
+.cwc_advent-calendar__card[class*='--tint-'] .cwc_advent-calendar__card-image {
+  background: radial-gradient(ellipse 70% 75% at 50% 48%, color-mix(in srgb, var(--card-tint) 25%, #ffffff) 0%, var(--card-tint) 100%);
+}
+
 .cwc_advent-calendar__card--today {
   border: 2px solid var(--highlight-color);
   box-shadow: 0 10px 28px rgba(233, 162, 59, 0.28);

@@ -55,39 +55,80 @@
 }
 
 /* === Snow ===
-   Masked to the open areas so flakes never drift behind the copy */
+   Two layers falling at different speeds for depth. Full strength in the
+   open areas, thinned (not removed) behind the copy so it stays readable */
 .cwc_christmas-cutoff__snow {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  opacity: 0.55;
+  opacity: 0.85;
   pointer-events: none;
-  mask-image: linear-gradient(to right, #000 calc(50% - 560px), transparent calc(50% - 500px) calc(50% + 180px), #000 calc(50% + 260px));
+  mask-image: linear-gradient(to right, #000 calc(50% - 560px), rgba(0, 0, 0, 0.3) calc(50% - 500px) calc(50% + 180px), #000 calc(50% + 260px));
 }
 
-/* Repeating 180px tile, moved down by exactly one tile per loop */
-.cwc_christmas-cutoff__snow::before {
+.cwc_christmas-cutoff__snow::before,
+.cwc_christmas-cutoff__snow::after {
   content: '';
   position: absolute;
-  inset: -180px 0 0;
-  background-image:
-    radial-gradient(circle at 20px 30px, var(--snow-color) 2px, transparent 2.5px),
-    radial-gradient(circle at 70px 110px, var(--snow-color) 1.5px, transparent 2px),
-    radial-gradient(circle at 115px 55px, var(--snow-color) 2.5px, transparent 3px),
-    radial-gradient(circle at 155px 145px, var(--snow-color) 1.5px, transparent 2px),
-    radial-gradient(circle at 40px 165px, var(--snow-color) 1px, transparent 1.5px);
-  background-size: 180px 180px;
-  animation: cwc-christmas-cutoff-snow 14s linear infinite;
+  right: -24px;
+  bottom: 0;
+  left: -24px;
+  animation: cwc-christmas-cutoff-snow linear infinite;
 }
 
+/* Far layer: small, dense, slow. 140px tile, moves one tile per loop */
+.cwc_christmas-cutoff__snow::before {
+  --snow-tile: 140px;
+  --snow-sway: 8px;
+  top: -140px;
+  opacity: 0.6;
+  background-image:
+    radial-gradient(circle at 12px 18px, var(--snow-color) 1px, transparent 1.5px),
+    radial-gradient(circle at 48px 72px, var(--snow-color) 1.2px, transparent 1.7px),
+    radial-gradient(circle at 86px 30px, var(--snow-color) 1px, transparent 1.5px),
+    radial-gradient(circle at 122px 96px, var(--snow-color) 1.3px, transparent 1.8px),
+    radial-gradient(circle at 30px 120px, var(--snow-color) 1px, transparent 1.5px),
+    radial-gradient(circle at 70px 128px, var(--snow-color) 0.8px, transparent 1.3px),
+    radial-gradient(circle at 104px 58px, var(--snow-color) 1px, transparent 1.5px),
+    radial-gradient(circle at 132px 10px, var(--snow-color) 0.8px, transparent 1.3px),
+    radial-gradient(circle at 62px 104px, var(--snow-color) 1.1px, transparent 1.6px);
+  background-size: 140px 140px;
+  animation-duration: 20s;
+}
+
+/* Near layer: bigger, softer flakes, faster. 240px tile */
+.cwc_christmas-cutoff__snow::after {
+  --snow-tile: 240px;
+  --snow-sway: 18px;
+  top: -240px;
+  background-image:
+    radial-gradient(circle at 26px 40px, var(--snow-color) 2.5px, transparent 3.5px),
+    radial-gradient(circle at 96px 150px, var(--snow-color) 2px, transparent 3px),
+    radial-gradient(circle at 150px 70px, var(--snow-color) 3px, transparent 4px),
+    radial-gradient(circle at 210px 190px, var(--snow-color) 2px, transparent 3px),
+    radial-gradient(circle at 54px 220px, var(--snow-color) 1.8px, transparent 2.6px),
+    radial-gradient(circle at 186px 12px, var(--snow-color) 2.2px, transparent 3.2px),
+    radial-gradient(circle at 124px 116px, var(--snow-color) 1.5px, transparent 2.3px);
+  background-size: 240px 240px;
+  animation-duration: 9s;
+}
+
+/* Sways out and back while dropping exactly one tile, so the loop is seamless */
 @keyframes cwc-christmas-cutoff-snow {
-  to {
-    transform: translateY(180px);
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(var(--snow-sway), calc(var(--snow-tile) / 2));
+  }
+  100% {
+    transform: translate(0, var(--snow-tile));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cwc_christmas-cutoff__snow::before {
+  .cwc_christmas-cutoff__snow::before,
+  .cwc_christmas-cutoff__snow::after {
     animation: none;
   }
 }
@@ -357,7 +398,7 @@
 
 @media screen and (max-width: 1360px) {
   .cwc_christmas-cutoff__snow {
-    mask-image: linear-gradient(to right, transparent calc(100% - 380px), #000 calc(100% - 300px));
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.3) calc(100% - 380px), #000 calc(100% - 300px));
   }
 }
 
@@ -447,9 +488,9 @@
     display: block;
   }
 
-  /* Only the open corner beside the date */
+  /* Heaviest in the open corner beside the date, light everywhere else */
   .cwc_christmas-cutoff__snow {
-    mask-image: radial-gradient(ellipse 110px 100px at 100% 0, #000 60%, transparent);
+    mask-image: radial-gradient(ellipse 150px 130px at 100% 0, #000 55%, rgba(0, 0, 0, 0.3));
   }
 
   .cwc_christmas-cutoff__tree {
@@ -535,5 +576,20 @@
 
   .cwc_christmas-cutoff__button {
     padding: 0 16px;
+  }
+
+  /* Mobile: single full-width primary button, no countdown or secondary */
+  .cwc_christmas-cutoff__countdown,
+  .cwc_christmas-cutoff__button--secondary {
+    display: none;
+  }
+
+  .cwc_christmas-cutoff__buttons {
+    width: 100%;
+  }
+
+  .cwc_christmas-cutoff__button {
+    flex: 1 1 100%;
+    width: 100%;
   }
 }

@@ -21,6 +21,9 @@
     --icon-color: {{ bar_icon | default: '#F4F0E8' }};
     --diamond-color: {{ section.settings.diamond_color | default: '#C49340' }};
     --border-color: {{ bar_border | default: '#A5805A' }};
+    --light-1: {{ section.settings.light_1_color | default: '#F2B84B' }};
+    --light-2: {{ section.settings.light_2_color | default: '#FFF6E0' }};
+    --light-3: {{ section.settings.light_3_color | default: '#E0574B' }};
     --marquee-duration: {{ section.settings.mobile_speed | default: 20 }}s;
     --padding-top: {{ section.settings.padding_top | default: 10 }}px;
     --padding-bottom: {{ section.settings.padding_bottom | default: 10 }}px;
@@ -32,6 +35,13 @@
 {{ 'CWC_fonts.css' | asset_url | stylesheet_tag }}
 {{ 'CWC_trust_ribbon.css' | asset_url | stylesheet_tag }}
 
+{%- liquid
+  assign show_lights = false
+  if holiday and section.settings.holiday_lights
+    assign show_lights = true
+  endif
+-%}
+
 {%- comment -%}
   Thin trust bar (ported from the Liquor On Broadway trust strip). Desktop: items
   spread evenly in one row. Mobile: the row auto-scrolls in a seamless CSS-only
@@ -40,8 +50,19 @@
 <section
   id="cwc_trust-ribbon-{{ section.id }}"
   data-cwc-header-bar
-  class="cwc_trust-ribbon{% if section.settings.show_borders %} cwc_trust-ribbon--borders{% endif %}{% if section.settings.show_dividers %} cwc_trust-ribbon--dividers{% endif %}{% if section.settings.mobile_diamonds %} cwc_trust-ribbon--mobile-diamonds{% endif %}"
+  class="cwc_trust-ribbon{% if section.settings.show_borders %} cwc_trust-ribbon--borders{% endif %}{% if section.settings.show_dividers %} cwc_trust-ribbon--dividers{% endif %}{% if section.settings.mobile_diamonds %} cwc_trust-ribbon--mobile-diamonds{% endif %}{% if show_lights %} cwc_trust-ribbon--lights{% endif %}"
 >
+  {% if show_lights %}
+    <svg class="cwc_trust-ribbon__lights" width="100%" height="18" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="cwc_trust-ribbon-lights-{{ section.id }}" width="120" height="18" patternUnits="userSpaceOnUse">
+          <path class="cwc_trust-ribbon__wire" d="M0 1Q20 12 40 1M40 1Q60 12 80 1M80 1Q100 12 120 1" fill="none"/>
+          <path class="cwc_trust-ribbon__bulb cwc_trust-ribbon__bulb--a" d="M20 7c-3.4 2.4-3.4 7 0 9 3.4-2 3.4-6.6 0-9z"/><path class="cwc_trust-ribbon__bulb cwc_trust-ribbon__bulb--b" d="M60 7c-3.4 2.4-3.4 7 0 9 3.4-2 3.4-6.6 0-9z"/><path class="cwc_trust-ribbon__bulb cwc_trust-ribbon__bulb--c" d="M100 7c-3.4 2.4-3.4 7 0 9 3.4-2 3.4-6.6 0-9z"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="18" fill="url(#cwc_trust-ribbon-lights-{{ section.id }})"/>
+    </svg>
+  {% endif %}
   <div class="cwc_trust-ribbon__container">
     {% if section.blocks.size > 0 %}
       <div class="cwc_trust-ribbon__track">
@@ -219,7 +240,33 @@
       "type": "color",
       "id": "holiday_border_color",
       "label": "Holiday Border Color",
+      "info": "Also the string-light wire",
       "default": "#C49340"
+    },
+    {
+      "type": "checkbox",
+      "id": "holiday_lights",
+      "label": "Show String Lights",
+      "info": "Holiday style only. Hangs along the top of the bar",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "light_1_color",
+      "label": "Light Color 1",
+      "default": "#F2B84B"
+    },
+    {
+      "type": "color",
+      "id": "light_2_color",
+      "label": "Light Color 2",
+      "default": "#FFF6E0"
+    },
+    {
+      "type": "color",
+      "id": "light_3_color",
+      "label": "Light Color 3",
+      "default": "#E0574B"
     },
     {
       "type": "header",

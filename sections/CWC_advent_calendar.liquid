@@ -255,7 +255,7 @@
                 assign is_today = true
               endif
             -%}
-            <div class="cwc_advent-calendar__card{% if is_today %} cwc_advent-calendar__card--today{% endif %}{% unless p.available %} cwc_advent-calendar__card--soldout{% endunless %}" role="listitem" {{ block.shopify_attributes }}>
+            <div class="cwc_advent-calendar__card cwc_advent-calendar__card--tint-{{ forloop.index0 | modulo: 6 | plus: 1 }}{% if is_today %} cwc_advent-calendar__card--today{% endif %}{% unless p.available %} cwc_advent-calendar__card--soldout{% endunless %}" role="listitem" {{ block.shopify_attributes }}>
               <div class="cwc_advent-calendar__card-image">
                 {% if p_image != blank %}
                   <img src="{{ p_image | image_url: width: 500 }}" srcset="{{ p_image | image_url: width: 250 }} 250w, {{ p_image | image_url: width: 500 }} 500w" sizes="(max-width: 768px) 33vw, 240px" alt="" loading="lazy" width="500" height="500">

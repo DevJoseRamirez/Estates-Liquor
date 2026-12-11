@@ -1,0 +1,91 @@
+/* ==============================
+   CWC Cart Reward Bar
+   Discount-code threshold progress (cart drawer + cart page).
+   No band: one line and a thin bar on the drawer's white, lined up with
+   the cart title. Color carries the state:
+   - Under the threshold: amount in bold oxblood, oxblood bar.
+   - Threshold met or code applied: the code becomes a yellow label (like
+     the brand's ESTATES PICK badge) and the bar turns yellow, the same
+     yellow as Add to Cart, so it catches the eye.
+   All colors are brand tokens from assets/estates-tokens.css.
+   ============================== */
+
+.cwc_cart-reward {
+  --cwc-reward-fill: var(--el-sale);
+
+  margin: 0 15px var(--el-space-4);
+  color: var(--el-ink);
+  font-family: var(--el-font-body);
+}
+
+.cwc_cart-reward--reached,
+.cwc_cart-reward--applied {
+  --cwc-reward-fill: var(--el-accent);
+}
+
+/* === Message === */
+.cwc_cart-reward__message {
+  margin: 0 0 var(--el-space-2);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--el-ink);
+}
+
+/* Under the threshold: the amount, in bold mono oxblood */
+.cwc_cart-reward__message strong {
+  font-family: var(--el-font-mono);
+  font-weight: 600;
+  color: var(--el-sale);
+  white-space: nowrap;
+}
+
+/* Unlocked: the code as a yellow label */
+.cwc_cart-reward--reached .cwc_cart-reward__message strong,
+.cwc_cart-reward--applied .cwc_cart-reward__message strong {
+  display: inline-block;
+  padding: 3px 8px;
+  background-color: var(--el-accent);
+  color: var(--el-dark);
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cwc_cart-reward__saving {
+  font-family: var(--el-font-mono);
+  font-weight: 600;
+  color: var(--el-green);
+  white-space: nowrap;
+}
+
+/* === Progress === */
+.cwc_cart-reward__track {
+  height: 4px;
+  background-color: var(--el-line);
+  overflow: hidden;
+}
+
+.cwc_cart-reward__fill {
+  display: block;
+  height: 100%;
+  background-color: var(--cwc-reward-fill);
+  transition: width 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cwc_cart-reward__fill {
+    transition: none;
+  }
+}
+
+/* Cart drawer: in the fixed header under the title. The header has its
+   own side padding, so no side margin; the header's divider stays below */
+.global-drawer__sticky-header .cwc_cart-reward {
+  margin: var(--el-space-3) 0 0;
+}
+
+/* Cart page: align with the page's own spacing */
+.cwc_cart-page .cwc_cart-reward {
+  margin: 0 0 var(--el-space-5);
+}

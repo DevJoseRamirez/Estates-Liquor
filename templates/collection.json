@@ -604,25 +604,31 @@
           "type": "promo_card",
           "settings": {
             "position": 13,
-            "eyebrow": "Today’s Picks",
-            "heading": "<p>A few bottles, <em>picked today.</em></p>",
-            "text": "<p>The bottles our team is pouring and recommending right now, at fair retail.</p>",
+            "eyebrow": "The Advent Calendar",
+            "heading": "<p>25 Days <em>of Christmas</em></p>",
+            "text": "<p>A new bottle behind every door. One opens each day through Christmas.</p>",
             "content_layout": "split",
-            "button_label": "See Today’s Picks",
-            "link": "shopify://collections/todays-featured"
+            "button_label": "Open Today’s Door",
+            "link": "/pages/25-days-of-christmas",
+            "show_scene": true,
+            "bg_color": "#13241C",
+            "button_bg_color": "#7A2226",
+            "button_text_color": "#FFFFFF"
           }
         },
         "cwc_collection_promo_b2": {
           "type": "promo_card",
           "settings": {
             "position": 29,
-            "eyebrow": "Allocated · Rare & Limited",
-            "heading": "<p>Hard-to-find bottles, <em>at fair retail.</em></p>",
-            "text": "<p>Allocated releases and limited bottles, listed as they land. Once they’re gone, they’re gone.</p>",
+            "eyebrow": "Bundles & Gifts",
+            "heading": "<p>Gifts they’ll <em>actually pour.</em></p>",
+            "text": "<p>Ready-made bundles and gift-worthy bottles, packed for glass and shipped together.</p>",
             "content_layout": "split",
-            "button_label": "Shop Rare & Limited",
-            "link": "shopify://collections/rare-limited",
-            "bg_color": "#6F4822",
+            "button_label": "Shop Bundles & Gifts",
+            "link": "shopify://collections/bundles-gifts",
+            "bg_color": "#7A2226",
+            "button_bg_color": "#000000",
+            "button_text_color": "#FFFFFF",
             "eyebrow_color": "#E8DCCB",
             "bold_color": "#E9A23B"
           }

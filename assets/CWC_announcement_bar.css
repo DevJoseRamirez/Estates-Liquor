@@ -217,3 +217,110 @@
     display: block;
   }
 }
+/* === Holiday Style: Mobile ===
+   The mobile message is written as two short paragraphs (two lines). Give
+   them room so the white tags on line one never touch the tags on line two,
+   and cap the size so each line fits beside the trees on a 375px screen. */
+@media screen and (max-width: 768px) {
+  .cwc_announcement-bar--holiday {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .cwc_announcement-bar--holiday .cwc_announcement-bar__text {
+    font-size: min(var(--text-size, 11px), 12px);
+    line-height: 1.5;
+  }
+
+  .cwc_announcement-bar--holiday .cwc_announcement-bar__text p + p {
+    margin-top: 6px;
+  }
+
+  .cwc_announcement-bar--holiday .cwc_announcement-bar__text strong {
+    padding: 1px 6px;
+  }
+
+  .cwc_announcement-bar--holiday .cwc_announcement-bar__dot {
+    margin: 0 0.4em;
+  }
+}
+
+/* === Holiday Snow ===
+   Two layers of small flakes falling behind the message. Each layer drops
+   exactly one tile per loop (with a sway out and back), so it never jumps. */
+.cwc_announcement-bar--holiday {
+  position: relative;
+  overflow: hidden;
+}
+
+.cwc_announcement-bar--holiday .cwc_announcement-bar__container {
+  position: relative;
+  z-index: 1;
+}
+
+.cwc_announcement-bar__snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.cwc_announcement-bar__snow::before,
+.cwc_announcement-bar__snow::after {
+  content: '';
+  position: absolute;
+  right: -16px;
+  bottom: 0;
+  left: -16px;
+  animation: cwc-announcement-snow linear infinite;
+}
+
+/* Far layer: tiny, dense, slow */
+.cwc_announcement-bar__snow::before {
+  --snow-tile: 60px;
+  --snow-sway: 5px;
+  top: -60px;
+  opacity: 0.6;
+  background-image:
+    radial-gradient(circle at 8px 10px, var(--text-color) 0.8px, transparent 1.3px),
+    radial-gradient(circle at 30px 38px, var(--text-color) 1px, transparent 1.5px),
+    radial-gradient(circle at 50px 18px, var(--text-color) 0.8px, transparent 1.3px),
+    radial-gradient(circle at 20px 52px, var(--text-color) 0.7px, transparent 1.2px),
+    radial-gradient(circle at 44px 48px, var(--text-color) 0.9px, transparent 1.4px);
+  background-size: 60px 60px;
+  animation-duration: 9s;
+}
+
+/* Near layer: a few bigger flakes, faster */
+.cwc_announcement-bar__snow::after {
+  --snow-tile: 90px;
+  --snow-sway: 10px;
+  top: -90px;
+  background-image:
+    radial-gradient(circle at 14px 20px, var(--text-color) 1.6px, transparent 2.3px),
+    radial-gradient(circle at 58px 64px, var(--text-color) 1.3px, transparent 2px),
+    radial-gradient(circle at 78px 30px, var(--text-color) 1.8px, transparent 2.5px),
+    radial-gradient(circle at 36px 82px, var(--text-color) 1.2px, transparent 1.8px);
+  background-size: 90px 90px;
+  animation-duration: 6s;
+}
+
+@keyframes cwc-announcement-snow {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(var(--snow-sway), calc(var(--snow-tile) / 2));
+  }
+  100% {
+    transform: translate(0, var(--snow-tile));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cwc_announcement-bar__snow::before,
+  .cwc_announcement-bar__snow::after {
+    animation: none;
+  }
+}

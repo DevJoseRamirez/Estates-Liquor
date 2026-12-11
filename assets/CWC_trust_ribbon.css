@@ -218,3 +218,59 @@
     display: none;
   }
 }
+/* ==============================
+   Holiday String Lights
+   Same strand as the Christmas cutoff bar: a gold wire scalloped along the
+   top edge with three alternating bulbs that twinkle. The bar gets extra
+   top padding so the bulbs hang above the items, not over them.
+   ============================== */
+.cwc_trust-ribbon--lights {
+  position: relative;
+  padding-top: calc(var(--padding-top) + 14px);
+}
+
+.cwc_trust-ribbon__lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.cwc_trust-ribbon__wire {
+  stroke: var(--border-color);
+  stroke-width: 1.2;
+}
+
+.cwc_trust-ribbon__bulb {
+  fill: var(--light-1);
+  animation: cwc-trust-ribbon-twinkle 2.4s ease-in-out infinite;
+}
+
+.cwc_trust-ribbon__bulb--b {
+  fill: var(--light-2);
+  animation-delay: -0.8s;
+}
+
+.cwc_trust-ribbon__bulb--c {
+  fill: var(--light-3);
+  animation-delay: -1.6s;
+}
+
+@keyframes cwc-trust-ribbon-twinkle {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cwc_trust-ribbon__bulb {
+    animation: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .cwc_trust-ribbon--lights {
+    padding-top: calc(var(--padding-top-mobile) + 14px);
+  }
+}

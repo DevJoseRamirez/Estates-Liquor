@@ -28,6 +28,8 @@
       </button>
       <div data-cart-dynamic-content="cart-header">
         <h3 class="cart-drawer__heading">{{ 'layout.cart.title' | t }} ({{ cart.item_count }})</h3>
+        {% # CWC: reward bar sits in the fixed header so it stays in view while items scroll %}
+        {% render 'CWC_cart_reward_bar' %}
       </div>
     </header>
 
@@ -872,7 +874,12 @@
 
     /* Three is enough on a phone (counts cards only, ignoring any other
        children the grid might hold) */
-    .global-drawer--secondary .cart-drawer__recommendations-grid > .product-card-basic ~ .product-card-basic ~ .product-card-basic ~ .product-card-basic {
+    .global-drawer--secondary
+      .cart-drawer__recommendations-grid
+      > .product-card-basic
+      ~ .product-card-basic
+      ~ .product-card-basic
+      ~ .product-card-basic {
       display: none;
     }
 
@@ -1361,6 +1368,7 @@
     }
     .cart-drawer__body .cart-drawer__form {
       padding: 12px 18px 0px 18px;
+      padding: 12px 18px 6px 18px;
     }
     .cart-drawer__product_card .cart-drawer__product_card--title {
       margin-bottom: 6px;

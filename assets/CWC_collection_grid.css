@@ -595,7 +595,7 @@
   min-width: 0;
 }
 
-.cwc_collection-grid__item > .cwc_collection-body__card {
+.cwc_collection-grid__item>.cwc_collection-body__card {
   flex: 1 1 auto;
   width: 100%;
 }
@@ -1120,6 +1120,56 @@
   z-index: 3;
 }
 
+/* === Christmas scene (matches the 25 Days of Christmas hero) === */
+.cwc_collection-grid__promo--scene {
+  background: radial-gradient(ellipse 90% 70% at 70% 30%, #2A3F2F 0%, var(--promo-bg) 60%, #0E1B15 100%);
+}
+
+/* Scaled up to fill the card and centered on the lit cabin (x ≈ 36% of
+   the scene). Height is relative to the card so it scales with the row.
+   Two classes so the theme's svg overflow rule can't clip the sky. */
+.cwc_collection-grid__promo .cwc_collection-grid__scene {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 0;
+  width: auto;
+  max-width: none;
+  height: 125%;
+  aspect-ratio: 1600 / 420;
+  transform: translateX(-36%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cwc_collection-grid__scene-stars {
+  fill: #F4F0E8;
+  opacity: 0.45;
+}
+
+.cwc_collection-grid__scene-hill {
+  fill: #2A3F2F;
+  opacity: 0.55;
+}
+
+.cwc_collection-grid__scene-back {
+  fill: #1F3A2E;
+  opacity: 0.8;
+}
+
+.cwc_collection-grid__scene-front,
+.cwc_collection-grid__scene-wall {
+  fill: #0E1B15;
+}
+
+.cwc_collection-grid__scene-light {
+  fill: var(--promo-highlight);
+}
+
+.cwc_collection-grid__scene-snow {
+  fill: #F4F0E8;
+}
+
 .cwc_collection-grid__promo-media {
   position: absolute;
   inset: 0;
@@ -1181,7 +1231,7 @@
   color: var(--promo-eyebrow);
 }
 
-.cwc_collection-grid__promo-heading > * {
+.cwc_collection-grid__promo-heading>* {
   margin: 0;
   font-family: var(--cg-font-display);
   font-size: 26px;
@@ -1220,6 +1270,7 @@
   align-self: flex-start;
   min-height: 44px;
   padding: 0 28px;
+  padding: 0 12px;
   font-family: var(--cg-font-body);
   font-size: 11px;
   font-weight: 600;
@@ -1256,7 +1307,7 @@
     gap: 18px;
   }
 
-  .cwc_collection-grid__promo-heading > * {
+  .cwc_collection-grid__promo-heading>* {
     font-size: 21px;
   }
 
@@ -1272,6 +1323,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .cwc_collection-grid__promo-image,
   .cwc_collection-grid__promo-button {
     transition: none;

@@ -33,9 +33,22 @@
 {{ 'CWC_announcement_bar.css' | asset_url | stylesheet_tag }}
 
 {% liquid
+  comment
+    Each announcement can have a Show From / Hide After date (YYYY-MM-DD,
+    store time). Only announcements inside their window count as slides.
+  endcomment
+  assign today_num = 'now' | date: '%Y%m%d' | plus: 0
   assign slide_count = 0
   for block in section.blocks
     if block.type == 'announcement' and block.settings.text != blank
+      assign from_num = block.settings.show_from | strip | remove: '-' | plus: 0
+      assign until_num = block.settings.hide_after | strip | remove: '-' | plus: 0
+      if from_num > 0 and today_num < from_num
+        continue
+      endif
+      if until_num > 0 and today_num > until_num
+        continue
+      endif
       assign slide_count = slide_count | plus: 1
     endif
   endfor
@@ -58,6 +71,9 @@
       data-interval="{{ section.settings.interval | default: 5 }}"
     {% endif %}
   >
+    {% if holiday and section.settings.holiday_snow %}
+      <div class="cwc_announcement-bar__snow" aria-hidden="true"></div>
+    {% endif %}
     <div class="cwc_announcement-bar__container">
       {% if rotates and section.settings.show_arrows %}
         <button type="button" class="cwc_announcement-bar__arrow cwc_announcement-bar__arrow--prev" data-cwc-announcement-prev aria-label="Previous announcement">
@@ -71,7 +87,18 @@
         {% for block in section.blocks %}
           {% case block.type %}
             {% when 'announcement' %}
-              {% if block.settings.text != blank %}
+              {%- liquid
+                assign from_num = block.settings.show_from | strip | remove: '-' | plus: 0
+                assign until_num = block.settings.hide_after | strip | remove: '-' | plus: 0
+                assign in_window = true
+                if from_num > 0 and today_num < from_num
+                  assign in_window = false
+                endif
+                if until_num > 0 and today_num > until_num
+                  assign in_window = false
+                endif
+              -%}
+              {% if block.settings.text != blank and in_window %}
                 {% assign slide_index = slide_index | plus: 1 %}
                 <div
                   class="cwc_announcement-bar__slide{% if slide_index == 1 %} cwc_announcement-bar__slide--active{% endif %}"
@@ -255,6 +282,13 @@
       "default": "#F4F0E8"
     },
     {
+      "type": "checkbox",
+      "id": "holiday_snow",
+      "label": "Show Falling Snow",
+      "info": "Holiday style only. Snow uses the holiday text color",
+      "default": true
+    },
+    {
       "type": "header",
       "content": "Spacing"
     },
@@ -302,6 +336,22 @@
           "id": "link",
           "label": "Link",
           "info": "Optional. Makes the whole message clickable"
+        },
+        {
+          "type": "header",
+          "content": "Schedule"
+        },
+        {
+          "type": "text",
+          "id": "show_from",
+          "label": "Show From",
+          "info": "Optional. YYYY-MM-DD, store time. Hidden before this day"
+        },
+        {
+          "type": "text",
+          "id": "hide_after",
+          "label": "Hide After",
+          "info": "Optional. YYYY-MM-DD, store time. Hidden once this day ends"
         }
       ]
     }

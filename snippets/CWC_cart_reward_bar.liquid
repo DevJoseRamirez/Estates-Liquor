@@ -1,0 +1,96 @@
+{%- comment -%}
+  CWC Cart Reward Bar
+  Progress bar towards a discount-code threshold (e.g. XMAS10, 10% off $300+).
+  - Under the threshold: shows how much more is needed + progress.
+  - At/over the threshold: names the code in bold; the panel changes color.
+  - Code already applied to the cart: confirms it and shows the saving.
+
+  Pure Liquid: in the cart drawer it lives inside the "cart-body" dynamic
+  region, which is re-rendered on every cart change. The cart page reloads
+  on update.
+
+  Progress uses cart.items_subtotal_price (after line-level discounts,
+  before order-level discounts) so applying the code itself doesn't drop
+  the cart back under the threshold.
+
+  Settings: Theme settings > Cart > Cart reward bar.
+{%- endcomment -%}
+
+{{ 'CWC_cart_reward_bar.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign cwc_reward_code = settings.cart_reward_code | strip
+  assign cwc_reward_threshold = settings.cart_reward_threshold | plus: 0
+  assign cwc_reward_active = false
+
+  if settings.cart_reward_enable and cwc_reward_code != blank and cwc_reward_threshold > 0 and cart.item_count > 0
+    assign cwc_reward_active = true
+  endif
+
+  assign cwc_reward_end = settings.cart_reward_end_date | strip | remove: '-' | plus: 0
+  if cwc_reward_active and cwc_reward_end > 0
+    assign cwc_reward_today = 'now' | date: '%Y%m%d' | plus: 0
+    if cwc_reward_today > cwc_reward_end
+      assign cwc_reward_active = false
+    endif
+  endif
+-%}
+
+{%- if cwc_reward_active -%}
+  {%- liquid
+    assign cwc_reward_threshold_cents = cwc_reward_threshold | times: 100
+    assign cwc_reward_total = cart.items_subtotal_price
+    assign cwc_reward_progress = cwc_reward_total | times: 100 | divided_by: cwc_reward_threshold_cents | at_most: 100
+    assign cwc_reward_remaining = cwc_reward_threshold_cents | minus: cwc_reward_total
+    assign cwc_reward_remaining_money = cwc_reward_remaining | money
+
+    assign cwc_reward_code_up = cwc_reward_code | upcase
+    assign cwc_reward_applied = false
+    assign cwc_reward_saving = 0
+    for cwc_app in cart.discount_applications
+      assign cwc_app_title = cwc_app.title | upcase
+      if cwc_app_title == cwc_reward_code_up
+        assign cwc_reward_applied = true
+        assign cwc_reward_saving = cwc_reward_saving | plus: cwc_app.total_allocated_amount
+      endif
+    endfor
+
+    assign cwc_reward_reached = false
+    if cwc_reward_total >= cwc_reward_threshold_cents
+      assign cwc_reward_reached = true
+    endif
+
+    assign cwc_reward_code_html = '<strong>' | append: cwc_reward_code | append: '</strong>'
+    assign cwc_reward_amount_html = '<strong>' | append: cwc_reward_remaining_money | append: '</strong>'
+  -%}
+
+  <div
+    class="cwc_cart-reward{% if cwc_reward_reached %} cwc_cart-reward--reached{% endif %}{% if cwc_reward_applied %} cwc_cart-reward--applied{% endif %}"
+    aria-live="polite"
+  >
+    {%- if cwc_reward_applied -%}
+      <p class="cwc_cart-reward__message">
+        {{ settings.cart_reward_applied_text | replace: '[code]', cwc_reward_code_html }}
+        {%- if cwc_reward_saving > 0 %} <span class="cwc_cart-reward__saving">(-{{ cwc_reward_saving | money }})</span>{% endif -%}
+      </p>
+    {%- elsif cwc_reward_reached -%}
+      <p class="cwc_cart-reward__message">
+        {{ settings.cart_reward_reached_text | replace: '[code]', cwc_reward_code_html }}
+      </p>
+    {%- else -%}
+      <p class="cwc_cart-reward__message">
+        {{ settings.cart_reward_remaining_text | replace: '[amount]', cwc_reward_amount_html | replace: '[code]', cwc_reward_code_html }}
+      </p>
+    {%- endif -%}
+
+    <div
+      class="cwc_cart-reward__track"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="{{ cwc_reward_progress }}"
+    >
+      <span class="cwc_cart-reward__fill" style="width: {{ cwc_reward_progress }}%"></span>
+    </div>
+  </div>
+{%- endif -%}

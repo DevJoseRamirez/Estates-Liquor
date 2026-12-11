@@ -794,7 +794,7 @@
           "settings": {
             "title": "Shop Bourbon",
             "collection": "bourbon",
-            "link": "https://estatesliquor.com/collections/bourbon?filter.v.availability=1",
+            "link": "https://estatesliquor.com/collections/bourbon?filter.v.availability=1&filter.v.price.gte=100",
             "image": "shopify://shop_images/Bourbon.png",
             "card_bg": ""
           }
@@ -804,7 +804,7 @@
           "settings": {
             "title": "Shop Scotch",
             "collection": "scotch-100-up",
-            "link": "https://estatesliquor.com/collections/scotch-100-up?filter.v.availability=1",
+            "link": "https://estatesliquor.com/collections/scotch?filter.v.availability=1&filter.v.price.gte=100",
             "image": "shopify://shop_images/Scotch.png",
             "card_bg": ""
           }
@@ -814,7 +814,7 @@
           "settings": {
             "title": "Shop Tequila",
             "collection": "tequila",
-            "link": "",
+            "link": "https://estatesliquor.com/collections/tequila-mezcal?filter.v.availability=1&filter.v.price.gte=100",
             "image": "shopify://shop_images/Tequila.png",
             "card_bg": ""
           }
@@ -824,7 +824,7 @@
           "settings": {
             "title": "Shop Gifts & Sets",
             "collection": "bundles-100-up",
-            "link": "",
+            "link": "https://estatesliquor.com/collections/bundles-gifts?filter.v.availability=1&filter.v.price.gte=100",
             "image": "shopify://shop_images/Gifts_Sets.png",
             "card_bg": ""
           }

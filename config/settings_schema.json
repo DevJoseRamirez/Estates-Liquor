@@ -821,6 +821,15 @@
         "default": "50",
         "visible_if": "{{ settings.cart_free_shipping_bar_enable }}"
       },
+      {"type": "header", "content": "Cart reward bar"},
+      {"type": "paragraph", "content": "Progress bar in the cart drawer and cart page toward a discount code. Reveals the code once the cart subtotal reaches the threshold. Use [amount] and [code] in the messages."},
+      {"type": "checkbox", "id": "cart_reward_enable", "label": "Show cart reward bar", "default": false},
+      {"type": "text", "id": "cart_reward_code", "label": "Discount code", "default": "XMAS10", "visible_if": "{{ settings.cart_reward_enable }}"},
+      {"type": "text", "id": "cart_reward_threshold", "label": "Threshold amount", "info": "Whole number in store currency, e.g. 300", "default": "300", "visible_if": "{{ settings.cart_reward_enable }}"},
+      {"type": "text", "id": "cart_reward_end_date", "label": "End date (YYYY-MM-DD)", "info": "Bar hides automatically after this date. Leave blank to always show.", "default": "2026-12-27", "visible_if": "{{ settings.cart_reward_enable }}"},
+      {"type": "text", "id": "cart_reward_remaining_text", "label": "Message: below threshold", "default": "You're [amount] away from 10% off your order", "visible_if": "{{ settings.cart_reward_enable }}"},
+      {"type": "text", "id": "cart_reward_reached_text", "label": "Message: threshold reached", "default": "10% off unlocked: use code [code]", "visible_if": "{{ settings.cart_reward_enable }}"},
+      {"type": "text", "id": "cart_reward_applied_text", "label": "Message: code applied", "default": "[code] applied", "visible_if": "{{ settings.cart_reward_enable }}"},
       {
         "type": "header",
         "content": "t:settings_schema.Cart.settings.product_recommendations.header"
