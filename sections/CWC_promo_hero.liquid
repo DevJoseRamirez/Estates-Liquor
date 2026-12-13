@@ -189,11 +189,22 @@
                       if block.settings.button_style == 'link'
                         assign btn_class = 'cwc_promo-hero__button cwc_promo-hero__button--link'
                       endif
+                      # Mobile can override the desktop style
+                      assign btn_mobile = block.settings.button_style_mobile | default: 'same'
+                      if btn_mobile == 'link' and block.settings.button_style != 'link'
+                        assign btn_class = btn_class | append: ' cwc_promo-hero__button--m-link'
+                      elsif btn_mobile == 'solid' and block.settings.button_style == 'link'
+                        assign btn_class = btn_class | append: ' cwc_promo-hero__button--m-solid'
+                      endif
+                      assign btn_arrow = false
+                      if block.settings.button_style == 'link' or btn_mobile == 'link'
+                        assign btn_arrow = true
+                      endif
                     -%}
                     {%- if panel_link != blank -%}
                       <a class="{{ btn_class }}" href="{{ panel_link }}"{% if whole_link %} tabindex="-1"{% endif %}>
                         {{ block.settings.button_label | escape }}
-                        {%- if block.settings.button_style == 'link' %} <span aria-hidden="true">&rarr;</span>{% endif %}
+                        {%- if btn_arrow %} <span class="cwc_promo-hero__arrow" aria-hidden="true">&rarr;</span>{% endif %}
                       </a>
                     {%- else -%}
                       <span class="{{ btn_class }}">{{ block.settings.button_label | escape }}</span>
@@ -478,6 +489,17 @@
             { "value": "link", "label": "Text link with arrow" }
           ],
           "default": "solid"
+        },
+        {
+          "type": "select",
+          "id": "button_style_mobile",
+          "label": "Button Style (Mobile)",
+          "options": [
+            { "value": "same", "label": "Same as desktop" },
+            { "value": "solid", "label": "Solid button" },
+            { "value": "link", "label": "Text link with arrow" }
+          ],
+          "default": "same"
         },
         {
           "type": "url",

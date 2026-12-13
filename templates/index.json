@@ -361,7 +361,8 @@
             "collection": "rare-limited",
             "label": "Allocated",
             "link": "",
-            "featured": true
+            "featured": true,
+            "apply_filters": true
           }
         },
         "cwc_quick_links_b2": {
@@ -370,7 +371,8 @@
             "collection": "bourbon",
             "label": "Bourbon",
             "link": "https://estatesliquor.com/collections/bourbon?filter.v.availability=1&filter.v.price.gte=100",
-            "featured": false
+            "featured": false,
+            "apply_filters": true
           }
         },
         "cwc_quick_links_b3": {
@@ -379,7 +381,8 @@
             "collection": "scotch",
             "label": "Scotch",
             "link": "https://estatesliquor.com/collections/scotch?filter.v.availability=1&filter.v.price.gte=100",
-            "featured": false
+            "featured": false,
+            "apply_filters": true
           }
         },
         "cwc_quick_links_b4": {
@@ -388,7 +391,8 @@
             "collection": "tequila",
             "label": "Tequila",
             "link": "",
-            "featured": false
+            "featured": false,
+            "apply_filters": true
           }
         },
         "cwc_quick_links_b5": {
@@ -397,7 +401,8 @@
             "collection": "bundles-100-up",
             "label": "Bundles & Gifts",
             "link": "",
-            "featured": false
+            "featured": false,
+            "apply_filters": true
           }
         },
         "cwc_quick_links_b6": {
@@ -406,7 +411,8 @@
             "collection": "american-whiskey",
             "label": "American",
             "link": "",
-            "featured": false
+            "featured": false,
+            "apply_filters": true
           }
         },
         "cwc_quick_links_b7": {
@@ -415,7 +421,8 @@
             "collection": "irish-whiskey-over-100",
             "label": "Irish",
             "link": "",
-            "featured": false
+            "featured": false,
+            "apply_filters": true
           }
         },
         "cwc_quick_links_b8": {
@@ -424,7 +431,8 @@
             "collection": "rye-whiskey",
             "label": "Rye",
             "link": "",
-            "featured": false
+            "featured": false,
+            "apply_filters": true
           }
         },
         "cwc_quick_links_b9": {
@@ -433,7 +441,8 @@
             "collection": "best-selling-products",
             "label": "Best Sellers",
             "link": "",
-            "featured": false
+            "featured": false,
+            "apply_filters": true
           }
         }
       },
@@ -450,6 +459,8 @@
       ],
       "settings": {
         "nav_label": "Shop by category",
+        "filter_in_stock": true,
+        "filter_min_price": 100,
         "bg_color": "#ffffff",
         "chip_bg_color": "#ffffff",
         "chip_text_color": "#1c1c19",
@@ -457,8 +468,6 @@
         "featured_bg_color": "#13241c",
         "featured_text_color": "#c49340",
         "border_color": "#ecece8",
-        "filter_in_stock": true,
-        "filter_min_price": 100,
         "mobile_only": true,
         "show_border": false,
         "padding_top": 28,
@@ -468,42 +477,11 @@
     "cwc_promo_hero": {
       "type": "CWC_promo_hero",
       "blocks": {
-        "cwc_promo_hero_p1": {
-          "type": "panel",
-          "settings": {
-            "image": "shopify://shop_images/Mask_group-1_5d72e1af-02e2-4665-b0d1-23fbbf8166f2.png",
-            "image_mobile": "shopify://shop_images/Mask_group-1_1.png",
-            "image_position": "center",
-            "alt_text": "",
-            "overlay_color": "#000000",
-            "overlay_style": "gradient",
-            "overlay_opacity": 80,
-            "overlay_reach": 20,
-            "eyebrow": "Top shelf",
-            "heading": "<p>Save <em>$120+</em></p>",
-            "heading_size": "small",
-            "text": "<p>Bottles $1,200 and up. Code XMAS10.</p>",
-            "content_position": "middle-left",
-            "text_color": "#ffffff",
-            "eyebrow_color": "#e9a23b",
-            "bold_color": "#e9a23b",
-            "button_label": "Shop top shelf",
-            "button_style": "solid",
-            "link": "/collections/all?filter.v.availability=1&filter.v.price.gte=1200",
-            "link_whole_panel": true,
-            "button_bg_color": "#e9a23b",
-            "button_text_color": "#13241c",
-            "button_hover_color": "#d68f27",
-            "logo_width": 120,
-            "badge_position": "bottom-right",
-            "badge_width": 180
-          }
-        },
         "cwc_promo_hero_p2": {
           "type": "panel",
           "settings": {
-            "image": "shopify://shop_images/Mask_group_2.png",
-            "image_mobile": "shopify://shop_images/Mask_group_3.png",
+            "image": "shopify://shop_images/build_a_box_-_christmas.png",
+            "image_mobile": "shopify://shop_images/build_a_box_-_christmas-m.png",
             "image_position": "center",
             "alt_text": "",
             "overlay_color": "#000000",
@@ -520,6 +498,7 @@
             "bold_color": "#e9a23b",
             "button_label": "Build a box",
             "button_style": "solid",
+            "button_style_mobile": "same",
             "link": "/pages/bundle-builder",
             "link_whole_panel": true,
             "button_bg_color": "#e9a23b",
@@ -533,8 +512,8 @@
         "cwc_promo_hero_p3": {
           "type": "panel",
           "settings": {
-            "image": "shopify://shop_images/Mask_group-2.png",
-            "image_mobile": "shopify://shop_images/Mask_group-2_1.png",
+            "image": "shopify://shop_images/save_60_-_christmas.png",
+            "image_mobile": "shopify://shop_images/save_60_-_christmas-m.png",
             "image_position": "center",
             "alt_text": "",
             "overlay_color": "#000000",
@@ -551,7 +530,40 @@
             "bold_color": "#e9a23b",
             "button_label": "Shop $600+",
             "button_style": "solid",
-            "link": "/collections/buy-2-save-60?filter.v.availability=1",
+            "button_style_mobile": "link",
+            "link": "/collections/save-60?filter.v.availability=1",
+            "link_whole_panel": true,
+            "button_bg_color": "#e9a23b",
+            "button_text_color": "#13241c",
+            "button_hover_color": "#d68f27",
+            "logo_width": 120,
+            "badge_position": "bottom-right",
+            "badge_width": 180
+          }
+        },
+        "cwc_promo_hero_p1": {
+          "type": "panel",
+          "settings": {
+            "image": "shopify://shop_images/save_120_-_christmas.png",
+            "image_mobile": "shopify://shop_images/save_120_-_christmas-m.png",
+            "image_position": "center",
+            "alt_text": "",
+            "overlay_color": "#000000",
+            "overlay_style": "gradient",
+            "overlay_opacity": 80,
+            "overlay_reach": 20,
+            "eyebrow": "Top shelf",
+            "heading": "<p>Save <em>$120+</em></p>",
+            "heading_size": "small",
+            "text": "<p>Bottles $1,200 and up. Code XMAS10.</p>",
+            "content_position": "middle-left",
+            "text_color": "#ffffff",
+            "eyebrow_color": "#e9a23b",
+            "bold_color": "#e9a23b",
+            "button_label": "Shop top shelf",
+            "button_style": "solid",
+            "button_style_mobile": "link",
+            "link": "/collections/all?filter.v.availability=1&filter.v.price.gte=1200",
             "link_whole_panel": true,
             "button_bg_color": "#e9a23b",
             "button_text_color": "#13241c",
@@ -581,11 +593,15 @@
       "blocks": {
         "door_01": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_02": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_03": {
           "type": "door",
@@ -625,71 +641,105 @@
         },
         "door_09": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_10": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_11": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_12": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_13": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_14": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_15": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_16": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_17": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_18": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_19": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_20": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_21": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_22": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_23": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_24": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         },
         "door_25": {
           "type": "door",
-          "settings": {}
+          "settings": {
+            "product": ""
+          }
         }
       },
       "block_order": [
@@ -720,8 +770,29 @@
         "door_25"
       ],
       "settings": {
+        "start_date": "2026-12-01",
+        "cutoff_date": "2026-12-16",
+        "collection": "25-days-of-christmas",
+        "preview_day": 0,
+        "eyebrow": "[start] to [end]",
+        "heading": "<p>25 Days <strong>of Christmas</strong></p>",
         "link": "/pages/25-days-of-christmas",
-        "collection": "25-days-of-christmas"
+        "link_label": "See the calendar",
+        "link_label_mobile": "See all",
+        "show_scene": true,
+        "today_label": "Today",
+        "cutoff_label": "Cutoff",
+        "bg_color": "#ffffff",
+        "panel_bg_color": "#13241c",
+        "text_color": "#f4f0e8",
+        "bold_color": "#e9a23b",
+        "gold_color": "#c49340",
+        "cutoff_color": "#7a2226",
+        "door_top_color": "#1f3a2e",
+        "door_bottom_color": "#13241c",
+        "side_gap": 10,
+        "padding_top": 0,
+        "padding_bottom": 10
       }
     },
     "cwc_review_strip": {

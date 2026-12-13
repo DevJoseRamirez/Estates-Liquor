@@ -126,11 +126,16 @@
 @media screen and (max-width: 767px) {
   .cwc_promo-hero__image {
     object-position: var(--img-pos-mobile, var(--img-pos, center));
+    /*  */
+    object-position: right;
+    object-position: center;
   }
 }
 
 .cwc_promo-hero__panel:hover .cwc_promo-hero__image {
   transform: scale(1.03);
+  /* testign */
+  /* object-position: right; */
 }
 
 .cwc_promo-hero__overlay {
@@ -332,6 +337,11 @@ a.cwc_promo-hero__button--link:hover,
   border-bottom-color: var(--btn-hover-bg);
 }
 
+/* Arrow only shows on the text-link style (mobile can switch styles) */
+.cwc_promo-hero__button:not(.cwc_promo-hero__button--link) .cwc_promo-hero__arrow {
+  display: none;
+}
+
 a.cwc_promo-hero__button:focus-visible {
   outline: 2px solid var(--panel-highlight);
   outline-offset: 3px;
@@ -455,6 +465,7 @@ a.cwc_promo-hero__button:focus-visible {
    Mobile Responsive
    ============================== */
 @media screen and (max-width: 768px) {
+
   /* Cards run edge to edge on mobile */
   .cwc_promo-hero__container {
     padding-left: 0;
@@ -545,6 +556,60 @@ a.cwc_promo-hero__button:focus-visible {
 
   .cwc_promo-hero__content {
     align-items: stretch;
+  }
+
+  /* Mobile button style override: solid → text link */
+  .cwc_promo-hero__panel .cwc_promo-hero__content:has(.cwc_promo-hero__button--m-link) {
+    align-items: flex-start;
+  }
+
+  .cwc_promo-hero__button.cwc_promo-hero__button--m-link {
+    display: inline-flex;
+    width: auto;
+    min-height: 0;
+    padding: 0 0 6px;
+    font-size: 12px;
+    background-color: transparent;
+    color: var(--panel-text);
+    border-bottom: 1px solid var(--btn-bg);
+    gap: 0.4em;
+  }
+
+  a.cwc_promo-hero__button.cwc_promo-hero__button--m-link:hover,
+  .cwc_promo-hero__panel:has(.cwc_promo-hero__panel-link:hover) .cwc_promo-hero__button.cwc_promo-hero__button--m-link {
+    background-color: transparent;
+    color: var(--btn-bg);
+    border-bottom-color: var(--btn-hover-bg);
+  }
+
+  .cwc_promo-hero__button.cwc_promo-hero__button--m-link .cwc_promo-hero__arrow {
+    display: inline;
+  }
+
+  /* Mobile button style override: text link → solid */
+  .cwc_promo-hero__panel .cwc_promo-hero__content:has(.cwc_promo-hero__button--m-solid) {
+    align-items: stretch;
+  }
+
+  .cwc_promo-hero__button.cwc_promo-hero__button--m-solid {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 30px;
+    font-size: 13px;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border-bottom: none;
+  }
+
+  a.cwc_promo-hero__button.cwc_promo-hero__button--m-solid:hover,
+  .cwc_promo-hero__panel:has(.cwc_promo-hero__panel-link:hover) .cwc_promo-hero__button.cwc_promo-hero__button--m-solid {
+    background-color: var(--btn-hover-bg);
+    color: var(--btn-text);
+  }
+
+  .cwc_promo-hero__button--m-solid .cwc_promo-hero__arrow {
+    display: none;
   }
 
   .cwc_promo-hero__logo {
