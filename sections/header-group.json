@@ -20,7 +20,9 @@
           "settings": {
             "text": "<p>🎄 10% off $300+ with XMAS10 | Order by Dec 16 for Christmas delivery🎄</p>",
             "text_mobile": "",
-            "link": "https://estatesliquor.com/discount/BF25?redirect=/collections/all"
+            "link": "https://estatesliquor.com/discount/BF25?redirect=/collections/all",
+            "show_from": "",
+            "hide_after": ""
           }
         },
         "announcement_p7VV6E": {
@@ -49,7 +51,9 @@
           "settings": {
             "text": "<p>Use Code WELCOME15 for $15 Off your first order of $150+</p>",
             "text_mobile": "",
-            "link": "shopify://collections/featured-best-sellers"
+            "link": "shopify://collections/featured-best-sellers",
+            "show_from": "",
+            "hide_after": ""
           }
         },
         "announcement_bab": {
@@ -58,7 +62,9 @@
           "settings": {
             "text": "<p><strong>Build a box and save</strong></p>",
             "text_mobile": "",
-            "link": "/pages/bundle-builder"
+            "link": "/pages/bundle-builder",
+            "show_from": "",
+            "hide_after": ""
           }
         },
         "announcement_pairs": {
@@ -67,7 +73,9 @@
           "settings": {
             "text": "<p><strong>Buy 2, save $60</strong></p>",
             "text_mobile": "",
-            "link": "shopify://collections/buy-2-save-60"
+            "link": "shopify://collections/buy-2-save-60",
+            "show_from": "",
+            "hide_after": ""
           }
         }
       },
@@ -91,11 +99,13 @@
         "arrow_color": "#f4f0e8",
         "dot_color": "#c49340",
         "holiday_style": true,
-        "padding_top": 2,
-        "padding_bottom": 2,
         "holiday_bg_color": "#7a2226",
         "holiday_accent_color": "#e9a23b",
-        "holiday_text_color": "#f4f0e8"
+        "holiday_tag_bg_color": "#ffffff",
+        "holiday_text_color": "#f4f0e8",
+        "holiday_snow": true,
+        "padding_top": 2,
+        "padding_bottom": 2
       }
     },
     "cwc_header_JMrPr8": {
@@ -260,10 +270,10 @@
       ],
       "name": "Header",
       "settings": {
-        "logo": "shopify://shop_images/ESTATES_LIQUOR_logo_2.png",
+        "logo": "shopify://shop_images/ESTATES_LIQUOR_logo_christmas_1.png",
         "logo_alt": "",
-        "logo_width": 130,
-        "logo_width_mobile": 110,
+        "logo_width": 160,
+        "logo_width_mobile": 130,
         "show_logo_mark": false,
         "wordmark_top": "Estates",
         "wordmark_bottom": "Liquor",
@@ -321,9 +331,12 @@
         "promo_dark_text_color": "#ffffff",
         "promo_price_color": "#e9a23b",
         "drawer_footer_bg_color": "#13241c",
+        "show_lights": false,
+        "light_red_color": "#e5484d",
+        "light_gold_color": "#f2b84b",
+        "light_white_color": "#fff6e0",
         "padding_top": 15,
-        "padding_bottom": 15,
-        "show_lights": false
+        "padding_bottom": 15
       }
     },
     "cwc_trust_ribbon": {
@@ -380,12 +393,16 @@
         "mobile_diamonds": true,
         "mobile_speed": 24,
         "holiday_style": true,
-        "padding_top": 4,
-        "padding_bottom": 4,
         "holiday_bg_color": "#1f4a36",
         "holiday_text_color": "#f4f0e8",
         "holiday_accent_color": "#e9a23b",
-        "holiday_border_color": "#c49340"
+        "holiday_border_color": "#c49340",
+        "holiday_lights": true,
+        "light_1_color": "#f2b84b",
+        "light_2_color": "#fff6e0",
+        "light_3_color": "#e0574b",
+        "padding_top": 4,
+        "padding_bottom": 4
       }
     },
     "cwc_christmas_cutoff": {
@@ -393,12 +410,41 @@
       "disabled": true,
       "settings": {
         "cutoff_date": "2026-12-16",
+        "eyebrow": "Christmas delivery cutoff",
+        "eyebrow_mobile": "Christmas cutoff",
+        "heading": "<p>Order by <strong>[date]</strong></p>",
+        "subtext": "<p>Last day to order for delivery by Christmas. Orders placed after [short_date] aren't guaranteed to arrive by the 25th.</p>",
+        "subtext_mobile": "<p>Orders placed after [short_date] aren't guaranteed to arrive by Christmas.</p>",
+        "show_countdown": true,
+        "days_label": "Days left",
+        "day_label": "Day left",
+        "today_label": "Last day",
+        "button_label": "Shop gifts",
         "button_link": "shopify://collections/bundles-gifts",
         "button_2_label": "Build a box",
         "button_2_link": "/pages/bundle-builder",
+        "bg_color": "#7a2226",
+        "text_color": "#f4f0e8",
+        "heading_color": "#ffffff",
+        "bold_color": "#e9a23b",
+        "border_color": "#c49340",
+        "snow_color": "#ffffff",
+        "light_gold_color": "#f2b84b",
+        "light_white_color": "#fff6e0",
+        "light_green_color": "#58a77c",
+        "calendar_bg_color": "#f4f0e8",
+        "calendar_bar_color": "#55161a",
+        "calendar_text_color": "#13241c",
+        "button_bg_color": "#e9a23b",
+        "button_text_color": "#13241c",
+        "button_2_bg_color": "#f4f0e8",
+        "button_2_text_color": "#13241c",
+        "button_2_border_color": "#f4f0e8",
         "show_tree": false,
+        "show_lights": true,
         "show_snow": true,
-        "show_lights": true
+        "padding_top": 30,
+        "padding_bottom": 30
       }
     },
     "header": {

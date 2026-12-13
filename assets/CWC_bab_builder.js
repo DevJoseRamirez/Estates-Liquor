@@ -146,6 +146,7 @@
     function isExcluded(card) {
       if (card.dataset.soldout === 'true' && shelf.soldOutMode !== 'grey') return true;
       if (shelf.excludeHandle && (card.dataset.handles || '').indexOf(shelf.excludeHandle) > -1) return true;
+      if (shelf.minPrice > 0 && (Number(card.dataset.price) || 0) < shelf.minPrice) return true;
       var tags = (card.dataset.tags || ',').split(',').filter(Boolean);
       var excludeTags = shelf.excludeTags || ',';
       return tags.some(function (tag) {
@@ -623,6 +624,8 @@
       /* Bottles added from a later page aren't on the shelf after a reload: keep them */
       store.lines().forEach(function (line) {
         if (!cardById[line.id]) {
+          /* ...unless it's now under the price floor */
+          if (shelf.minPrice > 0 && (Number(line.price) || 0) < shelf.minPrice) return;
           live[line.id] = { title: line.title, price: line.price, max: line.max, image: line.image, url: line.url };
         }
       });

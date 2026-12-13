@@ -170,6 +170,7 @@
         "off_heading": "<p>The box is <em>restocking.</em></p>",
         "off_text": "<p>Build-a-Box isn't running right now. Check back soon for the next offer.</p>",
         "min_bottles": 3,
+        "min_price": 100,
         "show_all_tab": true,
         "exclude_tags": "",
         "exclude_collection": "",

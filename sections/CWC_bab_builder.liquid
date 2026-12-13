@@ -60,6 +60,9 @@
   assign min_bottles = section.settings.min_bottles | default: 3
   assign low_stock = section.settings.low_stock_threshold | default: 5
 
+  # Price floor: bottles under this price (in cents) stay off the shelf. 0 = off.
+  assign min_price_cents = section.settings.min_price | default: 0 | times: 100 | round
+
   # Bundles / sets never join the box: excluded by tag or by collection
   assign exclude_tags = ','
   assign exclude_tag_list = section.settings.exclude_tags | split: ','
@@ -411,6 +414,9 @@
                     if product.available == false and section.settings.sold_out_mode == 'hide'
                       assign skip = true
                     endif
+                    if min_price_cents > 0 and product.selected_or_first_available_variant.price < min_price_cents
+                      assign skip = true
+                    endif
                   -%}
                   {% unless skip %}
                     {%- liquid
@@ -517,6 +523,7 @@
             "soldOutMode": {{ section.settings.sold_out_mode | default: 'hide' | json }},
             "excludeTags": {{ exclude_tags | json }},
             "excludeHandle": {{ exclude_handle | json }},
+            "minPrice": {{ min_price_cents }},
             "tabs": [
               {%- assign cfg_first = true -%}
               {%- for block in section.blocks -%}
@@ -678,6 +685,13 @@
       "id": "exclude_collection",
       "label": "Exclude products in collection",
       "info": "Optional. Products in this collection are left out."
+    },
+    {
+      "type": "number",
+      "id": "min_price",
+      "label": "Minimum bottle price ($)",
+      "info": "Bottles priced under this are left off the shelf. 0 or blank shows every price.",
+      "default": 0
     },
     {
       "type": "text",
