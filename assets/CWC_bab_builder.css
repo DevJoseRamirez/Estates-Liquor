@@ -1430,3 +1430,82 @@
     margin: 16px var(--bb-gutter);
   }
 }
+
+/* === Reward unlocked (box total hits a tier) === */
+.cwc_bab-builder__progress-fill,
+.cwc_bab-builder__progress-marker,
+.cwc_bab-builder__box-status,
+.cwc_bab-builder__status-bold {
+  transition: width 0.35s ease, background-color 0.35s ease, color 0.35s ease;
+}
+
+.cwc_bab-builder--reached .cwc_bab-builder__box-status {
+  background-color: color-mix(in srgb, var(--reached-color) 10%, var(--card-bg));
+}
+
+.cwc_bab-builder--reached .cwc_bab-builder__status-bold {
+  color: var(--reached-color);
+}
+
+.cwc_bab-builder--reached .cwc_bab-builder__progress-track {
+  background: color-mix(in srgb, var(--reached-color) 22%, var(--card-bg));
+}
+
+.cwc_bab-builder--reached .cwc_bab-builder__progress-fill,
+.cwc_bab-builder--reached .cwc_bab-builder__progress-marker--on {
+  background: var(--reached-color);
+}
+
+.cwc_bab-builder--reached .cwc_bab-builder__progress-marker--on .cwc_bab-builder__progress-label {
+  color: var(--reached-color);
+  font-weight: 600;
+}
+
+/* mobile bar sits on dark: keep text white, switch the fill + bar edge */
+.cwc_bab-builder--reached .cwc_bab-builder__bar .cwc_bab-builder__progress-track {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.cwc_bab-builder--reached .cwc_bab-builder__bar .cwc_bab-builder__progress-fill,
+.cwc_bab-builder--reached .cwc_bab-builder__bar .cwc_bab-builder__progress-marker--on {
+  background: var(--reached-color);
+}
+
+.cwc_bab-builder--reached .cwc_bab-builder__bar .cwc_bab-builder__progress-label {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cwc_bab-builder--reached .cwc_bab-builder__bar .cwc_bab-builder__progress-marker--on .cwc_bab-builder__progress-label {
+  color: #ffffff;
+}
+
+.cwc_bab-builder--reached .cwc_bab-builder__bar .cwc_bab-builder__status-bold {
+  color: #ffffff;
+}
+
+.cwc_bab-builder--reached .cwc_bab-builder__bar {
+  box-shadow: inset 0 3px 0 var(--reached-color);
+}
+
+/* one-shot pulse the moment the tier is crossed */
+@keyframes cwc-bab-reached-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--reached-color) 45%, transparent); }
+  100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--reached-color) 0%, transparent); }
+}
+
+.cwc_bab-builder--just-reached .cwc_bab-builder__progress-track {
+  animation: cwc-bab-reached-pulse 0.9s ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cwc_bab-builder__progress-fill,
+  .cwc_bab-builder__progress-marker,
+  .cwc_bab-builder__box-status,
+  .cwc_bab-builder__status-bold {
+    transition: none;
+  }
+
+  .cwc_bab-builder--just-reached .cwc_bab-builder__progress-track {
+    animation: none;
+  }
+}

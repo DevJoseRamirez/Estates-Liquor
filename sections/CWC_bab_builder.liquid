@@ -8,6 +8,7 @@
     --accent-hover: {{ section.settings.accent_hover_color | default: '#D68F27' }};
     --accent-text: {{ section.settings.accent_text_color | default: '#8A6A2E' }};
     --dark-color: {{ section.settings.dark_color | default: '#13241C' }};
+    --reached-color: {{ section.settings.reached_color | default: '#2E7D4F' }};
     --muted-color: {{ section.settings.muted_color | default: '#5C5C57' }};
     --border-color: {{ section.settings.border_color | default: '#ECECE8' }};
     --input-border: {{ section.settings.input_border_color | default: '#D9D9D3' }};
@@ -1096,6 +1097,13 @@
       "label": "Dark Color",
       "info": "Reached tier card, mobile box bar, labels.",
       "default": "#13241C"
+    },
+    {
+      "type": "color",
+      "id": "reached_color",
+      "label": "Reward Unlocked Color",
+      "info": "Progress bar, box status and mobile bar switch to this color once the box hits a reward tier.",
+      "default": "#2E7D4F"
     },
     {
       "type": "color",

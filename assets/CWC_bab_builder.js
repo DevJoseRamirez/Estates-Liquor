@@ -406,12 +406,27 @@
       return store.fill(copy.buttonActive, { total: store.money(store.total()) });
     }
 
+    var wasReached = false;
+    var hasRendered = false;
+
     function render() {
       var p = store.progress();
       var st = store.status();
 
       renderCards();
       renderTiers(store.tierStates());
+
+      /* reward unlocked: swap to the reached color, pulse once on the crossing */
+      var reached = Boolean(p.activeTier);
+      if (reached && !wasReached && hasRendered) {
+        sectionEl.classList.remove('cwc_bab-builder--just-reached');
+        void sectionEl.offsetWidth;
+        sectionEl.classList.add('cwc_bab-builder--just-reached');
+      }
+      sectionEl.classList.toggle('cwc_bab-builder--reached', reached);
+      if (!reached) sectionEl.classList.remove('cwc_bab-builder--just-reached');
+      wasReached = reached;
+      hasRendered = true;
 
       sectionEl.querySelectorAll('[data-bab-status]').forEach(function (el) {
         el.textContent = st.bold;
