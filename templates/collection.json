@@ -600,10 +600,25 @@
             "gap_below": 24
           }
         },
+        "cwc_collection_promo_b3": {
+          "type": "promo_card",
+          "settings": {
+            "position": 9,
+            "eyebrow": "Build-a-Box",
+            "heading": "<p>Pick 3. <em>Save $30+</em></p>",
+            "text": "<p>Any 3 bottles from $100. Code XMAS10.</p>",
+            "content_layout": "split",
+            "button_label": "Build a Box",
+            "link": "/pages/bundle-builder",
+            "bg_color": "#13241C",
+            "button_bg_color": "#E9A23B",
+            "button_text_color": "#13241C"
+          }
+        },
         "cwc_collection_promo_b1": {
           "type": "promo_card",
           "settings": {
-            "position": 13,
+            "position": 41,
             "eyebrow": "The Advent Calendar",
             "heading": "<p>25 Days <em>of Christmas</em></p>",
             "text": "<p>A new bottle behind every door. One opens each day through Christmas.</p>",
@@ -619,7 +634,7 @@
         "cwc_collection_promo_b2": {
           "type": "promo_card",
           "settings": {
-            "position": 29,
+            "position": 25,
             "eyebrow": "Bundles & Gifts",
             "heading": "<p>Gifts they’ll <em>actually pour.</em></p>",
             "text": "<p>Ready-made bundles and gift-worthy bottles, packed for glass and shipped together.</p>",
@@ -636,8 +651,9 @@
       },
       "block_order": [
         "cwc_subcategory_tiles",
-        "cwc_collection_promo_b1",
-        "cwc_collection_promo_b2"
+        "cwc_collection_promo_b3",
+        "cwc_collection_promo_b2",
+        "cwc_collection_promo_b1"
       ],
       "settings": {
         "products_per_page": 48,

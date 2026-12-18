@@ -2290,7 +2290,7 @@ html.cwc-menu-locked {
 
   /* Search: icon leads, no divider, lighter field */
   .cwc_header--logo-center .cwc_header__top .cwc_header__search {
-    max-width: 300px;
+    max-width: 480px;
   }
 
   .cwc_header--logo-center .cwc_header__top .cwc_header__search-form {

@@ -89,6 +89,11 @@
   min-width: 0;
 }
 
+/* === Scroll Indicator === */
+.cwc_subcategory-tiles__scrollbar {
+  display: none;
+}
+
 /* === Card === */
 .cwc_subcategory-tiles__card {
   display: flex;
@@ -235,6 +240,75 @@
   transform: none;
 }
 
+/* === Desktop: two rows at most ===
+   The grid is made wide enough to hold every tile in two rows; when that is
+   wider than the column, the nav scrolls sideways. Fewer tiles look as before. */
+@media screen and (min-width: 769px) {
+  /* the padding keeps focus rings from being clipped by the scroll area */
+  .cwc_subcategory-tiles__nav {
+    width: auto;
+    margin: -5px;
+    padding: 5px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .cwc_subcategory-tiles__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cwc_subcategory-tiles--compact .cwc_subcategory-tiles__grid {
+    min-width: calc(var(--columns-two-rows) * 190px - 10px); /* 180px chip + 10px gap */
+  }
+
+  .cwc_subcategory-tiles--tile .cwc_subcategory-tiles__grid {
+    --st-visible: var(--columns-desktop);
+    --st-total: var(--columns-total);
+
+    grid-template-columns: repeat(var(--st-total), minmax(0, 1fr));
+    width: calc((100% + var(--st-gap)) * var(--st-total) / var(--st-visible) - var(--st-gap));
+  }
+
+  .cwc_subcategory-tiles__scrollbar:not([hidden]) {
+    display: block;
+    position: relative;
+    height: 3px;
+    margin-top: 13px;
+    background-color: #ECECE8;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  /* easier to grab than 3px */
+  .cwc_subcategory-tiles__scrollbar::before {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+
+  .cwc_subcategory-tiles__scrollbar-thumb {
+    display: block;
+    position: relative;
+    height: 100%;
+    background-color: var(--highlight-color);
+    opacity: 0.55;
+    transition: opacity 0.15s ease;
+  }
+
+  .cwc_subcategory-tiles__scrollbar:hover .cwc_subcategory-tiles__scrollbar-thumb,
+  .cwc_subcategory-tiles__scrollbar--dragging .cwc_subcategory-tiles__scrollbar-thumb {
+    opacity: 1;
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 991px) {
+  .cwc_subcategory-tiles--tile .cwc_subcategory-tiles__grid {
+    --st-visible: 4;
+    --st-total: var(--columns-total-tablet);
+  }
+}
+
 /* === Empty State (theme editor only) === */
 .cwc_subcategory-tiles__empty {
   padding: 1rem;
@@ -267,10 +341,6 @@
 @media screen and (max-width: 991px) {
   .cwc_subcategory-tiles {
     --st-gutter: 20px;
-  }
-
-  .cwc_subcategory-tiles--tile .cwc_subcategory-tiles__grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -307,6 +377,7 @@
   /* Swipe row: one line, bleeds to the screen edge, ~3.4 tiles visible */
   .cwc_subcategory-tiles--mobile-scroll .cwc_subcategory-tiles__nav,
   .cwc_subcategory-tiles--mobile-scroll_two_rows .cwc_subcategory-tiles__nav {
+    width: auto; /* 100% would stop the row short of the right edge */
     margin: 0 calc(var(--st-gutter) * -1);
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -343,6 +414,26 @@
   }
 }
 
+/* Thin bar under the swipe row, lined up with the tiles rather than the bled
+   edges. Hidden by the JS when everything already fits. */
+@media screen and (max-width: 768px) {
+  .cwc_subcategory-tiles__scrollbar:not([hidden]) {
+    display: block;
+    height: 2px;
+    margin-top: 6px;
+    background-color: #ECECE8;
+    pointer-events: none;
+  }
+
+  .cwc_subcategory-tiles__scrollbar-thumb {
+    display: block;
+    width: 30%;
+    height: 100%;
+    background-color: var(--highlight-color);
+    opacity: 0.55;
+  }
+}
+
 /* Compact style on mobile: 2 per row, or a swipe row of chip cards */
 @media screen and (max-width: 768px) {
   .cwc_subcategory-tiles__eyebrow {
@@ -373,6 +464,7 @@
   .cwc_subcategory-tiles--compact.cwc_subcategory-tiles--mobile-scroll_two_rows .cwc_subcategory-tiles__grid {
     grid-template-columns: none;
     grid-auto-columns: max-content;
+    width: max-content; /* keeps the gutter after the last chip */
   }
 
   .cwc_subcategory-tiles--compact.cwc_subcategory-tiles--mobile-scroll .cwc_subcategory-tiles__card,

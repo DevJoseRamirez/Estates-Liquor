@@ -21,6 +21,61 @@
     setupLoadMore(sectionEl, state);
     setupGroups(sectionEl, state);
     setupToolbarHeight(sectionEl);
+    relaxCarriedFilters(sectionEl, state);
+  }
+
+  /* === Filters carried in from a parent collection ===
+     The sub-category tiles pass In stock and price along and mark the link with
+     a hash. If nothing here matches, loosen them rather than open on an empty
+     page: drop the price first, then In stock, and say so above the products.
+     Filters the shopper sets on this page are never touched. */
+  async function relaxCarriedFilters(sectionEl, state) {
+    if (window.location.hash !== '#cwc-carried') return;
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+
+    function isEmpty() {
+      return !!sectionEl.querySelector('.cwc_collection-grid__empty');
+    }
+    if (!isEmpty()) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const hadStock = params.get('filter.v.availability') === '1';
+    const hadPrice = params.has('filter.v.price.gte') || params.has('filter.v.price.lte');
+    const notice = sectionEl.querySelector('[data-cwc-relaxed]');
+    const title = (notice && notice.dataset.title) || 'this collection';
+
+    const steps = [];
+    if (hadPrice && hadStock) {
+      steps.push({
+        drop: ['filter.v.price.gte', 'filter.v.price.lte'],
+        text: 'Nothing in stock in your price range in ' + title + ', so we’re showing everything in stock.'
+      });
+    }
+    steps.push({
+      drop: ['filter.v.price.gte', 'filter.v.price.lte', 'filter.v.availability'],
+      text: hadStock
+        ? 'Nothing in ' + title + ' is in stock right now, so we’re showing everything.'
+        : 'Nothing in ' + title + ' is in your price range, so we’re showing everything.'
+    });
+
+    for (const step of steps) {
+      step.drop.forEach(function (name) { params.delete(name); });
+      const query = params.toString();
+      const request = render(sectionEl, state, query, true);
+      const controller = state.controller;
+      const loaded = await request;
+      // The shopper changed a filter meanwhile, or the request failed
+      if (!loaded || state.controller !== controller) return;
+
+      window.history.replaceState(window.history.state, '', window.location.pathname + (query ? '?' + query : ''));
+      if (!isEmpty()) {
+        if (notice) {
+          notice.textContent = step.text;
+          notice.hidden = false;
+        }
+        return;
+      }
+    }
   }
 
   /* === Sticky filters sit under the sticky toolbar, so publish its height ===
@@ -248,7 +303,8 @@
     });
   }
 
-  /* === Fetch the section for a query and swap the regions === */
+  /* === Fetch the section for a query and swap the regions ===
+     Resolves to true once the new results are in place. */
   function render(sectionEl, state, query, fromHistory) {
     if (state.controller) state.controller.abort();
     state.controller = new AbortController();
@@ -260,9 +316,13 @@
     const cleanQuery = params.toString();
     params.set('section_id', state.sectionId);
 
+    // Only describes the results it arrived with
+    const notice = sectionEl.querySelector('[data-cwc-relaxed]');
+    if (notice) notice.hidden = true;
+
     sectionEl.classList.add('cwc_collection-grid--loading');
 
-    fetch(base + '?' + params.toString(), { signal: state.controller.signal })
+    return fetch(base + '?' + params.toString(), { signal: state.controller.signal })
       .then(function (response) { return response.text(); })
       .then(function (html) {
         const fresh = parseSection(html);
@@ -292,6 +352,7 @@
           const newUrl = base + (cleanQuery ? '?' + cleanQuery : '');
           window.history.pushState({ cwcCollection: true }, '', newUrl);
         }
+        return true;
       })
       .catch(function (error) {
         if (error.name === 'AbortError') return;

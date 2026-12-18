@@ -242,6 +242,20 @@
 
       <div class="cwc_collection-grid__chips" data-cwc-region="chips">{{ chips_html }}</div>
 
+      {% comment %}
+        Filled by CWC_collection_grid.js when filters carried over from a parent collection matched
+        nothing here and were loosened
+      {% endcomment %}
+      {% unless is_search %}
+        <p
+          class="cwc_collection-grid__relaxed"
+          data-cwc-relaxed
+          data-title="{{ collection.title | escape }}"
+          role="status"
+          hidden
+        ></p>
+      {% endunless %}
+
       <div data-cwc-region="grid">
         {% if item_count > 0 %}
           <ul class="cwc_collection-grid__grid" role="list">

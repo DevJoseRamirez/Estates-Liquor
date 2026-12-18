@@ -328,6 +328,9 @@
 
 <script src="{{ 'CWC_product_card.js' | asset_url }}" defer></script>
 <script src="{{ 'CWC_collection_grid.js' | asset_url }}" defer></script>
+{% if tiles_block != blank and template.name != 'search' %}
+  <script src="{{ 'CWC_subcategory_tiles.js' | asset_url }}" defer></script>
+{% endif %}
 
 {% schema %}
 {

@@ -353,7 +353,7 @@
 
   function fbtThumbUrl(url) {
     if (!url) return "";
-    return url + (url.indexOf("?") === -1 ? "?" : "&") + "width=120";
+    return url + (url.indexOf("?") === -1 ? "?" : "&") + "width=400";
   }
 
   /* The bundle discount belongs to the Frequently Bought Together app: each
@@ -714,6 +714,7 @@
         var row = template.content.firstElementChild.cloneNode(true);
         var check = row.querySelector("[data-cwc-fbt-check]");
         var image = row.querySelector("img");
+        var link = row.querySelector("[data-cwc-fbt-link]");
         var name = row.querySelector(".cwc_product-buy-box__fbt-name");
         var meta = row.querySelector(".cwc_product-buy-box__fbt-meta");
         var price = row.querySelector(".cwc_product-buy-box__fbt-price");
@@ -727,6 +728,11 @@
         );
         name.textContent = product.title;
         price.textContent = moneyFormat(variant.price);
+
+        if (link && product.url) {
+          link.href = product.url;
+          link.setAttribute("aria-label", "View " + product.title);
+        }
 
         if (product.featured_image) {
           image.src = fbtThumbUrl(product.featured_image);

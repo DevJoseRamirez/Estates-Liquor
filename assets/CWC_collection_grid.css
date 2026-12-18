@@ -726,6 +726,21 @@
   padding-bottom: 2px;
 }
 
+/* Carried-over filters were loosened because nothing matched */
+.cwc_collection-grid__relaxed {
+  margin: 0 0 1.25rem;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cg-ink);
+  background-color: #F4F0E8;
+  border-left: 3px solid var(--accent-color);
+}
+
+.cwc_collection-grid__relaxed[hidden] {
+  display: none;
+}
+
 /* === Sticky filters (desktop) ===
    Sits under the header and the sticky toolbar (heights published by CWC_header.js and
    CWC_collection_grid.js). A sidebar taller than the screen scrolls on its own. */

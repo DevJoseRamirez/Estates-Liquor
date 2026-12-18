@@ -36,6 +36,13 @@
     endfor
   endif
 
+  # Desktop never goes past two rows: the grid is at least this many columns wide
+  # and scrolls sideways once that no longer fits
+  assign columns_desktop = settings.columns_desktop | default: 6
+  assign columns_two_rows = tile_count | plus: 1 | divided_by: 2
+  assign columns_total = columns_two_rows | at_least: columns_desktop
+  assign columns_total_tablet = columns_two_rows | at_least: 4
+
   assign root_id = 'cwc_subcategory-tiles-' | append: scope_id
   assign tile_style = settings.tile_style | default: 'tile'
   assign root_tag = 'div'
@@ -56,7 +63,10 @@
       --tile-hover-border: {{ settings.tile_hover_color | default: '#E9A23B' }};
       --chip-card-bg: {{ settings.card_bg_color | default: '#FFFFFF' }};
       --eyebrow-color: {{ settings.eyebrow_color | default: '#8A6A2E' }};
-      --columns-desktop: {{ settings.columns_desktop | default: 6 }};
+      --columns-desktop: {{ columns_desktop }};
+      --columns-two-rows: {{ columns_two_rows }};
+      --columns-total: {{ columns_total }};
+      --columns-total-tablet: {{ columns_total_tablet }};
       --padding-top: {{ settings.padding_top | default: 0 }}px;
       --padding-bottom: {{ settings.padding_bottom | default: 0 }}px;
       --padding-top-mobile: {{ settings.padding_top | default: 0 | times: 0.5 }}px;
@@ -152,6 +162,11 @@
           {% endfor %}
         </ul>
       </nav>
+
+      {% comment %} Thin bar showing there is more to scroll, draggable on desktop. Shown and moved by CWC_subcategory_tiles.js {% endcomment %}
+      <div class="cwc_subcategory-tiles__scrollbar" data-cwc-tiles-scrollbar aria-hidden="true" hidden>
+        <span class="cwc_subcategory-tiles__scrollbar-thumb"></span>
+      </div>
     </div>
   </{{ root_tag }}>
 {% elsif request.design_mode %}

@@ -843,13 +843,17 @@
 
 /* ==============================
    Frequently Bought Together
-   Deliberately secondary: white panel and cards on hairlines, 4px corners
-   to match the testimonial card. Unpicked rows fade back. Outline (dark
-   green) button so it stays clearly secondary to the yellow Add to Cart. Checked = dark green fill with a yellow tick.
+   Products side by side joined by a "+", each one image, title, price. The
+   total and button sit to the right while there is room, underneath when not.
+   Sized by the block's own width (container queries), since the column is
+   narrower on a desktop than on a tablet. Button matches the main Add to
+   Cart. Checked = dark green fill with a yellow tick.
    ============================== */
 .cwc_product-buy-box__fbt {
   --fbt-radius: 4px;
+  --fbt-gap: 28px;
 
+  container-type: inline-size;
   padding: 20px 20px 18px;
   background-color: #FFFFFF;
   border: 1px solid var(--bb-line);
@@ -873,77 +877,64 @@
 }
 
 
-.cwc_product-buy-box__fbt-row {
+.cwc_product-buy-box__fbt-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 20px;
 }
 
-/* The whole row is the hit target. Picked rows get a slightly firmer
-   hairline; unpicked ones fade back but stay clickable */
-.cwc_product-buy-box__fbt-item {
-  position: relative;
+/* Narrow default: two to a line */
+.cwc_product-buy-box__fbt-row {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas: "thumb info price";
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px 14px 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px var(--fbt-gap);
+  align-items: start;
+}
+
+/* A companion's image links to its product; the checkbox and text toggle it */
+.cwc_product-buy-box__fbt-item {
+  display: block;
+  position: relative;
+  min-width: 0;
   cursor: pointer;
-  background-color: #FFFFFF;
-  border: 1px solid var(--bb-line);
-  border-radius: var(--fbt-radius);
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease;
 }
 
-.cwc_product-buy-box__fbt-item:hover {
-  border-color: var(--bb-line-input);
+.cwc_product-buy-box__fbt-item:hover .cwc_product-buy-box__fbt-thumb-frame {
+  border-color: var(--bb-brass);
 }
 
-.cwc_product-buy-box__fbt-item--selected {
-  border-color: var(--bb-line-strong);
-}
-
-.cwc_product-buy-box__fbt-item:not(.cwc_product-buy-box__fbt-item--selected) {
-  background-color: #FCFBF9;
-}
-
-.cwc_product-buy-box__fbt-item:not(.cwc_product-buy-box__fbt-item--selected) .cwc_product-buy-box__fbt-thumb-frame,
-.cwc_product-buy-box__fbt-item:not(.cwc_product-buy-box__fbt-item--selected) .cwc_product-buy-box__fbt-info {
-  opacity: 0.6;
+/* Unpicked products fade back but stay clickable */
+.cwc_product-buy-box__fbt-thumb-frame img,
+.cwc_product-buy-box__fbt-info,
+.cwc_product-buy-box__fbt-price {
   transition: opacity 0.15s ease;
 }
 
-/* "+" joining each card to the one above, centred on the thumbnail column */
-.cwc_product-buy-box__fbt-item+.cwc_product-buy-box__fbt-item::before {
+.cwc_product-buy-box__fbt-item:not(.cwc_product-buy-box__fbt-item--selected) .cwc_product-buy-box__fbt-thumb-frame img,
+.cwc_product-buy-box__fbt-item:not(.cwc_product-buy-box__fbt-item--selected) .cwc_product-buy-box__fbt-info,
+.cwc_product-buy-box__fbt-item:not(.cwc_product-buy-box__fbt-item--selected) .cwc_product-buy-box__fbt-price {
+  opacity: 0.5;
+}
+
+/* "+" in the gap before each product, level with the middle of the image */
+.cwc_product-buy-box__fbt-item+.cwc_product-buy-box__fbt-item .cwc_product-buy-box__fbt-thumb::before {
   content: "+";
   position: absolute;
-  top: -15px;
-  left: calc(14px + var(--cwc-fbt-thumb, 56px) / 2 - 10px);
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  font-family: var(--bb-font-mono);
-  font-size: 13px;
-  font-weight: 500;
+  top: 50%;
+  left: calc(var(--fbt-gap) / -2);
+  transform: translate(-50%, -50%);
+  font-family: var(--bb-font-body);
+  font-size: 22px;
+  font-weight: 400;
   line-height: 1;
-  color: var(--meta-color);
-  background-color: #FFFFFF;
-  border: 1px solid var(--bb-line);
-  border-radius: 50%;
+  color: var(--bb-dark);
   pointer-events: none;
 }
 
-/* Focus lives on the hidden input, so lift it onto the row the eye is on */
+/* Focus lives on the hidden input, so lift it onto the product the eye is on */
 .cwc_product-buy-box__fbt-item:has(.cwc_product-buy-box__fbt-check:focus-visible) {
   outline: 2px solid var(--bb-brass);
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
 /* Kept as the real control — moved out of sight, not out of the document */
@@ -959,12 +950,12 @@
   border: 0;
 }
 
-/* Square checkbox on the thumbnail's top-left corner — hollow until the row is
-   picked, so an unselected row still reads as something you can pick */
+/* Square checkbox in the image's top-right corner — hollow until picked, so an
+   unselected product still reads as something you can pick */
 .cwc_product-buy-box__fbt-tick {
   position: absolute;
-  top: -8px;
-  left: -8px;
+  top: 8px;
+  right: 8px;
   z-index: 1;
   display: flex;
   align-items: center;
@@ -987,19 +978,24 @@
   color: var(--bb-accent);
 }
 
+/* The checkbox sits over a link, so give it a forgiving 40px tap area */
+.cwc_product-buy-box__fbt-tick::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+}
+
 .cwc_product-buy-box__fbt-tick svg {
   width: 12px;
   height: 12px;
   display: block;
 }
 
-/* Positioning shell only — it must not clip, or it would cut off the tick */
+/* Positioning shell only — it must not clip, or it would cut off the "+" */
 .cwc_product-buy-box__fbt-thumb {
-  grid-area: thumb;
+  display: block;
   position: relative;
-  width: var(--cwc-fbt-thumb, 56px);
-  height: var(--cwc-fbt-thumb, 56px);
-  flex-shrink: 0;
+  height: var(--cwc-fbt-image, 130px);
 }
 
 /* The frame does the clipping and the border */
@@ -1009,11 +1005,11 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  padding: 3px;
+  padding: 10px;
   overflow: hidden;
   border: 1px solid var(--bb-line);
-  border-radius: 3px;
-  background-color: #F7F5F0;
+  border-radius: var(--fbt-radius);
+  background-color: #FFFFFF;
   transition: border-color 0.15s ease;
 }
 
@@ -1021,8 +1017,12 @@
   border-color: var(--bb-line-input);
 }
 
-/* contain keeps the bottle whole; the scale fills the frame it leaves empty,
-   which is what lets the frame itself be smaller */
+a.cwc_product-buy-box__fbt-thumb-frame:focus-visible {
+  outline: 2px solid var(--bb-brass);
+  outline-offset: 3px;
+}
+
+/* contain keeps the bottle whole; the scale fills the frame it leaves empty */
 .cwc_product-buy-box__fbt-thumb img {
   width: 100%;
   height: 100%;
@@ -1031,27 +1031,30 @@
   transform: scale(var(--cwc-fbt-zoom, 1.15));
 }
 
+.cwc_product-buy-box__fbt-thumb img[hidden] {
+  display: none;
+}
+
 .cwc_product-buy-box__fbt-info {
-  grid-area: info;
+  display: block;
   min-width: 0;
+  margin-top: 12px;
 }
 
 .cwc_product-buy-box__fbt-name {
   display: block;
   font-family: var(--bb-font-display);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
-  line-height: 1.3;
+  line-height: 1.35;
   color: var(--bb-ink);
-  padding-right: 1rem;
+  overflow-wrap: break-word;
 }
 
+/* "This item:" leads the title of the product being viewed */
 .cwc_product-buy-box__fbt-name em {
-  font-family: var(--bb-font-body);
   font-style: normal;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--meta-color);
+  font-weight: 700;
 }
 
 .cwc_product-buy-box__fbt-meta {
@@ -1073,30 +1076,37 @@
 }
 
 .cwc_product-buy-box__fbt-price {
-  grid-area: price;
+  display: block;
+  margin-top: 6px;
   font-family: var(--bb-font-mono);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--subtext-color);
-  text-align: right;
 }
 
 .cwc_product-buy-box__fbt-item--selected .cwc_product-buy-box__fbt-price {
   color: var(--bb-ink);
 }
 
-.cwc_product-buy-box__fbt-total {
+/* Total and button. Underneath the products: a ruled-off strip. */
+.cwc_product-buy-box__fbt-summary {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
-  padding-top: 16px;
-  margin-bottom: 14px;
-  border-top: 1px solid var(--bb-line);
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bb-line-input);
 }
 
-/* Pushes price, compare-at and saving to the right edge as one group */
+.cwc_product-buy-box__fbt-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 10px;
+}
+
+/* On its own line, then price, compare-at and saving like the main price row */
 .cwc_product-buy-box__fbt-total-label {
-  margin-right: auto;
+  flex: 1 0 100%;
   font-family: var(--bb-font-mono);
   font-size: 11px;
   font-weight: 500;
@@ -1174,7 +1184,7 @@
 }
 
 .cwc_product-buy-box__fbt-offer--bottom {
-  margin: 0 0 14px;
+  margin: 0;
 }
 
 .cwc_product-buy-box__fbt-offer[hidden] {
@@ -1183,47 +1193,164 @@
 
 /* Only rendered when the block opts into per-row strike-through */
 .cwc_product-buy-box__fbt-price-was {
-  display: block;
+  margin-right: 6px;
   font-size: 12px;
   font-weight: 400;
-  text-align: right;
   color: var(--meta-color);
   text-decoration: line-through;
 }
 
 .cwc_product-buy-box__fbt-price-now {
-  display: block;
-  text-align: right;
   color: var(--bb-soft);
 }
 
-/* Outline — white, dark green text and border; fills dark green on hover */
+/* Same amber, square button as the main Add to Cart. Type is a step smaller so
+   the label stays on one line in the narrow side column, and it skips the
+   shine so only the main button moves. */
 .cwc_product-buy-box__fbt-button {
   width: 100%;
-  min-height: 50px;
-  padding: 0 30px;
+  min-height: 56px;
+  padding: 0 8px;
   font-family: var(--bb-font-body);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--bb-dark);
-  background-color: #FFFFFF;
-  border: 1px solid var(--bb-dark);
-  border-radius: var(--fbt-radius);
+  color: var(--button-text-color);
+  background-color: var(--button-bg);
+  border: none;
+  border-radius: 0;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
 
-.cwc_product-buy-box__fbt-button:hover {
-  background-color: var(--bb-dark);
-  color: #FFFFFF;
+.cwc_product-buy-box__fbt-button:hover:not(:disabled) {
+  background-color: var(--button-hover-bg, #D68F27);
+}
+
+/* Nothing picked */
+.cwc_product-buy-box__fbt-button:disabled {
+  color: var(--meta-color);
+  background-color: #FFFFFF;
+  border: 1px solid var(--bb-line-strong);
+  cursor: not-allowed;
 }
 
 .cwc_product-buy-box__fbt-button:focus-visible {
   outline: 2px solid var(--bb-brass);
   outline-offset: 3px;
+}
+
+/* Two to a line: a product that starts a line has nothing to its left to join */
+@container (max-width: 459px) {
+  .cwc_product-buy-box__fbt-item:nth-child(odd) .cwc_product-buy-box__fbt-thumb::before {
+    display: none;
+  }
+}
+
+/* Room for one line of products, with total left and button right beneath */
+@container (min-width: 460px) {
+  .cwc_product-buy-box__fbt-row {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 180px);
+  }
+
+  .cwc_product-buy-box__fbt-summary {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cwc_product-buy-box__fbt-total {
+    flex: 1 1 0;
+  }
+
+  .cwc_product-buy-box__fbt-offer--bottom {
+    order: -1;
+    flex: 1 0 100%;
+  }
+
+  .cwc_product-buy-box__fbt-button {
+    width: 220px;
+  }
+}
+
+/* Five products are too many for one line in the desktop column: three, then two */
+@container (min-width: 460px) and (max-width: 699px) {
+  .cwc_product-buy-box__fbt-row:has(.cwc_product-buy-box__fbt-item:nth-child(5)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cwc_product-buy-box__fbt-row:has(.cwc_product-buy-box__fbt-item:nth-child(5)) .cwc_product-buy-box__fbt-item:nth-child(4) .cwc_product-buy-box__fbt-thumb::before {
+    display: none;
+  }
+}
+
+/* Total and button move beside the products: two, three, then four of them */
+@container (min-width: 460px) {
+  .cwc_product-buy-box__fbt-body:not(:has(.cwc_product-buy-box__fbt-item:nth-child(3))) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .cwc_product-buy-box__fbt-body:not(:has(.cwc_product-buy-box__fbt-item:nth-child(3))) .cwc_product-buy-box__fbt-summary {
+    flex: 1 0 220px;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 280px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .cwc_product-buy-box__fbt-body:not(:has(.cwc_product-buy-box__fbt-item:nth-child(3))) .cwc_product-buy-box__fbt-button {
+    width: 100%;
+  }
+}
+
+@container (min-width: 700px) {
+  .cwc_product-buy-box__fbt-body:not(:has(.cwc_product-buy-box__fbt-item:nth-child(4))) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .cwc_product-buy-box__fbt-body:not(:has(.cwc_product-buy-box__fbt-item:nth-child(4))) .cwc_product-buy-box__fbt-summary {
+    flex: 1 0 220px;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 280px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .cwc_product-buy-box__fbt-body:not(:has(.cwc_product-buy-box__fbt-item:nth-child(4))) .cwc_product-buy-box__fbt-button {
+    width: 100%;
+  }
+}
+
+@container (min-width: 880px) {
+  .cwc_product-buy-box__fbt-body:not(:has(.cwc_product-buy-box__fbt-item:nth-child(5))) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .cwc_product-buy-box__fbt-body:not(:has(.cwc_product-buy-box__fbt-item:nth-child(5))) .cwc_product-buy-box__fbt-summary {
+    flex: 1 0 220px;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 280px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .cwc_product-buy-box__fbt-body:not(:has(.cwc_product-buy-box__fbt-item:nth-child(5))) .cwc_product-buy-box__fbt-button {
+    width: 100%;
+  }
 }
 
 /* === Delivery Estimate ===
@@ -1720,68 +1847,10 @@
   font-size: .8rem !important;
 }
 
-/* ==============================
-   Bought Together — Phone
-   ==============================
-   Most of this product page's traffic is here, so the rows and the total get
-   their own arrangement rather than a squeezed version of the wide one: a
-   title that wraps to two lines has nowhere to put a price beside it. */
+/* === Bought Together — Phone === */
 @media screen and (max-width: 600px) {
-  .cwc_product-buy-box__fbt-item {
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-      "thumb info"
-      "thumb price";
-    column-gap: 12px;
-    row-gap: 3px;
-    padding: 12px;
-  }
-
-  /* Follows the narrower row padding so it stays centred on the thumbnail */
-  .cwc_product-buy-box__fbt-item+.cwc_product-buy-box__fbt-item::before {
-    left: calc(12px + var(--cwc-fbt-thumb, 56px) / 2 - 10px);
-  }
-
-  /* Spans both rows by sitting in both areas, so it stays centred against the
-     title and price together */
-  .cwc_product-buy-box__fbt-thumb {
-    align-self: center;
-  }
-
   .cwc_product-buy-box__fbt {
     padding: 14px;
-  }
-
-  /* Every px here is a px the title is not wrapping on */
-  .cwc_product-buy-box__fbt-name {
-    font-size: 15px;
-    padding-right: 8px;
-  }
-
-  .cwc_product-buy-box__fbt-price {
-    text-align: left;
-    font-size: 14px;
-  }
-
-  /* Struck and live prices stack under the title rather than sitting inline */
-  .cwc_product-buy-box__fbt-price-was,
-  .cwc_product-buy-box__fbt-price-now {
-    display: inline-block;
-    text-align: left;
-    margin-right: 6px;
-  }
-
-  /* Label on its own line, then price, compare-at and saving left to right
-     like the main price row. With no discount only the price follows. */
-  .cwc_product-buy-box__fbt-total {
-    flex-wrap: wrap;
-    column-gap: 10px;
-    row-gap: 8px;
-  }
-
-  .cwc_product-buy-box__fbt-total-label {
-    flex: 1 0 100%;
-    margin-right: 0;
   }
 
   .cwc_product-buy-box__fbt-total-price {

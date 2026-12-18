@@ -2,6 +2,7 @@
   'use strict';
 
   const ACTIVE = 'cwc_announcement-bar__slide--active';
+  const LEAVING = 'cwc_announcement-bar__slide--leaving';
 
   function initSection(sectionEl) {
     if (!sectionEl || sectionEl.dataset.cwcReady === 'true') return;
@@ -21,7 +22,17 @@
     let paused = false;
 
     function show(index) {
-      current = (index + slides.length) % slides.length;
+      const next = (index + slides.length) % slides.length;
+      if (next === current) return;
+      const previous = current;
+      current = next;
+
+      // Put the incoming slide back below the bar before it rises: with two
+      // messages it is the one that just left through the top
+      slides.forEach(function (slide) { slide.classList.remove(LEAVING); });
+      void slides[current].offsetHeight;
+      slides[previous].classList.add(LEAVING);
+
       slides.forEach(function (slide, i) {
         const isActive = i === current;
         slide.classList.toggle(ACTIVE, isActive);
