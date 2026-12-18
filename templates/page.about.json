@@ -70,7 +70,7 @@
         "body_2": {
           "type": "paragraph",
           "settings": {
-            "text": "<p>We are not a discount outlet, and we do not chase every commodity brand. <strong>Bourbon is our core focus</strong>, alongside rare tequila, wine, and premium spirits worth the shelf space. When an allocated bottle lands, we list it at fair retail that day. No lottery. No waitlist to buy in.</p>",
+            "text": "<p>We are not a discount outlet, and we do not chase every commodity brand. <strong>Bourbon is our core focus</strong>, alongside rare tequila, wine, and premium spirits worth the shelf space. When an allocated bottle lands, we list it at fair prices that day. No lottery. No waitlist to buy in.</p>",
             "style": "body"
           }
         }
@@ -123,14 +123,14 @@
           "type": "value",
           "settings": {
             "title": "Fair pricing on hard-to-find bottles",
-            "text": "<p>Allocated does not mean overpriced. When a rare release comes in, it goes up at fair retail the same day — no markup games, no forced bundles, no premium for the privilege of being told it is rare.</p>"
+            "text": "<p>Allocated does not mean overpriced. When a rare release comes in, it goes up at fair prices the same day — no markup games, no forced bundles, no premium for the privilege of being told it is rare.</p>"
           }
         },
         "value_2": {
           "type": "value",
           "settings": {
             "title": "Real inventory, honestly listed",
-            "text": "<p>If it is listed on the site, we have it and we can get it to you. When something sells out we take it down rather than leaving it up at an inflated price to see who bites.</p>"
+            "text": "<p>If it shows as in stock, we have it and we can get it to you. When something sells out we mark it sold out, rather than leaving it up at an inflated price to see who bites.</p>"
           }
         },
         "value_3": {

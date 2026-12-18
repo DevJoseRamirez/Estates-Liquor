@@ -27,8 +27,8 @@
         "announcement_express_xmas": {
           "type": "announcement",
           "settings": {
-            "text": "<p>Order by <strong>Tue 12/22</strong> with Express Shipping for Christmas delivery</p>",
-            "text_mobile": "<p>Order by <strong>Tue 12/22</strong> with Express Shipping</p><p>for Christmas delivery</p>",
+            "text": "<p>Order by <strong>Tue 12/22</strong> with <u>Express Shipping</u> for Christmas delivery</p>",
+            "text_mobile": "<p>Order by <strong>Tue 12/22</strong> with <u>Express Shipping</u></p><p>for Christmas delivery</p>",
             "link": "",
             "show_from": "",
             "hide_after": "2026-12-22"
@@ -66,7 +66,7 @@
       "name": "CWC Announcement Bar",
       "settings": {
         "autoplay": true,
-        "interval": 6,
+        "interval": 5,
         "show_arrows": false,
         "text_size": 14,
         "bg_color": "#8b5a2b",
@@ -92,7 +92,7 @@
           "settings": {
             "menu_item": "The Allocation",
             "sidebar_heading": "The Allocation",
-            "grid_note": "Listed at fair retail · Limited quantities",
+            "grid_note": "Listed at fair prices · Limited quantities",
             "products_per_tab": 4,
             "cta_label": "Shop All Allocated",
             "cta_link": "",

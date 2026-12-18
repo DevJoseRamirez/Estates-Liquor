@@ -472,8 +472,8 @@
           "settings": {
             "icon": "tag",
             "custom_icon_alt": "",
-            "title": "Fair Retail Pricing",
-            "text": "<p>Allocated bottles are listed at fair retail when they land. No lottery, no markup games, no waitlist to buy in.</p>"
+            "title": "Fair Pricing",
+            "text": "<p>Allocated bottles are listed at fair prices when they land. No lottery, no markup games, no waitlist to buy in.</p>"
           }
         }
       },

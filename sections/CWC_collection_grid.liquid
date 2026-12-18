@@ -384,6 +384,23 @@
       "info": "From the custom.details metafield, else the product type."
     },
     {
+      "type": "checkbox",
+      "id": "show_low_stock",
+      "label": "Show Low Stock On Cards",
+      "default": false,
+      "info": "\"Only 3 left\" beside the price, from the real stock count, and \"Sold out\" at zero. Products that keep selling when out of stock never show it."
+    },
+    {
+      "type": "range",
+      "id": "low_stock_threshold",
+      "label": "Show When Stock Is At Or Below",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 3,
+      "visible_if": "{{ section.settings.show_low_stock }}"
+    },
+    {
       "type": "select",
       "id": "load_more_icon",
       "label": "Load more icon",

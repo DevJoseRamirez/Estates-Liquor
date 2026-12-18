@@ -547,6 +547,11 @@
   flex-shrink: 0;
 }
 
+/* Same colors as the collection cards: burgundy when low, grey when sold out */
+.cwc_product-buy-box__stock--low {
+  color: #7A2226;
+}
+
 .cwc_product-buy-box__stock--out {
   color: var(--meta-color);
 }

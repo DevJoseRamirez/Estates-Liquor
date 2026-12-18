@@ -502,6 +502,16 @@ a.cwc_promo-hero__button:focus-visible {
     --overlay-fade: linear-gradient(0deg, #000 0, #000 20%, rgba(0, 0, 0, 0.85) 38%, rgba(0, 0, 0, 0.4) 52%, transparent 65%);
   }
 
+  /* The shorter side cards: the copy and full-width button fill most of the
+     card, so give it more height and run the fade up behind the eyebrow */
+  .cwc_promo-hero__grid--featured .cwc_promo-hero__panel--side {
+    min-height: calc(var(--panel-height-mobile) * 0.85);
+  }
+
+  .cwc_promo-hero__panel--side.cwc_promo-hero__panel--overlay-gradient .cwc_promo-hero__overlay {
+    --overlay-fade: linear-gradient(0deg, #000 0, #000 45%, rgba(0, 0, 0, 0.85) 62%, rgba(0, 0, 0, 0.45) 74%, transparent 90%);
+  }
+
   .cwc_promo-hero__eyebrow {
     font-size: 11px;
   }

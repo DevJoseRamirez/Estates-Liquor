@@ -389,17 +389,20 @@
             {% when 'stock' %}
               {% liquid
                 assign stock_message = ''
+                assign stock_state = ''
                 if buy_product.available == false
                   assign stock_message = block.settings.sold_out_text
+                  assign stock_state = 'out'
                 elsif current_variant.inventory_management != blank and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= block.settings.low_threshold
                   assign stock_message = block.settings.low_text | replace: '[count]', current_variant.inventory_quantity
+                  assign stock_state = 'low'
                 else
                   assign stock_message = block.settings.in_stock_text
                 endif
               %}
               {% if stock_message != blank %}
                 <p
-                  class="cwc_product-buy-box__stock{% unless buy_product.available %} cwc_product-buy-box__stock--out{% endunless %}"
+                  class="cwc_product-buy-box__stock{% if stock_state != blank %} cwc_product-buy-box__stock--{{ stock_state }}{% endif %}"
                   {{ block.shopify_attributes }}
                 >
                   <span class="cwc_product-buy-box__stock-dot" aria-hidden="true"></span>

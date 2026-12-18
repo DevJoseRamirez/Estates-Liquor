@@ -7,13 +7,15 @@
                        show_card_vendor / show_card_meta: false hides the
                        brand line / category line. Missing = shown, so
                        sections without the toggles are unchanged.
+                       show_low_stock / low_stock_threshold: "Only 3 left"
+                       or "Sold out" beside the price. Missing = hidden.
 {% endcomment %}
 
 {% liquid
   assign current_variant = product.selected_or_first_available_variant
 
-  # Stock state is deliberately not surfaced here — a sold-out card is meant to
-  # be indistinguishable from an in-stock one in the grid. The brand spec's
+  # A sold-out card looks like an in-stock one, apart from a small "Sold out"
+  # by the price where the section turns on show_low_stock. The brand spec's
   # SOLD OUT treatment (label, faded bottle, NOTIFY button) is styled and ready:
   # set surface_sold_out to true to turn it on.
   assign surface_sold_out = false
@@ -55,6 +57,23 @@
   assign show_meta = true
   if section_settings.show_card_meta == false
     assign show_meta = false
+  endif
+
+  # Low stock: the real count of the variant the card adds to cart. Skipped when
+  # stock isn't tracked or the product keeps selling past zero, since "only 3
+  # left" would not be true there.
+  assign low_stock_count = 0
+  assign show_stock_sold_out = false
+  if section_settings.show_low_stock and product.available == false and is_sold_out == false
+    assign show_stock_sold_out = true
+  endif
+  if section_settings.show_low_stock and current_variant.available
+    if current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny'
+      assign low_stock_max = section_settings.low_stock_threshold | default: 3
+      if current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= low_stock_max
+        assign low_stock_count = current_variant.inventory_quantity
+      endif
+    endif
   endif
 
   # Detail line: metafield first, product type as the fallback
@@ -118,6 +137,11 @@
         <span class="cwc_collection-body__card-price-now">{{ product.price | money }}</span>
         {% if product.compare_at_price > product.price %}
           <span class="cwc_collection-body__card-price-was">{{ product.compare_at_price | money }}</span>
+        {% endif %}
+        {% if low_stock_count > 0 %}
+          <span class="cwc_collection-body__card-stock">Only {{ low_stock_count }} left</span>
+        {% elsif show_stock_sold_out %}
+          <span class="cwc_collection-body__card-stock cwc_collection-body__card-stock--out">Sold out</span>
         {% endif %}
       </div>
 

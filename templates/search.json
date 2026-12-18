@@ -213,7 +213,7 @@
     "cwc_collection_grid": {
       "type": "CWC_collection_grid",
       "settings": {
-        "products_per_page": 24,
+        "products_per_page": 48,
         "columns_desktop": "4",
         "load_more_icon": "chevron",
         "show_filters": true,
@@ -222,6 +222,7 @@
         "filter_list_height": 280,
         "show_sort": true,
         "show_results_count": false,
+        "show_mobile_results_row": false,
         "sticky_toolbar": true,
         "sticky_filters": true,
         "bg_color": "#ffffff",
@@ -239,12 +240,233 @@
         "button_text_color": "#13241C",
         "padding_top": 0,
         "padding_bottom": 72,
-        "show_card_vendor": false,
-        "show_card_meta": false
+        "show_card_vendor": true,
+        "show_card_meta": false,
+        "show_low_stock": true,
+        "low_stock_threshold": 3
+      }
+    },
+    "cwc_collection_seo": {
+      "type": "CWC_collection_seo",
+      "blocks": {
+        "cwc_collection_seo_b1": {
+          "type": "content",
+          "settings": {
+            "size": "large",
+            "title": "Buying From Estates Liquor",
+            "text": "<p>Estates Liquor is a licensed retailer operating a physical store in Coronado, California. Every bottle we sell ships from our own shelf, not from a third-party warehouse or a drop-shipping partner.</p>"
+          }
+        },
+        "cwc_collection_seo_b2": {
+          "type": "content",
+          "settings": {
+            "size": "medium",
+            "title": "How We Price",
+            "text": "<p>Allocated and hard-to-find bottles are listed at fair prices the day they land. No lottery, no waitlist to buy in, and no inflated secondary-market pricing.</p>"
+          }
+        },
+        "cwc_collection_seo_b3": {
+          "type": "content",
+          "settings": {
+            "size": "medium",
+            "title": "Sourcing and Authenticity",
+            "text": "<p>Everything we carry comes through licensed distribution channels and is inspected before it ships. We do not buy from the secondary market or resell bottles of unverified origin.</p><p></p>"
+          }
+        },
+        "cwc_collection_seo_b4": {
+          "type": "content",
+          "settings": {
+            "size": "medium",
+            "title": "Packing and Shipping",
+            "text": "<p>Every order is wrapped, braced, and boxed in molded inserts built for glass — the same packing whether it is a $35 bottle or a $2,000 one. Orders placed Monday through Thursday ship the same week. Someone 21 or older must be present to sign on delivery. We ship to most US states; enter your ZIP at checkout to confirm delivery to your address.</p>"
+          }
+        },
+        "content_J6KmyV": {
+          "type": "content",
+          "settings": {
+            "size": "small",
+            "title": "Questions",
+            "text": "<p>Our team is in the store six days a week. Call 619-791-3613 or email <a href=\"mailto:support@estatesliquor.com\">support@estatesliquor.com</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "cwc_collection_seo_b1",
+        "cwc_collection_seo_b2",
+        "cwc_collection_seo_b3",
+        "cwc_collection_seo_b4",
+        "content_J6KmyV"
+      ],
+      "settings": {
+        "show_collection_description": true,
+        "use_metafield": true,
+        "content_width": 820,
+        "enable_read_more": true,
+        "visible_blocks": 2,
+        "more_label": "Read More",
+        "less_label": "Read Less",
+        "bg_color": "#ffffff",
+        "text_color": "#13241C",
+        "body_text_color": "#5c5c57",
+        "bold_color": "#8a6a2e",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "cwc_shop_brand": {
+      "type": "CWC_shop_brand",
+      "blocks": {
+        "cwc_shop_brand_b1": {
+          "type": "brand",
+          "settings": {
+            "collection": "w-l-weller",
+            "title": "Weller",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b2": {
+          "type": "brand",
+          "settings": {
+            "collection": "macallan",
+            "title": "Macallan",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b3": {
+          "type": "brand",
+          "settings": {
+            "collection": "stagg",
+            "title": "Stagg",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b4": {
+          "type": "brand",
+          "settings": {
+            "collection": "opus-one-collection",
+            "title": "Opus One",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b5": {
+          "type": "brand",
+          "settings": {
+            "collection": "doc-holliday",
+            "title": "Doc Holliday",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b6": {
+          "type": "brand",
+          "settings": {
+            "collection": "eagle-rare",
+            "title": "Eagle Rare",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b7": {
+          "type": "brand",
+          "settings": {
+            "collection": "blanton-s",
+            "title": "Blanton’s",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b8": {
+          "type": "brand",
+          "settings": {
+            "collection": "e-h-taylor",
+            "title": "E.H. Taylor",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b9": {
+          "type": "brand",
+          "settings": {
+            "collection": "russells-reserve",
+            "title": "Russell’s Reserve",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b10": {
+          "type": "brand",
+          "settings": {
+            "collection": "redbreast",
+            "title": "Redbreast",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b11": {
+          "type": "brand",
+          "settings": {
+            "collection": "elijah-craig",
+            "title": "Elijah Craig",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b12": {
+          "type": "brand",
+          "settings": {
+            "collection": "clase-azul",
+            "title": "Clase Azul",
+            "count_text": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "cwc_shop_brand_b1",
+        "cwc_shop_brand_b2",
+        "cwc_shop_brand_b3",
+        "cwc_shop_brand_b4",
+        "cwc_shop_brand_b5",
+        "cwc_shop_brand_b6",
+        "cwc_shop_brand_b7",
+        "cwc_shop_brand_b8",
+        "cwc_shop_brand_b9",
+        "cwc_shop_brand_b10",
+        "cwc_shop_brand_b11",
+        "cwc_shop_brand_b12"
+      ],
+      "settings": {
+        "eyebrow": "600+ Bottles in Stock",
+        "heading": "<p>Shop by Distillery</p>",
+        "subtext": "",
+        "show_rule": true,
+        "button_label": "View All Brands",
+        "button_link": "shopify://pages/brands",
+        "columns": 6,
+        "show_count": false,
+        "bg_color": "#ffffff",
+        "text_color": "#13241c",
+        "bold_color": "#8a6a2e",
+        "eyebrow_color": "#8a6a2e",
+        "border_color": "#c9c3b6",
+        "card_bg_color": "#ffffff",
+        "card_title_color": "#13241c",
+        "card_text_color": "#5c5c57",
+        "button_text_color": "#13241c",
+        "bg_image": "shopify://shop_images/image_437_1.png",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0,
+        "padding_top": 40,
+        "padding_bottom": 40
       }
     },
     "cwc_store_reviews": {
       "type": "CWC_store_reviews",
+      "disabled": true,
       "blocks": {
         "cwc_store_reviews_b1": {
           "type": "review",
@@ -298,6 +520,8 @@
     "cwc_breadcrumb",
     "cwc_collection_header",
     "cwc_collection_grid",
+    "cwc_collection_seo",
+    "cwc_shop_brand",
     "cwc_store_reviews",
     "cwc_search_header",
     "cwc_search_body",

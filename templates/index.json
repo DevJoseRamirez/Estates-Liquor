@@ -480,8 +480,8 @@
         "cwc_promo_hero_p2": {
           "type": "panel",
           "settings": {
-            "image": "shopify://shop_images/build_a_box_-_christmas.png",
-            "image_mobile": "shopify://shop_images/build_a_box_-_christmas-m.png",
+            "image": "shopify://shop_images/save_60_-_christmas.png",
+            "image_mobile": "shopify://shop_images/save_60_-_christmas-m.png",
             "image_position": "center",
             "alt_text": "",
             "overlay_color": "#000000",
@@ -499,7 +499,7 @@
             "button_label": "Shop pairs",
             "button_style": "solid",
             "button_style_mobile": "same",
-            "link": "/collections/all?filter.v.availability=1&filter.v.price.gte=150",
+            "link": "/collections/all?filter.v.availability=1&filter.v.price.gte=150&filter.v.price.lte=299.99",
             "link_whole_panel": true,
             "button_bg_color": "#e9a23b",
             "button_text_color": "#13241c",
@@ -512,8 +512,8 @@
         "cwc_promo_hero_p3": {
           "type": "panel",
           "settings": {
-            "image": "shopify://shop_images/save_60_-_christmas.png",
-            "image_mobile": "shopify://shop_images/save_60_-_christmas-m.png",
+            "image": "shopify://shop_images/build_a_box_-_christmas.png",
+            "image_mobile": "shopify://shop_images/build_a_box_-_christmas-m.png",
             "image_position": "center",
             "alt_text": "",
             "overlay_color": "#000000",
@@ -530,7 +530,7 @@
             "bold_color": "#e9a23b",
             "button_label": "See the shelf",
             "button_style": "solid",
-            "button_style_mobile": "link",
+            "button_style_mobile": "same",
             "link": "/collections/all?filter.v.availability=1&filter.v.price.gte=600&filter.v.price.lte=1199.99",
             "link_whole_panel": true,
             "button_bg_color": "#e9a23b",
@@ -562,7 +562,7 @@
             "bold_color": "#e9a23b",
             "button_label": "See what’s left",
             "button_style": "solid",
-            "button_style_mobile": "link",
+            "button_style_mobile": "same",
             "link": "/collections/all?filter.v.availability=1&filter.v.price.gte=1200",
             "link_whole_panel": true,
             "button_bg_color": "#e9a23b",
@@ -1106,7 +1106,7 @@
       "settings": {
         "eyebrow": "Rare & Allocated",
         "heading": "<p>The <strong>Allocation.</strong></p>",
-        "subtext": "<p>Allocated releases arrive a few bottles at a time. We list them at fair retail the day they land, with no lottery and no waitlist.</p>",
+        "subtext": "<p>Allocated releases arrive a few bottles at a time. We list them at fair prices the day they land, with no lottery and no waitlist.</p>",
         "collection": "",
         "button_label": "Shop the Allocation",
         "button_link": "https://estatesliquor.com/collections/rare-limited?filter.v.availability=1&filter.v.price.gte=100",
@@ -1794,7 +1794,7 @@
       "settings": {
         "eyebrow": "Rare & Allocated",
         "heading": "<p>The bottles that<br/>rarely reach<br/>the shelf.</p>",
-        "subtext": "<p>Allocated releases arrive in small quantities and leave fast. We list them at fair retail — no lottery, no markup games. When a bottle lands, it goes live.</p>",
+        "subtext": "<p>Allocated releases arrive in small quantities and leave fast. We list them at fair prices — no lottery, no markup games. When a bottle lands, it goes live.</p>",
         "collection": "rare-limited",
         "products_to_show": 16,
         "show_card_vendor": true,

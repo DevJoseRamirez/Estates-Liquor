@@ -233,30 +233,40 @@
   }
 }
 /* === Holiday Style: Mobile ===
-   The mobile message is written as two short paragraphs (two lines). Give
-   them room so the white tags on line one never touch the tags on line two,
-   and cap the size so each line fits beside the trees on a 375px screen. */
+   The mobile message is two short paragraphs (two lines), kept close together.
+   Size follows the screen width so the longest line fits beside the trees on a
+   360px screen instead of wrapping to a third line. */
 @media screen and (max-width: 768px) {
   .cwc_announcement-bar--holiday {
-    padding-top: 7px;
-    padding-bottom: 7px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .cwc_announcement-bar--holiday .cwc_announcement-bar__container {
+    padding: 0 4px;
+  }
+
+  .cwc_announcement-bar--holiday .cwc_announcement-bar__slide {
+    gap: 6px;
   }
 
   .cwc_announcement-bar--holiday .cwc_announcement-bar__text {
-    font-size: min(var(--text-size, 11px), 12px);
-    line-height: 1.5;
+    font-size: min(var(--text-size, 11px), clamp(11px, 3.3vw, 13px));
+    letter-spacing: 0;
+    line-height: 1.35;
   }
 
   .cwc_announcement-bar--holiday .cwc_announcement-bar__text p + p {
-    margin-top: 6px;
+    margin-top: 2px;
   }
 
   .cwc_announcement-bar--holiday .cwc_announcement-bar__text strong {
-    padding: 1px 6px;
+    padding: 0 5px;
   }
 
+  /* The message already has a space either side of the dot */
   .cwc_announcement-bar--holiday .cwc_announcement-bar__dot {
-    margin: 0 0.4em;
+    margin: 0 -0.2em;
   }
 }
 
