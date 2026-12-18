@@ -480,8 +480,8 @@
         "cwc_promo_hero_p2": {
           "type": "panel",
           "settings": {
-            "image": "shopify://shop_images/save_60_-_christmas.png",
-            "image_mobile": "shopify://shop_images/save_60_-_christmas-m.png",
+            "image": "shopify://shop_images/Mask_group_5cd55ddb-1895-4f45-96ce-d2f6c5b41b45.png",
+            "image_mobile": "shopify://shop_images/Mask_group-2_bf844da4-76c6-4198-9927-0f84fe4e7a30.png",
             "image_position": "center",
             "alt_text": "",
             "overlay_color": "#000000",
@@ -512,8 +512,8 @@
         "cwc_promo_hero_p3": {
           "type": "panel",
           "settings": {
-            "image": "shopify://shop_images/build_a_box_-_christmas.png",
-            "image_mobile": "shopify://shop_images/build_a_box_-_christmas-m.png",
+            "image": "shopify://shop_images/Mask_group_2_438c9a5c-3ad4-440d-820d-a1e53ce8702e.png",
+            "image_mobile": "shopify://shop_images/Mask_group_1_55f5065f-f4db-4553-9c5f-fb35d0b8abf7.png",
             "image_position": "center",
             "alt_text": "",
             "overlay_color": "#000000",
@@ -523,7 +523,8 @@
             "eyebrow": "$600 to $1,199 · Save $60+",
             "heading": "<p>The bottle they’d<br/><em>never buy themselves</em></p>",
             "heading_size": "small",
-            "text": "<p>Yamazaki 18, Hibiki 12<br/>and 30 more.</p>",
+            "text": "<p>Pappy 13 Rye, George T. Stagg,<br/>Boss Hog, Hibiki 21 and more.</p>",
+            "hide_text_mobile": false,
             "content_position": "middle-left",
             "text_color": "#ffffff",
             "eyebrow_color": "#e9a23b",
@@ -544,8 +545,8 @@
         "cwc_promo_hero_p1": {
           "type": "panel",
           "settings": {
-            "image": "shopify://shop_images/save_120_-_christmas.png",
-            "image_mobile": "shopify://shop_images/save_120_-_christmas-m.png",
+            "image": "shopify://shop_images/save_120_-_christmas_09824d9a-1d16-443c-b76d-dd1ec3f81585.png",
+            "image_mobile": "shopify://shop_images/Mask_group-1_e717d04e-eed2-4a05-a788-8e367cd7b401.png",
             "image_position": "center",
             "alt_text": "",
             "overlay_color": "#000000",
@@ -555,7 +556,8 @@
             "eyebrow": "$1,200 and up · Save $120+",
             "heading": "<p>Down to<br/><em>the last few</em></p>",
             "heading_size": "small",
-            "text": "<p>22 of these 25 bottles<br/>have 3 or fewer left.</p>",
+            "text": "<p>Pappy 15, 20 and 23. Louis XIII.<br/>Most are the last one.</p>",
+            "hide_text_mobile": false,
             "content_position": "middle-left",
             "text_color": "#ffffff",
             "eyebrow_color": "#e9a23b",

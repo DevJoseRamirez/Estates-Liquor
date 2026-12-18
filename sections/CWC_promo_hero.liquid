@@ -178,7 +178,7 @@
                   {%- endif -%}
 
                   {%- if block.settings.text != blank -%}
-                    <div class="cwc_promo-hero__text cwc-rte">
+                    <div class="cwc_promo-hero__text{% if block.settings.hide_text_mobile %} cwc_promo-hero__text--m-hidden{% endif %} cwc-rte">
                       {{ block.settings.text }}
                     </div>
                   {%- endif -%}
@@ -438,6 +438,12 @@
           "id": "text",
           "label": "Text",
           "default": "<p>All the savings. None of the last-second scramble.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "hide_text_mobile",
+          "label": "Hide Text On Mobile",
+          "default": false
         },
         {
           "type": "select",
