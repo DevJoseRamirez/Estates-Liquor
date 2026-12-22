@@ -236,12 +236,13 @@
         "parent_title": "",
         "parent_link": "",
         "bg_color": "#ffffff",
-        "text_color": "#13241C",
+        "text_color": "#13241c",
         "link_color": "#5c5c57",
         "bold_color": "#8a6a2e",
         "separator_color": "#ecece8",
         "show_border": true,
         "border_color": "#ecece8",
+        "alignment": "left",
         "padding_top": 15,
         "padding_bottom": 15
       }
@@ -277,12 +278,6 @@
             "text": ""
           }
         },
-        "globo_product_options_app_block_QzHjiw": {
-          "type": "shopify://apps/globo-product-options/blocks/app-block/fdc9fad5-1a0f-4bd4-9c8a-1af6a6eef6b8",
-          "settings": {
-            "product": "{{section.settings.product}}"
-          }
-        },
         "cwc_product_buy_box_b6": {
           "type": "stock",
           "settings": {
@@ -292,6 +287,44 @@
             "sold_out_text": "Sold out — join the waitlist"
           }
         },
+        "globo_product_options_app_block_QzHjiw": {
+          "type": "shopify://apps/globo-product-options/blocks/app-block/fdc9fad5-1a0f-4bd4-9c8a-1af6a6eef6b8",
+          "settings": {
+            "product": "{{section.settings.product}}"
+          }
+        },
+        "cwc_product_buy_box_b9": {
+          "type": "protection",
+          "settings": {
+            "text": "Protected shipping available at checkout."
+          }
+        },
+        "delivery_estimate": {
+          "type": "delivery_estimate",
+          "settings": {
+            "label": "Estimated delivery",
+            "date_mode": "range",
+            "cutoff_hour": 2,
+            "processing_min": 1,
+            "processing_max": 4,
+            "transit_min": 1,
+            "transit_max": 5,
+            "closed_dates": "",
+            "show_fulfillment": true,
+            "fulfillment_summary": "Ships Mon–Thu · allow [processing] business days for processing",
+            "fulfillment_toggle": "Details",
+            "processing_heading": "Processing",
+            "processing_text": "Please allow [processing] business days for us to check and pack your order. Orders placed by [cutoff] Pacific on a business day start the same day.",
+            "transit_heading": "Shipping",
+            "transit_text": "We ship Monday to Thursday with UPS Ground, which takes [transit] business days depending on where it is going.",
+            "total_heading": "Delivery",
+            "total_text": "The estimated dates above include processing and UPS Ground shipping. Delivery times vary with the shipping option you choose at checkout.",
+            "fulfillment_note": "",
+            "bg_color": "#fbefdd",
+            "text_color": "#13241c",
+            "accent_color": "#8a6a2e"
+          }
+        },
         "cwc_product_buy_box_b7": {
           "type": "buy_buttons",
           "settings": {
@@ -299,12 +332,6 @@
             "button_label": "Add to Cart",
             "sold_out_label": "Sold Out",
             "variant_label": "Option"
-          }
-        },
-        "cwc_product_buy_box_b9": {
-          "type": "protection",
-          "settings": {
-            "text": "Protected shipping available at checkout."
           }
         },
         "cwc_product_buy_box_b10": {
@@ -318,6 +345,31 @@
             "text_3": "Verified Authentic",
             "icon_4": "lock",
             "text_4": "Secure Checkout"
+          }
+        },
+        "help": {
+          "type": "help",
+          "settings": {
+            "show_photo": false,
+            "heading": "Questions? We're here to help.",
+            "subtext": "Talk to someone at the store",
+            "hours": "",
+            "phone": "619-791-3613",
+            "call_label": "Call",
+            "call_label_mobile": "Call us",
+            "chat_label": "Chat now",
+            "chat_action": "inbox",
+            "chat_url": ""
+          }
+        },
+        "cwc_product_buy_box_desc": {
+          "type": "description",
+          "settings": {
+            "title": "",
+            "text": "",
+            "clamp_lines": 5,
+            "more_label": "Read More",
+            "less_label": "Read Less"
           }
         },
         "cwc_product_buy_box_b11": {
@@ -348,47 +400,6 @@
           "type": "shopify://apps/frequently-bought/blocks/app-block/b1a8cbea-c844-4842-9529-7c62dbab1b1f",
           "disabled": true,
           "settings": {}
-        },
-        "help": {
-          "type": "help",
-          "settings": {
-            "show_photo": false,
-            "heading": "Questions? We're here to help.",
-            "subtext": "Talk to someone at the store",
-            "hours": "",
-            "phone": "619-791-3613",
-            "call_label": "Call",
-            "call_label_mobile": "Call us",
-            "chat_label": "Chat now",
-            "chat_action": "inbox",
-            "chat_url": ""
-          }
-        },
-        "delivery_estimate": {
-          "type": "delivery_estimate",
-          "settings": {
-            "label": "Estimated delivery",
-            "date_mode": "range",
-            "cutoff_hour": 16,
-            "processing_min": 3,
-            "processing_max": 5,
-            "transit_min": 1,
-            "transit_max": 5,
-            "closed_dates": "",
-            "bg_color": "#fbefdd",
-            "text_color": "#13241C",
-            "accent_color": "#8a6a2e"
-          }
-        },
-        "cwc_product_buy_box_desc": {
-          "type": "description",
-          "settings": {
-            "title": "",
-            "text": "",
-            "clamp_lines": 5,
-            "more_label": "Read More",
-            "less_label": "Read Less"
-          }
         }
       },
       "block_order": [
@@ -411,20 +422,92 @@
       "settings": {
         "product": "",
         "media_width": 45,
+        "sticky_gallery": true,
+        "show_thumbnails": true,
+        "media_spotlight": false,
         "gallery_limit": 8,
+        "show_testimonial": true,
+        "testimonial_rating": 5,
+        "testimonial_quote": "The customer service was very accommodating and helpful. It was easy to order online.",
+        "testimonial_name": "Deena Bennett",
+        "testimonial_verified_label": "Verified buyer",
+        "testimonial_use_product_review": false,
+        "testimonial_min_rating": 4,
         "bg_color": "#ffffff",
-        "text_color": "#13241C",
+        "text_color": "#13241c",
         "bold_color": "#8a6a2e",
         "subtext_color": "#5c5c57",
         "meta_color": "#5c5c57",
         "media_bg_color": "#ffffff",
         "border_color": "#ecece8",
         "button_bg_color": "#e9a23b",
-        "button_text_color": "#13241C",
+        "button_text_color": "#13241c",
         "stock_color": "#1c6b46",
         "padding_top": 30,
-        "padding_bottom": 70,
-        "testimonial_use_product_review": false
+        "padding_bottom": 70
+      }
+    },
+    "cwc_review_strip": {
+      "type": "CWC_review_strip",
+      "blocks": {
+        "cwc_review_strip_b1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Packed better than anything I have ordered online. Arrived in two days in perfect shape.</p>",
+            "author": "Michael R."
+          }
+        },
+        "cwc_review_strip_b2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Fair prices on allocated bottles, which is rare on its own. No games, no inflated markup.</p>",
+            "author": "David K."
+          }
+        },
+        "cwc_review_strip_b3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Emailed a question about a barrel pick and heard back the same day from someone who knew it.</p>",
+            "author": "James T."
+          }
+        }
+      },
+      "block_order": [
+        "cwc_review_strip_b1",
+        "cwc_review_strip_b2",
+        "cwc_review_strip_b3"
+      ],
+      "settings": {
+        "heading": "<p>What Our <strong>Customers</strong> Say</p>",
+        "show_rule": true,
+        "show_summary": true,
+        "summary_source": "all",
+        "summary_template": "[rating] Average · [count] Reviews",
+        "summary_fallback": "4.9 Average · 18 Store Reviews",
+        "use_judgeme": true,
+        "judgeme_limit": 25,
+        "judgeme_min_rating": 4,
+        "text_limit": 110,
+        "seconds_per_review": 10,
+        "card_layout": "stacked",
+        "card_min_width": 260,
+        "card_max_width": 360,
+        "show_borders": false,
+        "edge_fade": true,
+        "heading_color": "#13241c",
+        "rule_color": "#13241c",
+        "eyebrow_color": "#8a6a2e",
+        "bg_color": "#ffffff",
+        "text_color": "#000000",
+        "bold_color": "#c49340",
+        "star_color": "#c49340",
+        "author_color": "#6e6a60",
+        "border_color": "#e4ded2",
+        "padding_top": 14,
+        "padding_bottom": 14
       }
     },
     "cwc_product_details": {
@@ -435,6 +518,7 @@
           "settings": {
             "button_label": "Add to Cart",
             "sold_out_label": "Sold Out",
+            "show_info_mobile": false,
             "watch_selector": "[data-cwc-atc]"
           }
         }
@@ -443,6 +527,7 @@
         "cwc_product_details_b1"
       ],
       "settings": {
+        "show_content": false,
         "eyebrow": "Product Details",
         "heading": "About This Bottle",
         "show_rule": true,
@@ -455,7 +540,7 @@
         "note": "",
         "content_width": 820,
         "bg_color": "#ffffff",
-        "text_color": "#13241C",
+        "text_color": "#13241c",
         "body_text_color": "#5c5c57",
         "bold_color": "#8a6a2e",
         "eyebrow_color": "#8a6a2e",
@@ -463,8 +548,35 @@
         "border_color": "#ecece8",
         "button_bg_color": "#e9a23b",
         "padding_top": 70,
-        "padding_bottom": 70,
-        "show_content": false
+        "padding_bottom": 70
+      }
+    },
+    "cwc_related_products": {
+      "type": "CWC_related_products",
+      "settings": {
+        "eyebrow": "More From Bourbon",
+        "heading": "<p>You May Also Like</p>",
+        "show_rule": true,
+        "product": "",
+        "collection": "",
+        "products_to_show": 8,
+        "show_card_vendor": true,
+        "show_card_meta": false,
+        "empty_text": "Recommendations load once this product is published.",
+        "notify_label": "Notify Me When Available",
+        "columns": 5,
+        "bg_color": "#ffffff",
+        "text_color": "#13241c",
+        "bold_color": "#8a6a2e",
+        "eyebrow_color": "#8a6a2e",
+        "meta_color": "#5c5c57",
+        "border_color": "#ecece8",
+        "card_bg_color": "#ffffff",
+        "card_media_bg_color": "#ffffff",
+        "button_bg_color": "#e9a23b",
+        "button_text_color": "#13241c",
+        "padding_top": 70,
+        "padding_bottom": 70
       }
     },
     "cwc_product_faq": {
@@ -553,12 +665,12 @@
         "button_label": "",
         "button_link": "",
         "bg_color": "#ffffff",
-        "text_color": "#13241C",
+        "text_color": "#13241c",
         "bold_color": "#8a6a2e",
         "eyebrow_color": "#8a6a2e",
         "border_color": "#ecece8",
-        "button_text_color": "#13241C",
-        "card_title_color": "#13241C",
+        "button_text_color": "#13241c",
+        "card_title_color": "#13241c",
         "card_text_color": "#5c5c57",
         "padding_top": 40,
         "padding_bottom": 40
@@ -579,78 +691,43 @@
         "empty_subtext": "Reviews from customers who bought this bottle will appear here.",
         "enable_write_review": true,
         "button_label": "Write a review",
+        "form_heading": "Write a review",
+        "form_note": "Your email won't be published. Reviews are checked before they appear.",
+        "submit_label": "Submit review",
+        "cancel_label": "Cancel",
+        "success_heading": "Thanks for your review!",
+        "success_text": "It will show here once it has been approved.",
+        "form_error_required": "Please choose a rating and fill in your name, email and review.",
+        "form_error_text": "Your review could not be sent. Please try again.",
         "reviews_per_load": 5,
         "showing_label": "Showing [shown] of [total]",
         "show_more_label": "Show more reviews",
         "verified_label": "Verified",
         "date_format": "long",
+        "store_text": "",
+        "bg_color": "#ffffff",
+        "text_color": "#3a3a36",
+        "heading_color": "#13241c",
+        "bold_color": "#1c1c19",
+        "highlight_color": "#8a6a2e",
+        "eyebrow_color": "#8a6a2e",
+        "muted_color": "#5c5c57",
+        "star_color": "#c49340",
+        "star_empty_color": "#e4ded2",
+        "bar_color": "#e9a23b",
+        "bar_track_color": "#ecece8",
+        "badge_color": "#13241c",
+        "button_bg_color": "#e9a23b",
+        "button_hover_color": "#d68f27",
+        "button_text_color": "#13241c",
+        "border_color": "#ecece8",
+        "panel_bg_color": "#f4f0e8",
+        "panel_line_color": "#e6e6e1",
+        "alert_bg_color": "#f4f0e8",
+        "alert_text_color": "#7a2226",
+        "show_top_border": false,
         "padding_top": 90,
         "padding_bottom": 90
-      }
-    },
-    "cwc_related_products": {
-      "type": "CWC_related_products",
-      "settings": {
-        "eyebrow": "More From Bourbon",
-        "heading": "<p>You May Also Like</p>",
-        "show_rule": true,
-        "product": "",
-        "collection": "",
-        "products_to_show": 8,
-        "empty_text": "Recommendations load once this product is published.",
-        "notify_label": "Notify Me When Available",
-        "columns": 5,
-        "bg_color": "#ffffff",
-        "text_color": "#13241C",
-        "bold_color": "#8a6a2e",
-        "eyebrow_color": "#8a6a2e",
-        "meta_color": "#5c5c57",
-        "border_color": "#ecece8",
-        "card_bg_color": "#ffffff",
-        "card_media_bg_color": "#ffffff",
-        "button_bg_color": "#e9a23b",
-        "padding_top": 70,
-        "padding_bottom": 70
-      }
-    },
-    "cwc_review_strip": {
-      "type": "CWC_review_strip",
-      "blocks": {
-        "cwc_review_strip_b1": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "text": "<p>Packed better than anything I have ordered online. Arrived in two days in perfect shape.</p>",
-            "author": "Michael R."
-          }
-        },
-        "cwc_review_strip_b2": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "text": "<p>Fair prices on allocated bottles, which is rare on its own. No games, no inflated markup.</p>",
-            "author": "David K."
-          }
-        },
-        "cwc_review_strip_b3": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "text": "<p>Emailed a question about a barrel pick and heard back the same day from someone who knew it.</p>",
-            "author": "James T."
-          }
-        }
-      },
-      "block_order": [
-        "cwc_review_strip_b1",
-        "cwc_review_strip_b2",
-        "cwc_review_strip_b3"
-      ],
-      "settings": {
-        "card_layout": "stacked",
-        "seconds_per_review": 10,
-        "summary_source": "all",
-        "summary_template": "[rating] Average · [count] Reviews"
       }
     }
   },
