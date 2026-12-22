@@ -461,6 +461,24 @@
                 style="--estimate-bg: {{ block.settings.bg_color | default: '#FBEFDD' }}; --estimate-text: {{ block.settings.text_color | default: '#13241C' }}; --estimate-accent: {{ block.settings.accent_color | default: '#8A6A2E' }};"
                 {{ block.shopify_attributes }}
               >
+              {% if block.settings.holiday_heading != blank and block.settings.holiday_until != blank %}
+                {% comment %}
+                  Temporary message shown in place of the date and the details.
+                  The script checks the end date (page HTML can be cached), so
+                  the normal estimate comes back by itself.
+                {% endcomment %}
+                <p
+                  class="cwc_product-buy-box__estimate"
+                  data-estimate-holiday
+                  data-until="{{ block.settings.holiday_until | strip | escape }}"
+                  hidden
+                >
+                  <span>
+                    <strong>{{ block.settings.holiday_heading | escape }}</strong>
+                    {{ block.settings.holiday_text | escape }}
+                  </span>
+                </p>
+              {% endif %}
               <p
                 class="cwc_product-buy-box__estimate"
                 data-delivery-estimate
@@ -1693,6 +1711,27 @@
           "id": "closed_dates",
           "label": "Closed Dates",
           "info": "Holidays with no processing or delivery. One per line as YYYY-MM-DD, e.g. 2026-11-26"
+        },
+        {
+          "type": "header",
+          "content": "Holiday Message"
+        },
+        {
+          "type": "text",
+          "id": "holiday_heading",
+          "label": "Holiday Heading",
+          "info": "Replaces the dates and fulfillment details until the date below, e.g. Need it by Christmas?"
+        },
+        {
+          "type": "text",
+          "id": "holiday_text",
+          "label": "Holiday Text"
+        },
+        {
+          "type": "text",
+          "id": "holiday_until",
+          "label": "Show Until",
+          "info": "YYYY-MM-DD, Pacific time. The normal estimate returns once this day ends. Leave empty to turn the message off"
         },
         {
           "type": "header",

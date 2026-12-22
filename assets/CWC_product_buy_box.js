@@ -892,6 +892,18 @@
     // Ordered on a business day before the cutoff: processing counts from
     // today, otherwise from the next business day
     var now = storeNow();
+
+    // Holiday message: stands in for the date and details through its last day
+    var holiday = sectionEl.querySelector("[data-estimate-holiday]");
+    var until = holiday ? holiday.dataset.until : "";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(until) && now.date.toISOString().slice(0, 10) <= until) {
+      var details = sectionEl.querySelector(".cwc_product-buy-box__fulfillment-details");
+      if (details) details.hidden = true;
+      estimate.hidden = true;
+      holiday.hidden = false;
+      return;
+    }
+
     var start = now.date;
     if (!isBusinessDay(start) || now.hour >= (parseInt(data.cutoffHour, 10) || 0)) {
       start = addBusinessDays(start, 1, isBusinessDay);

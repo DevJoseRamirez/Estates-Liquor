@@ -1,0 +1,1921 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "cwc_brand_marquee": {
+      "type": "CWC_brand_marquee",
+      "blocks": {
+        "cwc_brand_marquee_b1": {
+          "type": "brand",
+          "settings": {
+            "name": "Buffalo Trace",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b2": {
+          "type": "brand",
+          "settings": {
+            "name": "Pappy Van Winkle",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b3": {
+          "type": "brand",
+          "settings": {
+            "name": "Blanton’s",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b4": {
+          "type": "brand",
+          "settings": {
+            "name": "W.L. Weller",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b5": {
+          "type": "brand",
+          "settings": {
+            "name": "Michter’s",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b6": {
+          "type": "brand",
+          "settings": {
+            "name": "E.H. Taylor",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b7": {
+          "type": "brand",
+          "settings": {
+            "name": "Eagle Rare",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b8": {
+          "type": "brand",
+          "settings": {
+            "name": "Elijah Craig",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b9": {
+          "type": "brand",
+          "settings": {
+            "name": "Willett",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b10": {
+          "type": "brand",
+          "settings": {
+            "name": "Four Roses",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b11": {
+          "type": "brand",
+          "settings": {
+            "name": "Don Julio",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b12": {
+          "type": "brand",
+          "settings": {
+            "name": "Clase Azul",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b13": {
+          "type": "brand",
+          "settings": {
+            "name": "Opus One",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b14": {
+          "type": "brand",
+          "settings": {
+            "name": "Louis XIII",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b15": {
+          "type": "brand",
+          "settings": {
+            "name": "Macallan",
+            "link": ""
+          }
+        },
+        "cwc_brand_marquee_b16": {
+          "type": "brand",
+          "settings": {
+            "name": "Yamazaki",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "cwc_brand_marquee_b1",
+        "cwc_brand_marquee_b2",
+        "cwc_brand_marquee_b3",
+        "cwc_brand_marquee_b4",
+        "cwc_brand_marquee_b5",
+        "cwc_brand_marquee_b6",
+        "cwc_brand_marquee_b7",
+        "cwc_brand_marquee_b8",
+        "cwc_brand_marquee_b9",
+        "cwc_brand_marquee_b10",
+        "cwc_brand_marquee_b11",
+        "cwc_brand_marquee_b12",
+        "cwc_brand_marquee_b13",
+        "cwc_brand_marquee_b14",
+        "cwc_brand_marquee_b15",
+        "cwc_brand_marquee_b16"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_label": true,
+        "label": "In Stock Now",
+        "enable_scroll": true,
+        "scroll_direction": "left",
+        "scroll_duration": 120,
+        "pause_on_hover": false,
+        "bg_color": "#f4f0e8",
+        "text_color": "#13241c",
+        "bold_color": "#8a6a2e",
+        "label_bg_color": "#13241c",
+        "label_text_color": "#e9a23b",
+        "show_border": true,
+        "border_color": "#ecece8",
+        "item_gap": 52,
+        "padding_top": 5,
+        "padding_bottom": 5
+      }
+    },
+    "cwc_home_banner_PPNPdA": {
+      "type": "CWC_home_banner",
+      "blocks": {
+        "slide_cqJdN8": {
+          "type": "slide",
+          "settings": {
+            "alt_text": "",
+            "link": ""
+          }
+        },
+        "slide_AQyKwe": {
+          "type": "slide",
+          "settings": {
+            "alt_text": "",
+            "link": ""
+          }
+        },
+        "slide_VbXLkb": {
+          "type": "slide",
+          "settings": {
+            "alt_text": "",
+            "link": ""
+          }
+        },
+        "slide_kQUfcM": {
+          "type": "slide",
+          "settings": {
+            "alt_text": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_cqJdN8",
+        "slide_AQyKwe",
+        "slide_VbXLkb",
+        "slide_kQUfcM"
+      ],
+      "disabled": true,
+      "name": "Home Banner",
+      "settings": {
+        "slider_label": "Promotions",
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "loop": true,
+        "show_arrows": true,
+        "show_dots": true,
+        "full_width": true,
+        "image_fit": "cover",
+        "border_radius": 0,
+        "arrow_bg_color": "#ffffff",
+        "arrow_icon_color": "#13241c",
+        "dot_color": "#ffffff",
+        "dot_active_color": "#e9a23b",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "cwc_hero": {
+      "type": "CWC_hero",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Allocated Bourbon · Rare Releases",
+        "heading": "<p>Rare spirits.<br/><em>Delivered</em><br/>to your door.</p>",
+        "subtext": "<p>Fair prices on allocated bourbon, rare releases, and premium spirits. Every bottle hand-packed and shipped from Coronado.</p>",
+        "button_label": "Shop Rare & Allocated",
+        "button_link": "shopify://collections/rare-limited",
+        "button_2_label": "View Best Sellers",
+        "button_2_link": "shopify://collections/best-selling-products",
+        "show_badge": true,
+        "badge_number": "600+",
+        "badge_text": "Bottles In Stock",
+        "image": "shopify://shop_images/banner_1.png",
+        "alt_text": "",
+        "image_opacity": 100,
+        "overlay_opacity": 100,
+        "overlay_coverage": 35,
+        "hero_height": 640,
+        "bg_color": "#13241c",
+        "text_color": "#ffffff",
+        "bold_color": "#c49340",
+        "eyebrow_color": "#c49340",
+        "overlay_color": "#13241c",
+        "button_bg_color": "#e9a23b",
+        "button_text_color": "#13241c",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "cwc_home_hero": {
+      "type": "CWC_home_hero",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "show_content": false,
+            "content_style": "plain",
+            "content_position": "middle_center",
+            "mobile_content_position": "desktop",
+            "eyebrow": "WhistlePig",
+            "heading": "<p>Vermont Rye, Built to Be Bold</p>",
+            "button_label": "Shop WhistlePig",
+            "button_link": "shopify://collections/whistlepig",
+            "link_label": "Browse the full lineup",
+            "link_url": "shopify://collections/all",
+            "slide_link": "shopify://collections/whistlepig"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "show_content": false,
+            "content_style": "plain",
+            "content_position": "middle_center",
+            "mobile_content_position": "desktop",
+            "eyebrow": "The Macallan",
+            "heading": "<p>Single Malt Scotch from Speyside</p>",
+            "button_label": "Shop The Macallan",
+            "button_link": "shopify://collections/macallan-1",
+            "link_label": "Browse the full lineup",
+            "link_url": "shopify://collections/all",
+            "slide_link": "shopify://collections/macallan-1"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "show_content": false,
+            "content_style": "plain",
+            "content_position": "middle_center",
+            "mobile_content_position": "desktop",
+            "eyebrow": "Doc Holliday",
+            "heading": "<p>The Ducks Unlimited 10 Year Set</p>",
+            "button_label": "Shop the Set",
+            "button_link": "shopify://products/doc-holliday-10-year-ducks-unlimited-10-year-limited-edition-bundle-2-bottle-set",
+            "link_label": "Browse the full lineup",
+            "link_url": "shopify://collections/all",
+            "slide_link": "shopify://products/doc-holliday-10-year-ducks-unlimited-10-year-limited-edition-bundle-2-bottle-set"
+          }
+        },
+        "slide_4": {
+          "type": "slide",
+          "settings": {
+            "show_content": false,
+            "content_style": "plain",
+            "content_position": "middle_center",
+            "mobile_content_position": "desktop",
+            "eyebrow": "Van Winkle",
+            "heading": "<p>The Bourbon Everyone Is Hunting For</p>",
+            "button_label": "Shop Van Winkle",
+            "button_link": "shopify://collections/van-winkle",
+            "link_label": "Browse the full lineup",
+            "link_url": "shopify://collections/all",
+            "slide_link": "shopify://collections/van-winkle"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2",
+        "slide_3",
+        "slide_4"
+      ],
+      "disabled": true,
+      "settings": {
+        "bg_color": "#0b0b0b",
+        "text_color": "#ffffff",
+        "bold_color": "#d9be78",
+        "eyebrow_color": "#d9be78",
+        "link_color": "#d9be78",
+        "frame_color": "#c2a14d",
+        "frame_bg_color": "#0e0c09",
+        "show_bulbs": true,
+        "bulb_color": "#f2d27a",
+        "button_bg_color": "#c2a14d",
+        "button_text_color": "#111111",
+        "button_hover_color": "#f2d27a",
+        "indicator_color": "#4a443a",
+        "fit_image_height": true,
+        "min_height": 480,
+        "min_height_mobile": 420,
+        "overlay_opacity": 0,
+        "autoplay": true,
+        "autoplay_speed": 6,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "cwc_quick_links": {
+      "type": "CWC_quick_links",
+      "blocks": {
+        "cwc_quick_links_b1": {
+          "type": "link",
+          "settings": {
+            "collection": "rare-limited",
+            "label": "Allocated",
+            "link": "",
+            "featured": true,
+            "apply_filters": true
+          }
+        },
+        "cwc_quick_links_b2": {
+          "type": "link",
+          "settings": {
+            "collection": "bourbon",
+            "label": "Bourbon",
+            "link": "https://estatesliquor.com/collections/bourbon?filter.v.availability=1&filter.v.price.gte=100",
+            "featured": false,
+            "apply_filters": true
+          }
+        },
+        "cwc_quick_links_b3": {
+          "type": "link",
+          "settings": {
+            "collection": "scotch",
+            "label": "Scotch",
+            "link": "https://estatesliquor.com/collections/scotch?filter.v.availability=1&filter.v.price.gte=100",
+            "featured": false,
+            "apply_filters": true
+          }
+        },
+        "cwc_quick_links_b4": {
+          "type": "link",
+          "settings": {
+            "collection": "tequila",
+            "label": "Tequila",
+            "link": "",
+            "featured": false,
+            "apply_filters": true
+          }
+        },
+        "cwc_quick_links_b5": {
+          "type": "link",
+          "settings": {
+            "collection": "bundles-100-up",
+            "label": "Bundles & Gifts",
+            "link": "",
+            "featured": false,
+            "apply_filters": true
+          }
+        },
+        "cwc_quick_links_b6": {
+          "type": "link",
+          "settings": {
+            "collection": "american-whiskey",
+            "label": "American",
+            "link": "",
+            "featured": false,
+            "apply_filters": true
+          }
+        },
+        "cwc_quick_links_b7": {
+          "type": "link",
+          "settings": {
+            "collection": "irish-whiskey-over-100",
+            "label": "Irish",
+            "link": "",
+            "featured": false,
+            "apply_filters": true
+          }
+        },
+        "cwc_quick_links_b8": {
+          "type": "link",
+          "settings": {
+            "collection": "rye-whiskey",
+            "label": "Rye",
+            "link": "",
+            "featured": false,
+            "apply_filters": true
+          }
+        },
+        "cwc_quick_links_b9": {
+          "type": "link",
+          "settings": {
+            "collection": "best-selling-products",
+            "label": "Best Sellers",
+            "link": "",
+            "featured": false,
+            "apply_filters": true
+          }
+        }
+      },
+      "block_order": [
+        "cwc_quick_links_b1",
+        "cwc_quick_links_b2",
+        "cwc_quick_links_b3",
+        "cwc_quick_links_b4",
+        "cwc_quick_links_b5",
+        "cwc_quick_links_b6",
+        "cwc_quick_links_b7",
+        "cwc_quick_links_b8",
+        "cwc_quick_links_b9"
+      ],
+      "settings": {
+        "nav_label": "Shop by category",
+        "filter_in_stock": true,
+        "filter_min_price": 100,
+        "bg_color": "#ffffff",
+        "chip_bg_color": "#ffffff",
+        "chip_text_color": "#1c1c19",
+        "chip_border_color": "#d9d9d3",
+        "featured_bg_color": "#13241c",
+        "featured_text_color": "#c49340",
+        "border_color": "#ecece8",
+        "mobile_only": true,
+        "show_border": false,
+        "padding_top": 28,
+        "padding_bottom": 0
+      }
+    },
+    "cwc_promo_hero": {
+      "type": "CWC_promo_hero",
+      "blocks": {
+        "cwc_promo_hero_p2": {
+          "type": "panel",
+          "settings": {
+            "image": "shopify://shop_images/build_a_box_-_christmas.png",
+            "image_mobile": "shopify://shop_images/build_a_box_-_christmas-m.png",
+            "image_position": "center",
+            "alt_text": "",
+            "overlay_color": "#000000",
+            "overlay_style": "gradient",
+            "overlay_opacity": 80,
+            "overlay_reach": 20,
+            "eyebrow": "Build-a-Box",
+            "heading": "<p>Pick 3.<br/><em>Save $30+</em></p>",
+            "heading_size": "medium",
+            "text": "<p>Any 3 bottles from $100. Code XMAS10.</p>",
+            "content_position": "middle-left",
+            "text_color": "#ffffff",
+            "eyebrow_color": "#e9a23b",
+            "bold_color": "#e9a23b",
+            "button_label": "Build a box",
+            "button_style": "solid",
+            "button_style_mobile": "same",
+            "link": "/pages/bundle-builder",
+            "link_whole_panel": true,
+            "button_bg_color": "#e9a23b",
+            "button_text_color": "#13241c",
+            "button_hover_color": "#d68f27",
+            "logo_width": 120,
+            "badge_position": "middle-right",
+            "badge_width": 180
+          }
+        },
+        "cwc_promo_hero_p3": {
+          "type": "panel",
+          "settings": {
+            "image": "shopify://shop_images/save_60_-_christmas.png",
+            "image_mobile": "shopify://shop_images/save_60_-_christmas-m.png",
+            "image_position": "center",
+            "alt_text": "",
+            "overlay_color": "#000000",
+            "overlay_style": "gradient",
+            "overlay_opacity": 80,
+            "overlay_reach": 20,
+            "eyebrow": "Premium bottles",
+            "heading": "<p>Save <em>$60+</em></p>",
+            "heading_size": "small",
+            "text": "<p>Bottles $600 to $1,199. Code XMAS10.</p>",
+            "content_position": "middle-left",
+            "text_color": "#ffffff",
+            "eyebrow_color": "#e9a23b",
+            "bold_color": "#e9a23b",
+            "button_label": "Shop $600+",
+            "button_style": "solid",
+            "button_style_mobile": "link",
+            "link": "/collections/save-60?filter.v.availability=1",
+            "link_whole_panel": true,
+            "button_bg_color": "#e9a23b",
+            "button_text_color": "#13241c",
+            "button_hover_color": "#d68f27",
+            "logo_width": 120,
+            "badge_position": "bottom-right",
+            "badge_width": 180
+          }
+        },
+        "cwc_promo_hero_p1": {
+          "type": "panel",
+          "settings": {
+            "image": "shopify://shop_images/save_120_-_christmas.png",
+            "image_mobile": "shopify://shop_images/save_120_-_christmas-m.png",
+            "image_position": "center",
+            "alt_text": "",
+            "overlay_color": "#000000",
+            "overlay_style": "gradient",
+            "overlay_opacity": 80,
+            "overlay_reach": 20,
+            "eyebrow": "Top shelf",
+            "heading": "<p>Save <em>$120+</em></p>",
+            "heading_size": "small",
+            "text": "<p>Bottles $1,200 and up. Code XMAS10.</p>",
+            "content_position": "middle-left",
+            "text_color": "#ffffff",
+            "eyebrow_color": "#e9a23b",
+            "bold_color": "#e9a23b",
+            "button_label": "Shop top shelf",
+            "button_style": "solid",
+            "button_style_mobile": "link",
+            "link": "/collections/all?filter.v.availability=1&filter.v.price.gte=1200",
+            "link_whole_panel": true,
+            "button_bg_color": "#e9a23b",
+            "button_text_color": "#13241c",
+            "button_hover_color": "#d68f27",
+            "logo_width": 120,
+            "badge_position": "bottom-right",
+            "badge_width": 180
+          }
+        }
+      },
+      "block_order": [
+        "cwc_promo_hero_p2",
+        "cwc_promo_hero_p3",
+        "cwc_promo_hero_p1"
+      ],
+      "settings": {
+        "layout": "featured_left",
+        "desktop_height": 590,
+        "mobile_height": 460,
+        "panel_gap": 10,
+        "border_radius": 0,
+        "bg_color": "#ffffff"
+      }
+    },
+    "cwc_advent_strip": {
+      "type": "CWC_advent_strip",
+      "blocks": {
+        "door_01": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_02": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_03": {
+          "type": "door",
+          "settings": {
+            "product": "macallan-harmony-collection-rich-cacao-scotch-whisky"
+          }
+        },
+        "door_04": {
+          "type": "door",
+          "settings": {
+            "product": "william-larue-weller-2022-124-7-proof"
+          }
+        },
+        "door_05": {
+          "type": "door",
+          "settings": {
+            "product": "buffalo-trace-kosher-wheat-recipe-bourbon-750ml"
+          }
+        },
+        "door_06": {
+          "type": "door",
+          "settings": {
+            "product": "macallan-edition-no-6-750ml"
+          }
+        },
+        "door_07": {
+          "type": "door",
+          "settings": {
+            "product": "colonel-eh-taylor-small-batch-bourbon-750ml"
+          }
+        },
+        "door_08": {
+          "type": "door",
+          "settings": {
+            "product": "blantons-single-barrel"
+          }
+        },
+        "door_09": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_10": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_11": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_12": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_13": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_14": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_15": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_16": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_17": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_18": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_19": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_20": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_21": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_22": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_23": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_24": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        },
+        "door_25": {
+          "type": "door",
+          "settings": {
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "door_01",
+        "door_02",
+        "door_03",
+        "door_04",
+        "door_05",
+        "door_06",
+        "door_07",
+        "door_08",
+        "door_09",
+        "door_10",
+        "door_11",
+        "door_12",
+        "door_13",
+        "door_14",
+        "door_15",
+        "door_16",
+        "door_17",
+        "door_18",
+        "door_19",
+        "door_20",
+        "door_21",
+        "door_22",
+        "door_23",
+        "door_24",
+        "door_25"
+      ],
+      "settings": {
+        "start_date": "2026-12-01",
+        "cutoff_date": "2026-12-16",
+        "collection": "25-days-of-christmas",
+        "preview_day": 0,
+        "eyebrow": "[start] to [end]",
+        "heading": "<p>25 Days <strong>of Christmas</strong></p>",
+        "link": "/pages/25-days-of-christmas",
+        "link_label": "See the calendar",
+        "link_label_mobile": "See all",
+        "show_scene": true,
+        "today_label": "Today",
+        "cutoff_label": "Cutoff",
+        "bg_color": "#ffffff",
+        "panel_bg_color": "#13241c",
+        "text_color": "#f4f0e8",
+        "bold_color": "#e9a23b",
+        "gold_color": "#c49340",
+        "cutoff_color": "#7a2226",
+        "door_top_color": "#1f3a2e",
+        "door_bottom_color": "#13241c",
+        "side_gap": 10,
+        "padding_top": 0,
+        "padding_bottom": 10
+      }
+    },
+    "cwc_review_strip": {
+      "type": "CWC_review_strip",
+      "blocks": {
+        "cwc_review_strip_b1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Packed better than anything I have ordered online. Arrived in two days in perfect shape.</p>",
+            "author": "Michael R."
+          }
+        },
+        "cwc_review_strip_b2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Fair prices on allocated bottles, which is rare on its own. No games, no inflated markup.</p>",
+            "author": "David K."
+          }
+        },
+        "cwc_review_strip_b3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Emailed a question about a barrel pick and heard back the same day from someone who knew it.</p>",
+            "author": "James T."
+          }
+        }
+      },
+      "block_order": [
+        "cwc_review_strip_b1",
+        "cwc_review_strip_b2",
+        "cwc_review_strip_b3"
+      ],
+      "settings": {
+        "heading": "<p>What Our <strong>Customers</strong> Say</p>",
+        "show_rule": true,
+        "show_summary": true,
+        "summary_source": "all",
+        "summary_template": "[rating] Average · [count] Reviews",
+        "summary_fallback": "4.9 Average · 18 Store Reviews",
+        "use_judgeme": true,
+        "judgeme_limit": 25,
+        "judgeme_min_rating": 4,
+        "text_limit": 110,
+        "seconds_per_review": 10,
+        "card_layout": "stacked",
+        "card_min_width": 260,
+        "card_max_width": 360,
+        "show_borders": false,
+        "edge_fade": true,
+        "heading_color": "#13241c",
+        "rule_color": "#13241c",
+        "eyebrow_color": "#8a6a2e",
+        "bg_color": "#ffffff",
+        "text_color": "#000000",
+        "bold_color": "#c49340",
+        "star_color": "#c49340",
+        "author_color": "#6e6a60",
+        "border_color": "#e4ded2",
+        "padding_top": 14,
+        "padding_bottom": 14
+      }
+    },
+    "cwc_category_tiles": {
+      "type": "CWC_category_tiles",
+      "blocks": {
+        "cwc_category_tiles_t1": {
+          "type": "tile",
+          "settings": {
+            "title": "Shop Bourbon",
+            "collection": "bourbon",
+            "link": "https://estatesliquor.com/collections/bourbon?filter.v.availability=1&filter.v.price.gte=100",
+            "image": "shopify://shop_images/Bourbon.png",
+            "card_bg": ""
+          }
+        },
+        "cwc_category_tiles_t2": {
+          "type": "tile",
+          "settings": {
+            "title": "Shop Scotch",
+            "collection": "scotch-100-up",
+            "link": "https://estatesliquor.com/collections/scotch?filter.v.availability=1&filter.v.price.gte=100",
+            "image": "shopify://shop_images/Scotch.png",
+            "card_bg": ""
+          }
+        },
+        "cwc_category_tiles_t3": {
+          "type": "tile",
+          "settings": {
+            "title": "Shop Tequila",
+            "collection": "tequila",
+            "link": "https://estatesliquor.com/collections/tequila-mezcal?filter.v.availability=1&filter.v.price.gte=100",
+            "image": "shopify://shop_images/Tequila.png",
+            "card_bg": ""
+          }
+        },
+        "cwc_category_tiles_t4": {
+          "type": "tile",
+          "settings": {
+            "title": "Shop Gifts & Sets",
+            "collection": "bundles-100-up",
+            "link": "https://estatesliquor.com/collections/bundles-gifts?filter.v.availability=1&filter.v.price.gte=100",
+            "image": "shopify://shop_images/Gifts_Sets.png",
+            "card_bg": ""
+          }
+        }
+      },
+      "block_order": [
+        "cwc_category_tiles_t1",
+        "cwc_category_tiles_t2",
+        "cwc_category_tiles_t3",
+        "cwc_category_tiles_t4"
+      ],
+      "settings": {
+        "heading": "",
+        "columns": 4,
+        "card_height": 150,
+        "card_height_mobile": 120,
+        "card_gap": 16,
+        "image_style": "background",
+        "overlay_opacity": 0,
+        "overlay_color": "#000000",
+        "bg_color": "#ffffff",
+        "text_color": "#13241c",
+        "card_bg_odd": "#e4ebe6",
+        "card_bg_even": "#efe9dd",
+        "baseline_color": "#c4c4be",
+        "arrow_color": "#13241c",
+        "arrow_icon_color": "#f4f0e8",
+        "arrow_hover_bg": "#e9a23b",
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "cwc_product_tabs": {
+      "type": "CWC_product_tabs",
+      "blocks": {
+        "cwc_product_tabs_t1": {
+          "type": "tab",
+          "settings": {
+            "label": "Featured",
+            "collection": "just-landed",
+            "view_all_label": ""
+          }
+        },
+        "cwc_product_tabs_t2": {
+          "type": "tab",
+          "settings": {
+            "label": "Bourbon",
+            "collection": "bourbon-100-up",
+            "view_all_label": ""
+          }
+        },
+        "cwc_product_tabs_t3": {
+          "type": "tab",
+          "settings": {
+            "label": "Scotch",
+            "collection": "scotch-100-up",
+            "view_all_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "cwc_product_tabs_t1",
+        "cwc_product_tabs_t2",
+        "cwc_product_tabs_t3"
+      ],
+      "settings": {
+        "heading": "<p>From the <em>Cellar</em></p>",
+        "subtext": "",
+        "show_rule": true,
+        "products_to_show": 10,
+        "columns": 5,
+        "products_mobile": 4,
+        "card_align": "center",
+        "show_card_meta": false,
+        "show_view_all": true,
+        "bg_color": "#ffffff",
+        "text_color": "#13241c",
+        "bold_color": "#8a6a2e",
+        "subtext_color": "#5c5c57",
+        "rule_color": "#13241c",
+        "tab_color": "#5c5c57",
+        "tab_active_color": "#13241c",
+        "tab_underline_color": "#e9a23b",
+        "border_color": "#ecece8",
+        "view_all_color": "#13241c",
+        "view_all_hover_text_color": "#ffffff",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "cwc_promo_cards": {
+      "type": "CWC_promo_cards",
+      "blocks": {
+        "cwc_promo_cards_c1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/image_468_1.png",
+            "alt_text": "",
+            "overlay_color": "#000000",
+            "overlay_opacity": 35,
+            "eyebrow": "Bundles & gift sets",
+            "heading": "<p>Ready-made <em>bundles</em></p>",
+            "text": "<p>Curated sets, boxed and ready to give.</p>",
+            "content_position": "top-left",
+            "text_color": "#ffffff",
+            "eyebrow_color": "#e9a23b",
+            "bold_color": "#e9a23b",
+            "button_label": "Shop bundles",
+            "button_style": "solid",
+            "link": "https://estatesliquor.com/collections/bundles-100-up?filter.v.availability=1&filter.v.price.gte=100",
+            "link_whole_card": true,
+            "button_bg_color": "#e9a23b",
+            "button_text_color": "#13241c"
+          }
+        },
+        "cwc_promo_cards_c2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/best_sellers_1.png",
+            "alt_text": "",
+            "overlay_color": "#000000",
+            "overlay_opacity": 35,
+            "eyebrow": "Customer favorites",
+            "heading": "<p>Best <em>sellers</em></p>",
+            "text": "<p>The bottles our regulars keep coming back for.</p>",
+            "content_position": "bottom-left",
+            "text_color": "#ffffff",
+            "eyebrow_color": "#e9a23b",
+            "bold_color": "#e9a23b",
+            "button_label": "Shop best sellers",
+            "button_style": "solid",
+            "link": "https://estatesliquor.com/collections/best-selling-products?filter.v.availability=1&filter.v.price.gte=100",
+            "link_whole_card": true,
+            "button_bg_color": "#e9a23b",
+            "button_text_color": "#13241c"
+          }
+        },
+        "cwc_promo_cards_c3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/engraving.png",
+            "alt_text": "",
+            "overlay_color": "#000000",
+            "overlay_opacity": 35,
+            "eyebrow": "Personalized",
+            "heading": "<p>Custom <em>engraving</em></p>",
+            "text": "<p>Add a name, date or message to the bottle.</p>",
+            "content_position": "top-left",
+            "text_color": "#ffffff",
+            "eyebrow_color": "#e9a23b",
+            "bold_color": "#e9a23b",
+            "button_label": "Learn more",
+            "button_style": "solid",
+            "link": "https://estatesliquor.com/collections/engraving?filter.v.availability=1&filter.v.price.gte=100",
+            "link_whole_card": true,
+            "button_bg_color": "#e9a23b",
+            "button_text_color": "#13241c"
+          }
+        }
+      },
+      "block_order": [
+        "cwc_promo_cards_c1",
+        "cwc_promo_cards_c2",
+        "cwc_promo_cards_c3"
+      ],
+      "settings": {
+        "bg_color": "#ffffff",
+        "card_height": 440,
+        "card_height_mobile": 360,
+        "content_width": 340,
+        "card_gap": 10,
+        "mobile_layout": "stack",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "cwc_collection_highlight": {
+      "type": "CWC_collection_highlight",
+      "blocks": {
+        "cwc_collection_highlight_b1": {
+          "type": "bullet",
+          "settings": {
+            "text": "Buffalo Trace Antique Collection",
+            "link": ""
+          }
+        },
+        "cwc_collection_highlight_b2": {
+          "type": "bullet",
+          "settings": {
+            "text": "Weller, Blanton’s, E.H. Taylor",
+            "link": ""
+          }
+        },
+        "cwc_collection_highlight_b3": {
+          "type": "bullet",
+          "settings": {
+            "text": "Van Winkle when it lands",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "cwc_collection_highlight_b1",
+        "cwc_collection_highlight_b2",
+        "cwc_collection_highlight_b3"
+      ],
+      "settings": {
+        "eyebrow": "Rare & Allocated",
+        "heading": "<p>The <strong>Allocation.</strong></p>",
+        "subtext": "<p>Allocated releases arrive a few bottles at a time. We list them at fair prices the day they land, with no lottery and no waitlist.</p>",
+        "collection": "",
+        "button_label": "Shop the Allocation",
+        "button_link": "https://estatesliquor.com/collections/rare-limited?filter.v.availability=1&filter.v.price.gte=100",
+        "button_2_label": "",
+        "button_2_link": "",
+        "bg_color": "#ffffff",
+        "text_color": "#13241c",
+        "bold_color": "#13241c",
+        "eyebrow_color": "#8a6a2e",
+        "subtext_color": "#3a3a36",
+        "bullet_color": "#e9a23b",
+        "image_bg_color": "#13241c",
+        "button_bg_color": "#e9a23b",
+        "button_text_color": "#13241c",
+        "button_hover_color": "#d68f27",
+        "button_2_color": "#13241c",
+        "image_position": "left",
+        "image_width": 50,
+        "image_ratio": "5 / 4",
+        "content_align": "center",
+        "mobile_content_first": false,
+        "image": "shopify://shop_images/image_462_1.png",
+        "alt_text": "",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "cwc_product_tabs_2": {
+      "type": "CWC_product_tabs",
+      "blocks": {
+        "cwc_product_tabs_2_t1": {
+          "type": "tab",
+          "settings": {
+            "label": "American",
+            "collection": "american-whiskey-over-100",
+            "view_all_label": "View all American Whiskey"
+          }
+        },
+        "cwc_product_tabs_2_t2": {
+          "type": "tab",
+          "settings": {
+            "label": "Irish",
+            "collection": "irish-whiskey-over-100",
+            "view_all_label": "View all Irish Whiskey"
+          }
+        },
+        "cwc_product_tabs_2_t3": {
+          "type": "tab",
+          "settings": {
+            "label": "Rye",
+            "collection": "rye-whiskey-over-100",
+            "view_all_label": "View all Rye Whiskey"
+          }
+        }
+      },
+      "block_order": [
+        "cwc_product_tabs_2_t1",
+        "cwc_product_tabs_2_t2",
+        "cwc_product_tabs_2_t3"
+      ],
+      "settings": {
+        "heading": "<p>Explore <em>Whiskey</em></p>",
+        "subtext": "",
+        "show_rule": true,
+        "products_to_show": 10,
+        "columns": 5,
+        "products_mobile": 4,
+        "card_align": "center",
+        "show_card_meta": false,
+        "show_view_all": true,
+        "bg_color": "#ffffff",
+        "text_color": "#13241c",
+        "bold_color": "#8a6a2e",
+        "subtext_color": "#5c5c57",
+        "rule_color": "#13241c",
+        "tab_color": "#5c5c57",
+        "tab_active_color": "#13241c",
+        "tab_underline_color": "#e9a23b",
+        "border_color": "#ecece8",
+        "view_all_color": "#13241c",
+        "view_all_hover_text_color": "#ffffff",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "cwc_hero_VbRH83": {
+      "type": "CWC_hero",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Allocated Bourbon · Rare Releases",
+        "heading": "<p>Rare spirits.<br/><em>Delivered</em><br/>to your door.</p>",
+        "subtext": "<p>Fair prices on allocated bourbon, rare releases, and premium spirits. Every bottle hand-packed and shipped from Coronado.</p>",
+        "button_label": "Shop The Spooky Sale",
+        "button_link": "shopify://collections/spooky-sale",
+        "button_2_label": "View Best Sellers",
+        "button_2_link": "shopify://collections/best-selling-products",
+        "show_badge": true,
+        "badge_number": "600+",
+        "badge_text": "Bottles In Stock",
+        "image": "shopify://shop_images/Mask_group_2_1.png",
+        "alt_text": "",
+        "image_opacity": 100,
+        "overlay_opacity": 100,
+        "overlay_coverage": 35,
+        "hero_height": 640,
+        "bg_color": "#000000",
+        "text_color": "#ffffff",
+        "bold_color": "#ef6000",
+        "eyebrow_color": "#ef6000",
+        "overlay_color": "#000000",
+        "button_bg_color": "#ef6000",
+        "button_text_color": "#ffffff",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "cwc_trust_bar": {
+      "type": "CWC_trust_bar",
+      "blocks": {
+        "cwc_trust_bar_b1": {
+          "type": "item",
+          "settings": {
+            "icon": "arrow",
+            "custom_icon_alt": "",
+            "title": "Use code WELCOME15",
+            "subtext": "$15 off your order when you spend $150+"
+          }
+        },
+        "cwc_trust_bar_b2": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "custom_icon_alt": "",
+            "title": "Shipping Protection",
+            "subtext": "Replaced if broken or lost"
+          }
+        },
+        "cwc_trust_bar_b3": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "custom_icon_alt": "",
+            "title": "Ships Mon – Thu",
+            "subtext": "Most orders leave same day"
+          }
+        },
+        "cwc_trust_bar_b4": {
+          "type": "item",
+          "settings": {
+            "icon": "check",
+            "custom_icon_alt": "",
+            "title": "Licensed Retailer",
+            "subtext": "21+ signature on delivery"
+          }
+        }
+      },
+      "block_order": [
+        "cwc_trust_bar_b1",
+        "cwc_trust_bar_b2",
+        "cwc_trust_bar_b3",
+        "cwc_trust_bar_b4"
+      ],
+      "disabled": true,
+      "settings": {
+        "bg_color": "#f4f0e8",
+        "text_color": "#13241c",
+        "subtext_color": "#5c5c57",
+        "bold_color": "#8a6a2e",
+        "icon_color": "#8a6a2e",
+        "show_border": true,
+        "border_color": "#ecece8",
+        "icon_size": 36,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "cwc_shop_category": {
+      "type": "CWC_shop_category",
+      "blocks": {
+        "cwc_shop_category_b1": {
+          "type": "pill",
+          "settings": {
+            "collection": "bourbon",
+            "title": "Bourbon",
+            "link": "",
+            "highlight": false
+          }
+        },
+        "cwc_shop_category_b2": {
+          "type": "pill",
+          "settings": {
+            "collection": "rye-whiskey",
+            "title": "Rye Whiskey",
+            "link": "",
+            "highlight": false
+          }
+        },
+        "cwc_shop_category_b3": {
+          "type": "pill",
+          "settings": {
+            "collection": "american-whiskey",
+            "title": "American Whiskey",
+            "link": "",
+            "highlight": false
+          }
+        },
+        "cwc_shop_category_b4": {
+          "type": "pill",
+          "settings": {
+            "collection": "japanese-whiskey",
+            "title": "Japanese Whisky",
+            "link": "",
+            "highlight": false
+          }
+        },
+        "cwc_shop_category_b5": {
+          "type": "pill",
+          "settings": {
+            "collection": "tequila",
+            "title": "Tequila",
+            "link": "",
+            "highlight": false
+          }
+        },
+        "cwc_shop_category_b6": {
+          "type": "pill",
+          "settings": {
+            "collection": "mezcal",
+            "title": "Mezcal",
+            "link": "",
+            "highlight": false
+          }
+        },
+        "cwc_shop_category_b7": {
+          "type": "pill",
+          "settings": {
+            "collection": "wine",
+            "title": "Wine",
+            "link": "",
+            "highlight": false
+          }
+        },
+        "cwc_shop_category_b8": {
+          "type": "pill",
+          "settings": {
+            "collection": "champagne",
+            "title": "Champagne",
+            "link": "",
+            "highlight": false
+          }
+        },
+        "cwc_shop_category_b9": {
+          "type": "pill",
+          "settings": {
+            "collection": "vodka",
+            "title": "Vodka",
+            "link": "",
+            "highlight": false
+          }
+        },
+        "cwc_shop_category_b10": {
+          "type": "pill",
+          "settings": {
+            "collection": "rum",
+            "title": "Rum",
+            "link": "",
+            "highlight": false
+          }
+        },
+        "cwc_shop_category_b11": {
+          "type": "pill",
+          "settings": {
+            "collection": "cognac",
+            "title": "Cognac",
+            "link": "",
+            "highlight": false
+          }
+        },
+        "cwc_shop_category_b12": {
+          "type": "pill",
+          "settings": {
+            "collection": "",
+            "title": "Brandy",
+            "link": "shopify://collections/brandy",
+            "highlight": false
+          }
+        },
+        "cwc_shop_category_b13": {
+          "type": "pill",
+          "settings": {
+            "collection": "liqueur",
+            "title": "Liqueur",
+            "link": "",
+            "highlight": false
+          }
+        },
+        "cwc_shop_category_b14": {
+          "type": "pill",
+          "settings": {
+            "collection": "best-selling-products",
+            "title": "Shop All 600+",
+            "link": "",
+            "highlight": true
+          }
+        },
+        "cwc_shop_category_b15": {
+          "type": "card",
+          "settings": {
+            "collection": "american-whiskey",
+            "eyebrow": "",
+            "image": "shopify://shop_images/v2_bg_whiskey.png",
+            "alt_text": "",
+            "title": "Whiskey",
+            "subtext": "Bourbon · Rye · American · Japanese · 240+ bottles",
+            "link": ""
+          }
+        },
+        "cwc_shop_category_b16": {
+          "type": "card",
+          "settings": {
+            "collection": "tequila",
+            "eyebrow": "",
+            "image": "shopify://shop_images/v2_bg_tequila.png",
+            "alt_text": "",
+            "title": "Tequila & Mezcal",
+            "subtext": "Tequila · Mezcal · 90+ bottles",
+            "link": ""
+          }
+        },
+        "cwc_shop_category_b17": {
+          "type": "card",
+          "settings": {
+            "collection": "wine",
+            "eyebrow": "",
+            "image": "shopify://shop_images/v2_bg_wine.png",
+            "alt_text": "",
+            "title": "Wine & Champagne",
+            "subtext": "Wine · Champagne · 110+ bottles",
+            "link": ""
+          }
+        },
+        "cwc_shop_category_b18": {
+          "type": "card",
+          "settings": {
+            "collection": "best-sellers",
+            "eyebrow": "",
+            "image": "shopify://shop_images/v2_bg_spirits.png",
+            "alt_text": "",
+            "title": "Spirits",
+            "subtext": "Vodka · Rum · Cognac · 130+ bottles",
+            "link": ""
+          }
+        },
+        "cwc_shop_category_b19": {
+          "type": "card",
+          "settings": {
+            "collection": "rare-limited",
+            "eyebrow": "Restocked Weekly",
+            "image": "shopify://shop_images/v2_bg_rare_banner.png",
+            "alt_text": "",
+            "title": "Rare & Allocated",
+            "subtext": "Pappy · BTAC · Barrel Picks",
+            "link": ""
+          }
+        },
+        "card_EUi9N6": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "collection": "",
+            "eyebrow": "",
+            "alt_text": "",
+            "title": "Spirits",
+            "subtext": "Vodka · Rum · Cognac · 130+ bottles",
+            "link": ""
+          }
+        },
+        "card_memhfT": {
+          "type": "card",
+          "disabled": true,
+          "settings": {
+            "collection": "",
+            "eyebrow": "",
+            "alt_text": "",
+            "title": "Spirits",
+            "subtext": "Vodka · Rum · Cognac · 130+ bottles",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "cwc_shop_category_b1",
+        "cwc_shop_category_b2",
+        "cwc_shop_category_b3",
+        "cwc_shop_category_b4",
+        "cwc_shop_category_b5",
+        "cwc_shop_category_b6",
+        "cwc_shop_category_b7",
+        "cwc_shop_category_b8",
+        "cwc_shop_category_b9",
+        "cwc_shop_category_b10",
+        "cwc_shop_category_b11",
+        "cwc_shop_category_b12",
+        "cwc_shop_category_b13",
+        "cwc_shop_category_b14",
+        "cwc_shop_category_b15",
+        "cwc_shop_category_b16",
+        "cwc_shop_category_b17",
+        "cwc_shop_category_b18",
+        "cwc_shop_category_b19",
+        "card_EUi9N6",
+        "card_memhfT"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Browse the Collection",
+        "heading": "<p>Shop by Category</p>",
+        "subtext": "",
+        "show_rule": true,
+        "bg_color": "#ffffff",
+        "text_color": "#13241c",
+        "bold_color": "#8a6a2e",
+        "eyebrow_color": "#8a6a2e",
+        "border_color": "#ecece8",
+        "pill_bg_color": "#ffffff",
+        "pill_text_color": "#13241c",
+        "card_bg_color": "#13241c",
+        "card_bg_end_color": "#13241c",
+        "card_overlay_color": "#13241c",
+        "card_overlay_opacity": 100,
+        "card_title_color": "#ffffff",
+        "card_text_color": "#e9a23b",
+        "card_height": 208,
+        "padding_top": 70,
+        "padding_bottom": 70
+      }
+    },
+    "cwc_shop_brand": {
+      "type": "CWC_shop_brand",
+      "blocks": {
+        "cwc_shop_brand_b1": {
+          "type": "brand",
+          "settings": {
+            "collection": "w-l-weller",
+            "title": "Weller",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b2": {
+          "type": "brand",
+          "settings": {
+            "collection": "macallan",
+            "title": "Macallan",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b3": {
+          "type": "brand",
+          "settings": {
+            "collection": "stagg",
+            "title": "Stagg",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b4": {
+          "type": "brand",
+          "settings": {
+            "collection": "opus-one-collection",
+            "title": "Opus One",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b5": {
+          "type": "brand",
+          "settings": {
+            "collection": "doc-holliday",
+            "title": "Doc Holliday",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b6": {
+          "type": "brand",
+          "settings": {
+            "collection": "eagle-rare",
+            "title": "Eagle Rare",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b7": {
+          "type": "brand",
+          "settings": {
+            "collection": "blanton-s",
+            "title": "Blanton’s",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b8": {
+          "type": "brand",
+          "settings": {
+            "collection": "e-h-taylor",
+            "title": "E.H. Taylor",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b9": {
+          "type": "brand",
+          "settings": {
+            "collection": "russells-reserve",
+            "title": "Russell’s Reserve",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b10": {
+          "type": "brand",
+          "settings": {
+            "collection": "redbreast",
+            "title": "Redbreast",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b11": {
+          "type": "brand",
+          "settings": {
+            "collection": "elijah-craig",
+            "title": "Elijah Craig",
+            "count_text": "",
+            "link": ""
+          }
+        },
+        "cwc_shop_brand_b12": {
+          "type": "brand",
+          "settings": {
+            "collection": "clase-azul",
+            "title": "Clase Azul",
+            "count_text": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "cwc_shop_brand_b1",
+        "cwc_shop_brand_b2",
+        "cwc_shop_brand_b3",
+        "cwc_shop_brand_b4",
+        "cwc_shop_brand_b5",
+        "cwc_shop_brand_b6",
+        "cwc_shop_brand_b7",
+        "cwc_shop_brand_b8",
+        "cwc_shop_brand_b9",
+        "cwc_shop_brand_b10",
+        "cwc_shop_brand_b11",
+        "cwc_shop_brand_b12"
+      ],
+      "settings": {
+        "eyebrow": "600+ Bottles in Stock",
+        "heading": "<p>Shop by Distillery</p>",
+        "subtext": "",
+        "show_rule": true,
+        "button_label": "View All Brands",
+        "button_link": "shopify://pages/brands",
+        "columns": 6,
+        "show_count": false,
+        "bg_color": "#ffffff",
+        "text_color": "#13241c",
+        "bold_color": "#8a6a2e",
+        "eyebrow_color": "#8a6a2e",
+        "border_color": "#c9c3b6",
+        "card_bg_color": "#ffffff",
+        "card_title_color": "#13241c",
+        "card_text_color": "#5c5c57",
+        "button_text_color": "#13241c",
+        "bg_image": "shopify://shop_images/image_437_1.png",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "cwc_store_reviews": {
+      "type": "CWC_store_reviews",
+      "blocks": {
+        "cwc_store_reviews_b1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Packed better than anything I have ordered online. Arrived in two days in perfect shape.</p>",
+            "author": "Michael R.",
+            "meta": "Verified buyer"
+          }
+        },
+        "cwc_store_reviews_b2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Fair prices on allocated bottles, which is rare on its own. No games, no inflated markup.</p>",
+            "author": "David K.",
+            "meta": "Verified buyer"
+          }
+        },
+        "cwc_store_reviews_b3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "<p>Emailed a question about a barrel pick and heard back the same day from someone who knew it.</p>",
+            "author": "James T.",
+            "meta": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "cwc_store_reviews_b1",
+        "cwc_store_reviews_b2",
+        "cwc_store_reviews_b3"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "4.9 Average · 18 Store Reviews",
+        "heading": "<p>What Estates Liquor Customers Say</p>",
+        "show_rule": true,
+        "use_judgeme": true,
+        "judgeme_limit": 25,
+        "judgeme_min_rating": 4,
+        "judgeme_show_verified": true,
+        "summary_source": "store",
+        "summary_template": "[rating] Average · [count] Store Reviews",
+        "carousel_mode": "cycle",
+        "cycle_interval": 5,
+        "show_arrows": true,
+        "carousel_speed": 40,
+        "card_width": 360,
+        "bg_color": "#ffffff",
+        "text_color": "#13241c",
+        "bold_color": "#8a6a2e",
+        "eyebrow_color": "#8a6a2e",
+        "star_color": "#c49340",
+        "star_empty_color": "#e4ded2",
+        "border_color": "#ecece8",
+        "card_bg_color": "#ffffff",
+        "card_meta_color": "#5c5c57",
+        "padding_top": 70,
+        "padding_bottom": 70
+      }
+    },
+    "cwc_rare_allocated": {
+      "type": "CWC_rare_allocated",
+      "blocks": {
+        "cwc_rare_allocated_b1": {
+          "type": "stat",
+          "settings": {
+            "number": "40+",
+            "label": "Allocated Releases"
+          }
+        },
+        "cwc_rare_allocated_b2": {
+          "type": "stat",
+          "settings": {
+            "number": "Weekly",
+            "label": "Restocked Drops"
+          }
+        },
+        "cwc_rare_allocated_b3": {
+          "type": "stat",
+          "settings": {
+            "number": "Retail",
+            "label": "Fair Prices, Always"
+          }
+        }
+      },
+      "block_order": [
+        "cwc_rare_allocated_b1",
+        "cwc_rare_allocated_b2",
+        "cwc_rare_allocated_b3"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Rare & Allocated",
+        "heading": "<p>The bottles that<br/>rarely reach<br/>the shelf.</p>",
+        "subtext": "<p>Allocated releases arrive in small quantities and leave fast. We list them at fair prices — no lottery, no markup games. When a bottle lands, it goes live.</p>",
+        "collection": "rare-limited",
+        "products_to_show": 16,
+        "show_card_vendor": true,
+        "show_card_meta": false,
+        "cards_per_view": 2,
+        "button_label": "Shop Rare & Allocated",
+        "button_link": "shopify://collections/rare-limited",
+        "bg_color": "#13241c",
+        "text_color": "#ffffff",
+        "bold_color": "#c49340",
+        "eyebrow_color": "#c49340",
+        "button_bg_color": "#e9a23b",
+        "button_text_color": "#13241c",
+        "show_decor": true,
+        "decor_opacity": 16,
+        "card_bg_color": "#ffffff",
+        "card_text_color": "#13241c",
+        "card_meta_color": "#5c5c57",
+        "card_media_bg_color": "#ffffff",
+        "card_border_color": "#ecece8",
+        "card_button_bg_color": "#e9a23b",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "cwc_shop_price": {
+      "type": "CWC_shop_price",
+      "blocks": {
+        "cwc_shop_price_b1": {
+          "type": "tile",
+          "settings": {
+            "collection": "100-to-250",
+            "link": "shopify://collections/100-to-250",
+            "amount": "$100–$250",
+            "label": "Everyday Pours",
+            "description": "",
+            "dark_style": false
+          }
+        },
+        "cwc_shop_price_b2": {
+          "type": "tile",
+          "settings": {
+            "collection": "250-to-500",
+            "link": "shopify://collections/250-to-500",
+            "amount": "$250–$500",
+            "label": "Premium",
+            "description": "",
+            "dark_style": false
+          }
+        },
+        "cwc_shop_price_b3": {
+          "type": "tile",
+          "settings": {
+            "collection": "500-to-1-000",
+            "link": "shopify://collections/500-to-1-000",
+            "amount": "$500–$1,000",
+            "label": "Limited",
+            "description": "",
+            "dark_style": false
+          }
+        },
+        "cwc_shop_price_b4": {
+          "type": "tile",
+          "settings": {
+            "collection": "1-000-and-up",
+            "link": "shopify://collections/1-000-and-up",
+            "amount": "$1,000+",
+            "label": "The Vault",
+            "description": "",
+            "dark_style": true
+          }
+        }
+      },
+      "block_order": [
+        "cwc_shop_price_b1",
+        "cwc_shop_price_b2",
+        "cwc_shop_price_b3",
+        "cwc_shop_price_b4"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Find Something for Every Occasion",
+        "heading": "<p>Shop by Price</p>",
+        "subtext": "",
+        "heading_alignment": "left",
+        "show_rule": true,
+        "columns": 4,
+        "bg_color": "#f4f0e8",
+        "text_color": "#13241c",
+        "bold_color": "#8a6a2e",
+        "eyebrow_color": "#8a6a2e",
+        "border_color": "#ecece8",
+        "card_bg_color": "#ffffff",
+        "card_bg_dark_color": "#13241c",
+        "card_title_color": "#13241c",
+        "card_text_color": "#5c5c57",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "cwc_brand_marquee",
+    "cwc_home_banner_PPNPdA",
+    "cwc_hero",
+    "cwc_home_hero",
+    "cwc_quick_links",
+    "cwc_promo_hero",
+    "cwc_advent_strip",
+    "cwc_review_strip",
+    "cwc_category_tiles",
+    "cwc_product_tabs",
+    "cwc_promo_cards",
+    "cwc_collection_highlight",
+    "cwc_product_tabs_2",
+    "cwc_hero_VbRH83",
+    "cwc_trust_bar",
+    "cwc_shop_category",
+    "cwc_shop_brand",
+    "cwc_store_reviews",
+    "cwc_rare_allocated",
+    "cwc_shop_price"
+  ]
+}
