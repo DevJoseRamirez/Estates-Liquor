@@ -59,7 +59,7 @@
   color: var(--heading-color);
 }
 
-.cwc_review-strip__content-heading > * strong {
+.cwc_review-strip__content-heading>* strong {
   color: var(--highlight-color);
 }
 
@@ -278,6 +278,7 @@
 
   .cwc_review-strip__content {
     margin-bottom: 10px;
+    margin-bottom: 0px;
     padding: 0 1rem;
   }
 
@@ -322,5 +323,145 @@
 
   .cwc_review-strip__list--clone {
     display: none;
+  }
+}
+
+/* ==============================
+   Mobile: one review at a time
+   Every review sits in the same grid cell, so the strip is always as tall as
+   the longest one and nothing below it jumps. Last in the file, so it wins
+   over the reduced-motion row too.
+   ============================== */
+@media screen and (max-width: 768px) {
+  .cwc_review-strip--m-single .cwc_review-strip__container {
+    overflow: hidden;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .cwc_review-strip--m-single .cwc_review-strip__track {
+    display: block;
+    width: auto;
+    animation: none;
+    will-change: auto;
+  }
+
+  .cwc_review-strip--m-single .cwc_review-strip__list {
+    display: grid;
+    padding: 0 1.5rem;
+    touch-action: pan-y;
+  }
+
+  .cwc_review-strip--m-single .cwc_review-strip__list--clone,
+  .cwc_review-strip--m-single .cwc_review-strip__card[aria-hidden="true"],
+  .cwc_review-strip--m-single .cwc_review-strip__card-divider {
+    display: none;
+  }
+
+  .cwc_review-strip--m-single .cwc_review-strip__card {
+    grid-area: 1 / 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    padding-right: 0;
+    text-align: center;
+    white-space: normal;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+  }
+
+  .cwc_review-strip--m-single .cwc_review-strip__card-text {
+    width: auto;
+    max-width: 340px;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  /* The next review waits for the last one to clear before fading in */
+  .cwc_review-strip--m-single .cwc_review-strip__card--active,
+  .cwc_review-strip--m-single .cwc_review-strip__list:not(.cwc_review-strip__list--ready) .cwc_review-strip__card:first-child {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.5s ease 0.4s, visibility 0s linear 0.4s;
+  }
+}
+
+/* ==============================
+   Tablet and desktop: a few reviews at a time
+   Same idea as mobile: every review shares one row, and --slot (set by the
+   script) puts each one of the current group in its own column.
+   ============================== */
+@media screen and (min-width: 769px) {
+  .cwc_review-strip--d-group .cwc_review-strip__container {
+    overflow: hidden;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .cwc_review-strip--d-group .cwc_review-strip__track {
+    display: block;
+    width: auto;
+    animation: none;
+    will-change: auto;
+  }
+
+  .cwc_review-strip--d-group .cwc_review-strip__list {
+    display: grid;
+    grid-template-columns: repeat(var(--rs-per, 3), minmax(0, 1fr));
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .cwc_review-strip--d-group .cwc_review-strip__list--clone,
+  .cwc_review-strip--d-group .cwc_review-strip__card[aria-hidden="true"] {
+    display: none;
+  }
+
+  .cwc_review-strip--d-group .cwc_review-strip__card {
+    grid-row: 1;
+    grid-column: var(--slot, 1);
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 1.5rem;
+    text-align: center;
+    white-space: normal;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+  }
+
+  .cwc_review-strip--d-group .cwc_review-strip__card-text {
+    width: auto;
+    max-width: var(--rs-card-max, 360px);
+  }
+
+  .cwc_review-strip--d-group .cwc_review-strip__card-divider {
+    right: 0;
+  }
+
+  .cwc_review-strip--d-group .cwc_review-strip__card--last .cwc_review-strip__card-divider {
+    display: none;
+  }
+
+  .cwc_review-strip--d-group .cwc_review-strip__card--active,
+  .cwc_review-strip--d-group .cwc_review-strip__list:not(.cwc_review-strip__list--ready) .cwc_review-strip__card:first-child {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.5s ease 0.4s, visibility 0s linear 0.4s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cwc_review-strip--m-single .cwc_review-strip__card,
+  .cwc_review-strip--m-single .cwc_review-strip__card--active,
+  .cwc_review-strip--d-group .cwc_review-strip__card,
+  .cwc_review-strip--d-group .cwc_review-strip__card--active {
+    transition: none;
   }
 }

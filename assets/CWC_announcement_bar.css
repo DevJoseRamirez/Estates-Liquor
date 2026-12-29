@@ -349,3 +349,80 @@
     animation: none;
   }
 }
+
+/* === Fireworks ===
+   Used in place of the snow: ten small bursts behind the message, popping one
+   after another. Each opens and fades in the first third of its loop. */
+.cwc_announcement-bar--fireworks {
+  position: relative;
+  overflow: hidden;
+}
+
+.cwc_announcement-bar--fireworks .cwc_announcement-bar__container {
+  position: relative;
+  z-index: 1;
+}
+
+.cwc_announcement-bar__fireworks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cwc_announcement-bar__burst {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  color: var(--fireworks-color);
+  opacity: 0;
+  animation: cwc-announcement-burst 5s ease-out infinite;
+}
+
+.cwc_announcement-bar__burst:nth-child(even) {
+  color: var(--text-color);
+}
+
+.cwc_announcement-bar__burst:nth-child(1) { top: 45%; left: 6%; }
+.cwc_announcement-bar__burst:nth-child(2) { top: 55%; left: 84%; animation-delay: 0.5s; }
+.cwc_announcement-bar__burst:nth-child(3) { top: 50%; left: 25%; animation-delay: 1s; }
+.cwc_announcement-bar__burst:nth-child(4) { top: 42%; left: 95%; animation-delay: 1.5s; }
+.cwc_announcement-bar__burst:nth-child(5) { top: 58%; left: 13%; animation-delay: 2s; }
+.cwc_announcement-bar__burst:nth-child(6) { top: 48%; left: 75%; animation-delay: 2.5s; }
+.cwc_announcement-bar__burst:nth-child(7) { top: 44%; left: 20%; animation-delay: 3s; }
+.cwc_announcement-bar__burst:nth-child(8) { top: 56%; left: 90%; animation-delay: 3.5s; }
+.cwc_announcement-bar__burst:nth-child(9) { top: 52%; left: 2%; animation-delay: 4s; }
+.cwc_announcement-bar__burst:nth-child(10) { top: 46%; left: 80%; animation-delay: 4.5s; }
+
+@keyframes cwc-announcement-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  5% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+    transform: scale(0.95);
+  }
+  38%,
+  100% {
+    opacity: 0;
+    transform: translateY(3px) scale(1.1);
+  }
+}
+
+/* On phones the message fills the bar, so the bursts sit right behind it */
+@media screen and (max-width: 768px) {
+  .cwc_announcement-bar__fireworks {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cwc_announcement-bar__fireworks {
+    display: none;
+  }
+}

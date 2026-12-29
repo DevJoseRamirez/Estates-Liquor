@@ -1,240 +1,218 @@
 {% comment %}
-  One mega panel, for one top-level desktop menu item.
+  One "Link Columns" mega panel, for one top-level desktop menu item: link
+  columns on the left, image cards filling the rest, a shop-all strip below.
 
   The link columns come from the Shopify menu: the item's children are the
-  column headings and their children the links under them. An item whose
-  children have no children of their own has nothing to split into columns, so
-  its children become one list under the item's own title, flowed across the
-  panel in up to four columns, with a "View All" link at the end.
+  column headings and their children the links under them. Children with no
+  links of their own (or just one) would make near-empty columns, so they are
+  gathered into a single first column, headed by the block's "Loose Links
+  Heading" or the item's title.
 
-  The column footer links ("All Bourbon →"), two-column splits, the small notes
-  beside links ("Blanton's · Weller") and the featured tile come from the
-  matching "Mega Menu · Link Columns" block, since none exist in a Shopify menu.
-  The featured tile can be a product, which fills in its image, title, price
-  and link; anything typed into the block overrides those.
+  The cards, two-column splits and hidden links come from the matching "Mega
+  Menu · Link Columns" block, since none exist in a Shopify menu.
 
   Accepts:
   - link {Object} - the top-level menu link this panel belongs to
   - block {Object} - the matching mega_panel block, or nil
   - panel_id {String} - id for the panel, referenced by the nav link
-  - has_promo {Boolean} - whether the block has featured tile content
-  - view_all_label {String} - prefix for the two-level "View All" link
+  - settings {Object} - the header section's settings, for the bottom strip
 
   Usage:
-  {% render 'CWC_header-mega', link: link, block: panel_block, panel_id: panel_id, has_promo: has_promo, view_all_label: section.settings.view_all_label %}
+  {% render 'CWC_header-mega', link: link, block: panel_block, panel_id: panel_id, settings: section.settings %}
 {% endcomment %}
 
 {%- liquid
-  assign has_columns = false
-  for child in link.links
-    if child.links.size > 0
-      assign has_columns = true
-      break
-    endif
-  endfor
-
-  # "Title | note" lines, matched against third-level link titles
-  assign note_lines = ''
-  if block != nil and block.settings.link_notes != blank
-    assign note_lines = block.settings.link_notes | newline_to_br | split: '<br />'
+  # Titles to leave out, compared as handles so quotes and spacing don't matter
+  assign hidden_keys = ','
+  if block != nil and block.settings.hide_links != blank
+    assign hidden_lines = block.settings.hide_links | newline_to_br | split: '<br />'
+    for line in hidden_lines
+      assign line_key = line | strip | handleize
+      if line_key != blank
+        assign hidden_keys = hidden_keys | append: line_key | append: ','
+      endif
+    endfor
   endif
 
-  assign promo_product = nil
-  if block != nil and block.settings.promo_product != blank
-    assign promo_product = block.settings.promo_product
-  endif
+  assign loose_count = 0
+  assign split_count = 0
 -%}
+
+{%- capture loose_links -%}
+  {%- for child in link.links -%}
+    {%- liquid
+      if child.links.size > 1
+        continue
+      endif
+      assign item = child
+      if child.links.size == 1
+        assign item = child.links.first
+      endif
+      assign item_key = item.title | handleize | prepend: ',' | append: ','
+      if hidden_keys contains item_key
+        continue
+      endif
+      assign loose_count = loose_count | plus: 1
+    -%}
+    <li>
+      <a
+        href="{{ item.url }}"
+        class="cwc_header__mega-link{% if item.active %} cwc_header__mega-link--active{% endif %}"
+        {% if item.current %}aria-current="page"{% endif %}
+      >
+        {{- item.title | escape -}}
+      </a>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture columns_markup -%}
+  {%- if loose_count > 0 -%}
+    {%- liquid
+      assign loose_heading = link.title
+      if block != nil and block.settings.loose_heading != blank
+        assign loose_heading = block.settings.loose_heading
+      endif
+    -%}
+    <div class="cwc_header__mega-col">
+      <span class="cwc_header__mega-heading">{{ loose_heading | escape }}</span>
+      <ul class="cwc_header__mega-list">
+        {{ loose_links }}
+      </ul>
+    </div>
+  {%- endif -%}
+
+  {%- for child in link.links -%}
+    {%- liquid
+      if child.links.size < 2
+        continue
+      endif
+
+      assign visible = 0
+      for grandchild in child.links
+        assign item_key = grandchild.title | handleize | prepend: ',' | append: ','
+        unless hidden_keys contains item_key
+          assign visible = visible | plus: 1
+        endunless
+      endfor
+
+      assign col_split = false
+      if block != nil
+        assign key = 'col' | append: forloop.index | append: '_split'
+        assign col_split = block.settings[key]
+      endif
+      if col_split
+        assign split_count = split_count | plus: 1
+      endif
+      assign rows = visible | plus: 1 | divided_by: 2
+    -%}
+    <div class="cwc_header__mega-col">
+      {%- if child.url != blank and child.url != '#' -%}
+        <a href="{{ child.url }}" class="cwc_header__mega-heading">{{ child.title | escape }}</a>
+      {%- else -%}
+        <span class="cwc_header__mega-heading">{{ child.title | escape }}</span>
+      {%- endif -%}
+
+      <ul
+        class="cwc_header__mega-list{% if col_split %} cwc_header__mega-list--split{% endif %}"
+        {% if col_split %}style="--mega-rows: {{ rows }};"{% endif %}
+      >
+        {%- for grandchild in child.links -%}
+          {%- liquid
+            assign item_key = grandchild.title | handleize | prepend: ',' | append: ','
+            if hidden_keys contains item_key
+              continue
+            endif
+          -%}
+          <li>
+            <a
+              href="{{ grandchild.url }}"
+              class="cwc_header__mega-link{% if grandchild.active %} cwc_header__mega-link--active{% endif %}"
+              {% if grandchild.current %}aria-current="page"{% endif %}
+            >
+              {{- grandchild.title | escape -}}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture cards_markup -%}
+  {%- if block != nil -%}
+    {%- for i in (1..4) -%}
+      {%- liquid
+        assign key = 'card' | append: i | append: '_collection'
+        assign card_collection = block.settings[key]
+        assign key = 'card' | append: i | append: '_image'
+        assign card_image = block.settings[key]
+        assign key = 'card' | append: i | append: '_photo'
+        assign card_photo = block.settings[key]
+        assign key = 'card' | append: i | append: '_title'
+        assign card_title = block.settings[key]
+        assign key = 'card' | append: i | append: '_text'
+        assign card_text = block.settings[key]
+        assign key = 'card' | append: i | append: '_link'
+        assign card_link = block.settings[key]
+
+        # The collection fills in whatever isn't set by hand. Its featured
+        # image is its own image, or its first product's.
+        if card_collection != blank
+          assign card_title = card_title | default: card_collection.title
+          assign card_link = card_link | default: card_collection.url
+          if card_image == blank
+            assign card_image = card_collection.featured_image
+          endif
+        endif
+        if card_title == blank or card_link == blank
+          continue
+        endif
+      -%}
+      <li>
+        <a href="{{ card_link }}" class="cwc_header__mega-card">
+          <span class="cwc_header__mega-card-media{% if card_photo %} cwc_header__mega-card-media--photo{% endif %}">
+            {%- if card_image != blank -%}
+              {{
+                card_image
+                | image_url: width: 800
+                | image_tag:
+                  class: 'cwc_header__mega-card-image',
+                  alt: '',
+                  loading: 'lazy',
+                  widths: '300, 450, 600, 800',
+                  sizes: '300px'
+              }}
+            {%- endif -%}
+          </span>
+          <span class="cwc_header__mega-card-title">{{ card_title | escape }}</span>
+          {%- if card_text != blank -%}
+            <span class="cwc_header__mega-card-text">{{ card_text | escape }}</span>
+          {%- endif -%}
+        </a>
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign cards_markup = cards_markup | strip -%}
 
 <div
   id="{{ panel_id }}"
-  class="cwc_header__mega"
+  class="cwc_header__mega{% if split_count > 1 %} cwc_header__mega--wide{% endif %}"
   data-cwc-mega
   {% if block != nil %}{{ block.shopify_attributes }}{% endif %}
 >
   <div class="cwc_header__container cwc_header__mega-inner">
-    {%- if link.links.size > 0 -%}
-      <div class="cwc_header__mega-columns">
-        {%- if has_columns -%}
-          {%- for child in link.links -%}
-            {%- liquid
-              assign footer_label = nil
-              assign footer_url = child.url
-              if block != nil
-                assign key = 'col' | append: forloop.index | append: '_label'
-                assign footer_label = block.settings[key]
-                assign key = 'col' | append: forloop.index | append: '_link'
-                assign footer_url = block.settings[key] | default: child.url
-              endif
-              assign col_split = false
-              if block != nil
-                assign key = 'col' | append: forloop.index | append: '_split'
-                assign col_split = block.settings[key]
-              endif
-            -%}
-            <div class="cwc_header__mega-col{% if col_split %} cwc_header__mega-col--split{% endif %}">
-              {%- if child.url != blank and child.url != '#' -%}
-                <a href="{{ child.url }}" class="cwc_header__mega-heading">{{ child.title | escape }}</a>
-              {%- else -%}
-                <span class="cwc_header__mega-heading">{{ child.title | escape }}</span>
-              {%- endif -%}
+    <div class="cwc_header__mega-columns">
+      {{ columns_markup }}
+    </div>
 
-              {%- if child.links.size > 0 -%}
-                <ul class="cwc_header__mega-list{% if col_split %} cwc_header__mega-list--split{% endif %}">
-                  {%- for grandchild in child.links -%}
-                    {%- liquid
-                      assign link_note = ''
-                      if note_lines != ''
-                        assign gc_key = grandchild.title | downcase | strip
-                        for line in note_lines
-                          assign parts = line | split: '|'
-                          assign line_key = parts.first | downcase | strip
-                          if line_key == gc_key and parts.size > 1
-                            assign link_note = parts.last | strip
-                            break
-                          endif
-                        endfor
-                      endif
-                    -%}
-                    <li>
-                      <a
-                        href="{{ grandchild.url }}"
-                        class="cwc_header__mega-link{% if grandchild.active %} cwc_header__mega-link--active{% endif %}"
-                        {% if grandchild.current %}aria-current="page"{% endif %}
-                      >
-                        {{- grandchild.title | escape -}}
-                      </a>
-                      {%- if link_note != blank -%}
-                        <span class="cwc_header__mega-note">{{ link_note | escape }}</span>
-                      {%- endif -%}
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              {%- endif -%}
-
-              {%- if footer_label != blank -%}
-                <div class="cwc_header__mega-foot">
-                  <a href="{{ footer_url }}" class="cwc_header__mega-all">
-                    {{- footer_label | escape }} <span aria-hidden="true">&rarr;</span>
-                  </a>
-                </div>
-              {%- endif -%}
-            </div>
-          {%- endfor -%}
-        {%- else -%}
-          {%- liquid
-            assign footer_label = nil
-            assign footer_url = link.url
-            if block != nil
-              assign footer_label = block.settings.col1_label
-              assign footer_url = block.settings.col1_link | default: link.url
-            endif
-            if footer_label == blank and view_all_label != blank
-              assign footer_label = view_all_label | append: ' ' | append: link.title
-            endif
-          -%}
-          <div class="cwc_header__mega-col cwc_header__mega-col--flow">
-            <span class="cwc_header__mega-heading">{{ link.title | escape }}</span>
-            <ul class="cwc_header__mega-list cwc_header__mega-list--flow">
-              {%- for child in link.links -%}
-                <li>
-                  <a
-                    href="{{ child.url }}"
-                    class="cwc_header__mega-link{% if child.active %} cwc_header__mega-link--active{% endif %}"
-                    {% if child.current %}aria-current="page"{% endif %}
-                  >
-                    {{- child.title | escape -}}
-                  </a>
-                </li>
-              {%- endfor -%}
-            </ul>
-
-            {%- if footer_label != blank -%}
-              <div class="cwc_header__mega-foot">
-                <a href="{{ footer_url }}" class="cwc_header__mega-all">
-                  {{- footer_label | escape }} <span aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
-            {%- endif -%}
-          </div>
-        {%- endif -%}
-      </div>
-    {%- endif -%}
-
-    {%- if has_promo -%}
-      {%- liquid
-        assign promo_link = block.settings.promo_link
-        assign promo_image = block.settings.promo_image
-        assign promo_heading = block.settings.promo_heading
-        assign promo_dark = false
-        if block.settings.promo_style == 'dark'
-          assign promo_dark = true
-        endif
-        if promo_product != nil
-          if promo_link == blank
-            assign promo_link = promo_product.url
-          endif
-          if promo_image == blank
-            assign promo_image = promo_product.featured_image
-          endif
-          if promo_heading == blank
-            assign promo_heading = promo_product.title
-          endif
-        endif
-      -%}
-      {%- if promo_link != blank -%}
-        <a href="{{ promo_link }}" class="cwc_header__mega-promo{% if promo_dark %} cwc_header__mega-promo--dark{% endif %}">
-      {%- else -%}
-        <div class="cwc_header__mega-promo{% if promo_dark %} cwc_header__mega-promo--dark{% endif %}">
-      {%- endif -%}
-
-        {%- if block.settings.promo_eyebrow != blank -%}
-          <span class="cwc_header__mega-promo-eyebrow">{{ block.settings.promo_eyebrow | escape }}</span>
-        {%- endif -%}
-
-        {%- if promo_image != blank -%}
-          <span class="cwc_header__mega-promo-media">
-            {{
-              promo_image
-              | image_url: width: 600
-              | image_tag:
-                class: 'cwc_header__mega-promo-image',
-                alt: '',
-                loading: 'lazy',
-                widths: '300, 450, 600',
-                sizes: '280px'
-            }}
-            {%- if block.settings.promo_label != blank -%}
-              <span class="cwc_header__mega-promo-label">{{ block.settings.promo_label | escape }}</span>
-            {%- endif -%}
-          </span>
-        {%- elsif block.settings.promo_label != blank -%}
-          <span class="cwc_header__mega-promo-label cwc_header__mega-promo-label--inline">{{ block.settings.promo_label | escape }}</span>
-        {%- endif -%}
-
-        <span class="cwc_header__mega-promo-body">
-          {%- if promo_heading != blank -%}
-            <span class="cwc_header__mega-promo-title">{{ promo_heading | escape }}</span>
-          {%- endif -%}
-          {%- if block.settings.promo_text != blank -%}
-            <span class="cwc_header__mega-promo-text">{{ block.settings.promo_text | escape }}</span>
-          {%- endif -%}
-          {%- if promo_product != nil or block.settings.promo_cta != blank -%}
-            <span class="cwc_header__mega-promo-foot">
-              {%- if promo_product != nil -%}
-                <span class="cwc_header__mega-promo-price">{{ promo_product.price | money }}</span>
-              {%- endif -%}
-              {%- if block.settings.promo_cta != blank -%}
-                <span class="cwc_header__mega-promo-cta">{{ block.settings.promo_cta | escape }}</span>
-              {%- endif -%}
-            </span>
-          {%- endif -%}
-        </span>
-
-      {%- if promo_link != blank -%}
-        </a>
-      {%- else -%}
-        </div>
-      {%- endif -%}
+    {%- if cards_markup != blank -%}
+      <ul class="cwc_header__mega-cards" role="list">
+        {{ cards_markup }}
+      </ul>
     {%- endif -%}
   </div>
+
+  {% render 'CWC_header-mega-strip', link: link, block: block, settings: settings %}
 </div>

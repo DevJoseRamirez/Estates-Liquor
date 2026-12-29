@@ -1,0 +1,56 @@
+{% comment %}
+  Bottom strip of a mega panel: a "Shop All ..." button for the open menu item
+  on the left, the same quick links in every panel on the right.
+
+  Accepts:
+  - link {Object} - the top-level menu link the panel belongs to
+  - block {Object} - the panel's mega block, or nil
+  - settings {Object} - the header section's settings
+
+  Usage:
+  {% render 'CWC_header-mega-strip', link: link, block: block, settings: settings %}
+{% endcomment %}
+
+{%- liquid
+  assign shop_label = ''
+  assign shop_link = link.url
+  if block != nil
+    assign shop_label = block.settings.shop_label
+    assign shop_link = block.settings.shop_link | default: link.url
+  endif
+  if shop_label == blank and settings.shop_all_label != blank
+    assign shop_label = settings.shop_all_label | append: ' ' | append: link.title
+  endif
+-%}
+
+{%- capture quick_links -%}
+  {%- for i in (1..5) -%}
+    {%- liquid
+      assign key = 'quick' | append: i | append: '_label'
+      assign quick_label = settings[key]
+      assign key = 'quick' | append: i | append: '_link'
+      assign quick_link = settings[key]
+    -%}
+    {%- if quick_label != blank and quick_link != blank -%}
+      <li><a href="{{ quick_link }}" class="cwc_header__mega-quick">{{ quick_label | escape }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign quick_links = quick_links | strip -%}
+
+{%- if shop_label != blank or quick_links != blank -%}
+  <div class="cwc_header__mega-strip">
+    <div class="cwc_header__container cwc_header__mega-strip-inner">
+      {%- if shop_label != blank -%}
+        <a href="{{ shop_link }}" class="cwc_header__mega-button">
+          {{- shop_label | escape -}}
+        </a>
+      {%- endif -%}
+      {%- if quick_links != blank -%}
+        <ul class="cwc_header__mega-quicks" role="list">
+          {{ quick_links }}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

@@ -145,7 +145,7 @@
 {%- if review_count > 0 or request.design_mode -%}
 <section
   id="cwc_review-strip-{{ section.id }}"
-  class="cwc_review-strip{% if section.settings.show_borders %} cwc_review-strip--borders{% endif %}{% if section.settings.edge_fade %} cwc_review-strip--fade{% endif %}{% if section.settings.card_layout == 'stacked' %} cwc_review-strip--stacked{% endif %}"
+  class="cwc_review-strip{% if section.settings.show_borders %} cwc_review-strip--borders{% endif %}{% if section.settings.edge_fade %} cwc_review-strip--fade{% endif %}{% if section.settings.card_layout == 'stacked' %} cwc_review-strip--stacked{% endif %}{% if section.settings.mobile_style == 'single' %} cwc_review-strip--m-single{% endif %}{% if section.settings.desktop_style == 'group' %} cwc_review-strip--d-group{% endif %}"
   style="--loop-duration: {{ loop_seconds }}s;"
 >
   {% comment %} Section Header: title, then the star rating and review total {% endcomment %}
@@ -217,6 +217,114 @@
       track.style.animationDelay = '-' + (Math.random() * seconds).toFixed(2) + 's';
     })();
   </script>
+
+  {% if section.settings.mobile_style == 'single' or section.settings.desktop_style == 'group' %}
+    {% comment %}
+      Paged reviews: one at a time on mobile, a few at a time on larger
+      screens. Fades to the next page on a timer; hover pauses it, a sideways
+      swipe moves it by hand. Without JS the first page simply stays up.
+    {% endcomment %}
+    <script>
+      (function () {
+        var section = document.getElementById('cwc_review-strip-{{ section.id }}');
+        var list = section && section.querySelector('.cwc_review-strip__list');
+        if (!list) return;
+        var cards = list.querySelectorAll('.cwc_review-strip__card:not([aria-hidden="true"])');
+
+        var ACTIVE = 'cwc_review-strip__card--active';
+        var LAST = 'cwc_review-strip__card--last';
+        var mobile = window.matchMedia('(max-width: 768px)');
+        var tablet = window.matchMedia('(max-width: 991px)');
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var mobilePaged = {{ section.settings.mobile_style | default: 'scroll' | json }} === 'single';
+        var desktopPaged = {{ section.settings.desktop_style | default: 'scroll' | json }} === 'group';
+        var mobileWait = {{ section.settings.mobile_interval | default: 5 }} * 1000;
+        var desktopWait = {{ section.settings.desktop_interval | default: 8 }} * 1000;
+        var desktopCount = {{ section.settings.desktop_count | default: 3 }};
+        var start = Math.floor(Math.random() * cards.length);
+        var timer = null;
+        var hovered = false;
+        var startX = 0;
+        var startY = 0;
+
+        // Reviews per page at this screen size; 0 = the scrolling row is in use
+        function perPage() {
+          if (mobile.matches) return mobilePaged ? 1 : 0;
+          if (!desktopPaged) return 0;
+          return Math.min(tablet.matches ? 2 : desktopCount, cards.length);
+        }
+
+        function show(next) {
+          var per = perPage() || 1;
+          start = (next + cards.length) % cards.length;
+          cards.forEach(function (card) { card.classList.remove(ACTIVE, LAST); });
+          for (var i = 0; i < per; i++) {
+            var card = cards[(start + i) % cards.length];
+            card.style.setProperty('--slot', i + 1);
+            card.classList.add(ACTIVE);
+            if (i === per - 1) card.classList.add(LAST);
+          }
+          list.style.setProperty('--rs-per', per);
+        }
+
+        function stop() {
+          clearInterval(timer);
+          timer = null;
+        }
+
+        function play() {
+          stop();
+          var per = perPage();
+          if (!per || cards.length <= per || hovered || reduced.matches || document.hidden) return;
+          timer = setInterval(function () {
+            if (!section.isConnected) return stop();
+            show(start + per);
+          }, mobile.matches ? mobileWait : desktopWait);
+        }
+
+        // Screen size changed: drop old column spots so no extra columns stay open
+        function reset() {
+          cards.forEach(function (card) { card.style.removeProperty('--slot'); });
+          show(start);
+          play();
+        }
+
+        reset();
+        list.classList.add('cwc_review-strip__list--ready');
+
+        mobile.addEventListener('change', reset);
+        tablet.addEventListener('change', reset);
+        document.addEventListener('visibilitychange', play);
+
+        list.addEventListener('pointerenter', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          hovered = true;
+          stop();
+        });
+        list.addEventListener('pointerleave', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          hovered = false;
+          play();
+        });
+
+        list.addEventListener('touchstart', function (e) {
+          stop();
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }, { passive: true });
+        list.addEventListener('touchend', function (e) {
+          var per = perPage();
+          var dx = e.changedTouches[0].clientX - startX;
+          var dy = e.changedTouches[0].clientY - startY;
+          if (per && cards.length > per && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            show(start + (dx < 0 ? per : -per));
+          }
+          play();
+        });
+        list.addEventListener('touchcancel', play);
+      })();
+    </script>
+  {% endif %}
 {% endif %}
 {%- endif -%}
 
@@ -324,10 +432,62 @@
       "label": "Scroll Speed",
       "info": "Seconds each review takes to pass. Lower is faster. Pauses on hover.",
       "min": 3,
-      "max": 15,
+      "max": 30,
       "step": 1,
       "unit": "s",
       "default": 10
+    },
+    {
+      "type": "select",
+      "id": "desktop_style",
+      "label": "Desktop Style",
+      "options": [
+        { "value": "scroll", "label": "Scrolling row" },
+        { "value": "group", "label": "A few reviews at a time" }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "range",
+      "id": "desktop_count",
+      "label": "Desktop Reviews At A Time",
+      "info": "Tablets show two",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "desktop_interval",
+      "label": "Desktop Time Per Group",
+      "info": "Used when Desktop Style is a few reviews at a time. Pauses on hover.",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "unit": "s",
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "mobile_style",
+      "label": "Mobile Style",
+      "options": [
+        { "value": "scroll", "label": "Scrolling row (same as desktop)" },
+        { "value": "single", "label": "One review at a time" }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "range",
+      "id": "mobile_interval",
+      "label": "Mobile Time Per Review",
+      "info": "Used when Mobile Style is one review at a time",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "default": 5
     },
     {
       "type": "select",

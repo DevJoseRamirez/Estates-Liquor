@@ -51,6 +51,38 @@
   elsif layout == 'slight_left' and panel_count == 2
     assign grid_class = ' cwc_promo-hero__grid--slight-left'
   endif
+
+  comment
+    Split cards: copy on a solid ground with the photo fading into it. The wide
+    card of a two-panel layout puts the photo beside the copy; narrow and
+    equal cards put it under the copy. Mobile: photo on top.
+  endcomment
+  assign is_split = false
+  assign split_wide = 0
+  if section.settings.card_style == 'split'
+    assign is_split = true
+    assign is_featured = false
+    assign grid_class = ' cwc_promo-hero__grid--split'
+    assign photo_blend = section.settings.photo_blend | default: 'fade'
+    if photo_blend != 'fade'
+      assign grid_class = grid_class | append: ' cwc_promo-hero__grid--open cwc_promo-hero__grid--blend-' | append: photo_blend
+    endif
+    if panel_count == 1
+      assign split_wide = 1
+    elsif panel_count == 2
+      case layout
+        when 'equal'
+          assign split_wide = 0
+        when 'wide_right', 'featured_right'
+          assign split_wide = 2
+        else
+          assign split_wide = 1
+      endcase
+    elsif panel_count > 2
+      assign col_count = panel_count | at_most: 3
+      assign grid_cols = 'repeat(' | append: col_count | append: ', 1fr)'
+    endif
+  endif
 -%}
 
 {% style %}
@@ -61,6 +93,7 @@
     --panel-gap: {{ section.settings.panel_gap | default: 10 }}px;
     --panel-height: {{ section.settings.desktop_height | default: 590 }}px;
     --panel-height-mobile: {{ section.settings.mobile_height | default: 460 }}px;
+    --card-bg: {{ section.settings.card_bg_color | default: '#13241C' }};
     --panel-radius: {{ section.settings.border_radius | default: 0 }}px;
   }
 {% endstyle %}
@@ -80,6 +113,10 @@
                 assign mobile_image = block.settings.image_mobile
                 if desktop_image == blank
                   assign desktop_image = mobile_image
+                endif
+                # Split cards use one image at every size
+                if is_split
+                  assign mobile_image = blank
                 endif
 
                 assign img_alt = block.settings.alt_text | default: desktop_image.alt | default: 'Promotion' | escape
@@ -114,15 +151,18 @@
 
               <div
                 id="cwc_promo-hero-panel-{{ block.id }}"
-                class="cwc_promo-hero__panel cwc_promo-hero__panel--{{ block.settings.content_position | default: 'middle-left' }} cwc_promo-hero__panel--badge-{{ block.settings.badge_position | default: 'bottom-right' }} cwc_promo-hero__panel--overlay-{{ overlay_style }}{% if is_featured %}{% if forloop.first %} cwc_promo-hero__panel--featured{% else %} cwc_promo-hero__panel--side{% endif %}{% endif %}"
-                style="--panel-text: {{ block.settings.text_color | default: '#ffffff' }}; --panel-overlay: {{ block.settings.overlay_color | default: '#000000' }}; --panel-overlay-opacity: {{ overlay }}; --panel-overlay-fade: {{ block.settings.overlay_reach | default: 20 }}%; --panel-eyebrow: {{ block.settings.eyebrow_color | default: '#E9A23B' }}; --panel-highlight: {{ block.settings.bold_color | default: '#E9A23B' }}; --btn-bg: {{ block.settings.button_bg_color | default: '#E9A23B' }}; --btn-text: {{ block.settings.button_text_color | default: '#13241C' }}; --btn-hover-bg: {{ block.settings.button_hover_color | default: '#D68F27' }}; --badge-width: {{ block.settings.badge_width | default: 180 }}px;"
+                class="cwc_promo-hero__panel cwc_promo-hero__panel--{{ block.settings.content_position | default: 'middle-left' }} cwc_promo-hero__panel--badge-{{ block.settings.badge_position | default: 'bottom-right' }} cwc_promo-hero__panel--overlay-{{ overlay_style }}{% if is_split and forloop.index == split_wide %} cwc_promo-hero__panel--wide{% endif %}{% if is_featured %}{% if forloop.first %} cwc_promo-hero__panel--featured{% else %} cwc_promo-hero__panel--side{% endif %}{% endif %}"
+                style="--panel-text: {{ block.settings.text_color | default: '#ffffff' }}; --panel-overlay: {{ block.settings.overlay_color | default: '#000000' }}; --panel-overlay-opacity: {{ overlay }}; --panel-overlay-fade: {{ block.settings.overlay_reach | default: 20 }}%; --panel-eyebrow: {{ block.settings.eyebrow_color | default: '#E9A23B' }}; --panel-highlight: {{ block.settings.bold_color | default: '#E9A23B' }}; --btn-bg: {{ block.settings.button_bg_color | default: '#E9A23B' }}; --btn-text: {{ block.settings.button_text_color | default: '#13241C' }}; --btn-hover-bg: {{ block.settings.button_hover_color | default: '#D68F27' }}; --badge-width: {{ block.settings.badge_width | default: 180 }}px;{% if block.settings.card_color != blank %} --card-bg: {{ block.settings.card_color }};{% endif %}"
                 {{ block.shopify_attributes }}
               >
                 {%- if whole_link -%}
                   <a class="cwc_promo-hero__panel-link" href="{{ panel_link }}" aria-label="{{ block.settings.button_label | default: img_alt | escape }}"></a>
                 {%- endif -%}
 
-                <div class="cwc_promo-hero__media">
+                <div
+                  class="cwc_promo-hero__media"
+                  {% if is_split and photo_blend != 'fade' and desktop_image != blank %}style="--photo-strip: url('{{ desktop_image | image_url: width: 300 }}');"{% endif %}
+                >
                   {%- if desktop_image != blank -%}
                     <picture class="cwc_promo-hero__picture">
                       {%- if mobile_image != blank -%}
@@ -167,7 +207,9 @@
                       {{ placeholder_name | placeholder_svg_tag: 'cwc_promo-hero__placeholder-svg' | replace: '<svg', '<svg preserveAspectRatio="xMidYMid slice"' }}
                     </div>
                   {%- endif -%}
-                  <span class="cwc_promo-hero__overlay" aria-hidden="true"></span>
+                  {%- unless is_split -%}
+                    <span class="cwc_promo-hero__overlay" aria-hidden="true"></span>
+                  {%- endunless -%}
                 </div>
 
                 <div class="cwc_promo-hero__content">
@@ -239,6 +281,14 @@
                       loading="lazy"
                     >
                   </div>
+                {%- elsif block.settings.badge_value != blank -%}
+                  <div class="cwc_promo-hero__badge cwc_promo-hero__badge--text">
+                    <div class="cwc_promo-hero__badge-ring">
+                      {%- if block.settings.badge_line_1 != blank -%}<span class="cwc_promo-hero__badge-line">{{ block.settings.badge_line_1 | escape }}</span>{%- endif -%}
+                      <span class="cwc_promo-hero__badge-value">{{ block.settings.badge_value | escape }}</span>
+                      {%- if block.settings.badge_line_2 != blank -%}<span class="cwc_promo-hero__badge-line">{{ block.settings.badge_line_2 | escape }}</span>{%- endif -%}
+                    </div>
+                  </div>
                 {%- endif -%}
               </div>
           {%- endcase -%}
@@ -275,6 +325,36 @@
       ],
       "default": "featured_left",
       "info": "Featured: the first panel is large and every other panel stacks beside it (best with 3–5 panels). Wide/narrow applies to two panels; three or more side-by-side panels are equal columns, three per row."
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card Style",
+      "options": [
+        { "value": "overlay", "label": "Text over the photo" },
+        { "value": "split", "label": "Text on solid color, photo fades in" }
+      ],
+      "default": "overlay",
+      "info": "Solid color: the wide card has its photo beside the text, other cards have it below. On mobile the photo sits on top. Uses the Desktop Image only (2000 x 1000px, subject on the right) and ignores the overlay and height settings."
+    },
+    {
+      "type": "select",
+      "id": "photo_blend",
+      "label": "Photo Blend",
+      "info": "Only for the solid color card style. None and Dark gradient let the photo fill the wide card.",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "dark", "label": "Dark gradient behind the copy" },
+        { "value": "fade", "label": "Fade into the card color" }
+      ],
+      "default": "fade"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Color",
+      "default": "#13241C",
+      "visible_if": "{{ section.settings.card_style == 'split' }}"
     },
     {
       "type": "range",
@@ -464,6 +544,12 @@
         },
         {
           "type": "color",
+          "id": "card_color",
+          "label": "Card Color",
+          "info": "Solid color style only. Leave empty to use the section's Card Color."
+        },
+        {
+          "type": "color",
           "id": "text_color",
           "label": "Text Color",
           "default": "#ffffff"
@@ -570,6 +656,23 @@
           "id": "badge",
           "label": "Badge Graphic",
           "info": "Optional stamp such as \"Up to 60% off\" or \"Free gift\". Use a transparent PNG or SVG."
+        },
+        {
+          "type": "text",
+          "id": "badge_line_1",
+          "label": "Text Badge: Top Line",
+          "info": "A round yellow badge made from text. Shows when Badge Value is filled in and no Badge Graphic is picked."
+        },
+        {
+          "type": "text",
+          "id": "badge_value",
+          "label": "Text Badge: Value",
+          "info": "Short and big, such as $150 or 3+"
+        },
+        {
+          "type": "text",
+          "id": "badge_line_2",
+          "label": "Text Badge: Bottom Line"
         },
         {
           "type": "select",

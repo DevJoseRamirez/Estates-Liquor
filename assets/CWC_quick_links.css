@@ -2,7 +2,7 @@
    CWC Quick Links
    One scrolling row of collection chips. Tokens from
    _theme-styles/estates-brand-tokens.md (assets/estates-tokens.css):
-   Inter 11px 600 0.1em uppercase, 36px square chips, 1px --el-line-input,
+   Inter 13px 700 0.02em capitalize, 36px square chips, 1px --el-line-input,
    featured chip --el-dark with --el-gold text. Section colors override.
    ============================== */
 
@@ -35,6 +35,8 @@
 
 .cwc_quick-links__item {
   flex: 0 0 auto;
+  /* The theme puts a bottom margin on every li */
+  margin: 0;
 }
 
 /* === Chip === */
@@ -45,11 +47,11 @@
   box-sizing: border-box;
   padding: 0 14px;
   font-family: var(--el-font-body);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
   white-space: nowrap;
   text-decoration: none;
   color: var(--chip-text, var(--el-ink));

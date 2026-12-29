@@ -18,12 +18,9 @@
     --hover-bg: {{ section.settings.hover_bg_color | default: '#F4F0E8' }};
     --border-color: {{ section.settings.border_color | default: '#ECECE8' }};
     --menu-bg: {{ section.settings.menu_bg_color | default: '#ffffff' }};
-    --promo-bg: {{ section.settings.promo_bg_color | default: '#F4F0E8' }};
+    --strip-bg: {{ section.settings.promo_bg_color | default: '#F4F0E8' }};
     --promo-label-bg: {{ section.settings.promo_label_bg_color | default: '#13241C' }};
     --promo-label-text: {{ section.settings.promo_label_text_color | default: '#E9A23B' }};
-    --promo-dark-bg: {{ section.settings.promo_dark_bg_color | default: '#13241C' }};
-    --promo-dark-text: {{ section.settings.promo_dark_text_color | default: '#ffffff' }};
-    --promo-price: {{ section.settings.promo_price_color | default: '#E9A23B' }};
     --drawer-footer-bg: {{ section.settings.drawer_footer_bg_color | default: '#13241C' }};
     --bar-bg: {{ section.settings.bar_bg_color | default: '#13241C' }};
     --bar-text: {{ section.settings.bar_text_color | default: '#ffffff' }};
@@ -351,7 +348,7 @@
     Desktop nav. A top-level link with children opens a mega panel: its
     children become column headings and their children the links under them.
     A mega block, matched by title, picks the panel's structure: "Link
-    Columns" (column footer links, notes, featured tile) or "Product Tabs"
+    Columns" (link columns beside image cards) or "Product Tabs"
     (the children become tabs showing their collection's bottles).
   {% endcomment %}
   {% if desktop_menu != blank and desktop_menu.links.size > 0 %}
@@ -380,15 +377,8 @@
                 endif
               endfor
 
-              assign has_promo = false
-              if panel_block != nil and panel_block.type == 'mega_panel'
-                if panel_block.settings.promo_heading != blank or panel_block.settings.promo_text != blank or panel_block.settings.promo_image != blank or panel_block.settings.promo_product != blank
-                  assign has_promo = true
-                endif
-              endif
-
               assign has_panel = false
-              if link.links.size > 0 or has_promo
+              if link.links.size > 0
                 assign has_panel = true
               endif
 
@@ -408,7 +398,7 @@
                 {% endif %}
               </a>
 
-              {% if has_panel and panel_block.type == 'mega_products' and link.links.size > 0 %}
+              {% if has_panel and panel_block.type == 'mega_products' %}
                 {% render 'CWC_header-mega-products',
                   link: link,
                   block: panel_block,
@@ -419,8 +409,7 @@
                   link: link,
                   block: panel_block,
                   panel_id: panel_id,
-                  has_promo: has_promo,
-                  view_all_label: section.settings.view_all_label
+                  settings: section.settings
                 %}
               {% endif %}
             </li>
@@ -557,7 +546,7 @@
       "type": "link_list",
       "id": "main_menu",
       "label": "Desktop Menu",
-      "info": "Top level = nav links. Second level = mega panel column headings. Third level = links under each heading. A menu with only two levels shows the second level as one list across the panel."
+      "info": "Top level = nav links. Second level = mega panel column headings. Third level = links under each heading. Second-level links with nothing under them share one column."
     },
     {
       "type": "link_list",
@@ -583,7 +572,73 @@
       "id": "view_all_label",
       "label": "View All Prefix",
       "default": "View All",
-      "info": "Adds a last link to two-level panels and mobile accordions, e.g. \"View All Whiskey\". Leave blank for none."
+      "info": "Adds a last link to the mobile accordions, e.g. \"View All Whiskey\". Leave blank for none."
+    },
+    {
+      "type": "header",
+      "content": "Mega Menu Bottom Strip"
+    },
+    {
+      "type": "text",
+      "id": "shop_all_label",
+      "label": "Shop All Prefix",
+      "default": "Shop All",
+      "info": "Left side of every panel, e.g. \"Shop All Whiskey\". A mega menu block can replace the whole label."
+    },
+    {
+      "type": "text",
+      "id": "quick1_label",
+      "label": "Quick Link 1 Label",
+      "default": "New Arrivals"
+    },
+    {
+      "type": "url",
+      "id": "quick1_link",
+      "label": "Quick Link 1"
+    },
+    {
+      "type": "text",
+      "id": "quick2_label",
+      "label": "Quick Link 2 Label",
+      "default": "Best Sellers"
+    },
+    {
+      "type": "url",
+      "id": "quick2_link",
+      "label": "Quick Link 2"
+    },
+    {
+      "type": "text",
+      "id": "quick3_label",
+      "label": "Quick Link 3 Label",
+      "default": "Build-a-Box"
+    },
+    {
+      "type": "url",
+      "id": "quick3_link",
+      "label": "Quick Link 3"
+    },
+    {
+      "type": "text",
+      "id": "quick4_label",
+      "label": "Quick Link 4 Label",
+      "default": "Sale"
+    },
+    {
+      "type": "url",
+      "id": "quick4_link",
+      "label": "Quick Link 4"
+    },
+    {
+      "type": "text",
+      "id": "quick5_label",
+      "label": "Quick Link 5 Label",
+      "default": "Engraving"
+    },
+    {
+      "type": "url",
+      "id": "quick5_link",
+      "label": "Quick Link 5"
     },
     {
       "type": "header",
@@ -863,37 +918,19 @@
     {
       "type": "color",
       "id": "promo_bg_color",
-      "label": "Featured Tile Background",
+      "label": "Bottom Strip Background",
       "default": "#F4F0E8"
     },
     {
       "type": "color",
       "id": "promo_label_bg_color",
-      "label": "Featured Label Background",
+      "label": "Bottle Badge Background",
       "default": "#13241C"
     },
     {
       "type": "color",
       "id": "promo_label_text_color",
-      "label": "Featured Label Text",
-      "default": "#E9A23B"
-    },
-    {
-      "type": "color",
-      "id": "promo_dark_bg_color",
-      "label": "Dark Featured Tile Background",
-      "default": "#13241C"
-    },
-    {
-      "type": "color",
-      "id": "promo_dark_text_color",
-      "label": "Dark Featured Tile Text",
-      "default": "#ffffff"
-    },
-    {
-      "type": "color",
-      "id": "promo_price_color",
-      "label": "Dark Featured Tile Price",
+      "label": "Bottle Badge Text",
       "default": "#E9A23B"
     },
     {
@@ -973,21 +1010,19 @@
         },
         {
           "type": "header",
-          "content": "Column Footer Links"
+          "content": "Links"
         },
         {
-          "type": "paragraph",
-          "content": "Optional link under each column, e.g. \"All Bourbon\". Leave the label blank for no link. The link defaults to the column heading's page. \"Split\" flows a long column's links into two columns."
+          "type": "textarea",
+          "id": "hide_links",
+          "label": "Hide Links",
+          "info": "One title per line. Leaves these menu links out of this desktop panel; the mobile menu still shows them."
         },
         {
           "type": "text",
-          "id": "col1_label",
-          "label": "Column 1 Label"
-        },
-        {
-          "type": "url",
-          "id": "col1_link",
-          "label": "Column 1 Link"
+          "id": "loose_heading",
+          "label": "Loose Links Heading",
+          "info": "Heads the column of second-level links that have nothing under them, e.g. Shop Gifts. Uses the menu item title when blank."
         },
         {
           "type": "checkbox",
@@ -996,46 +1031,16 @@
           "default": false
         },
         {
-          "type": "text",
-          "id": "col2_label",
-          "label": "Column 2 Label"
-        },
-        {
-          "type": "url",
-          "id": "col2_link",
-          "label": "Column 2 Link"
-        },
-        {
           "type": "checkbox",
           "id": "col2_split",
           "label": "Split Column 2 In Two",
           "default": false
         },
         {
-          "type": "text",
-          "id": "col3_label",
-          "label": "Column 3 Label"
-        },
-        {
-          "type": "url",
-          "id": "col3_link",
-          "label": "Column 3 Link"
-        },
-        {
           "type": "checkbox",
           "id": "col3_split",
           "label": "Split Column 3 In Two",
           "default": false
-        },
-        {
-          "type": "text",
-          "id": "col4_label",
-          "label": "Column 4 Label"
-        },
-        {
-          "type": "url",
-          "id": "col4_link",
-          "label": "Column 4 Link"
         },
         {
           "type": "checkbox",
@@ -1045,80 +1050,166 @@
         },
         {
           "type": "header",
-          "content": "Link Notes"
-        },
-        {
-          "type": "textarea",
-          "id": "link_notes",
-          "label": "Notes Beside Links",
-          "info": "One per line: link title | note. E.g. Buffalo Trace | Blanton's · Weller · E.H. Taylor"
-        },
-        {
-          "type": "header",
-          "content": "Featured Tile"
-        },
-        {
-          "type": "select",
-          "id": "promo_style",
-          "label": "Style",
-          "options": [
-            {
-              "value": "light",
-              "label": "Light tint"
-            },
-            {
-              "value": "dark",
-              "label": "Dark"
-            }
-          ],
-          "default": "light"
-        },
-        {
-          "type": "product",
-          "id": "promo_product",
-          "label": "Product",
-          "info": "Optional. Fills the image, heading, price and link. Anything set below overrides it."
+          "content": "Bottom Strip"
         },
         {
           "type": "text",
-          "id": "promo_eyebrow",
-          "label": "Eyebrow",
-          "info": "Small line above the tile, e.g. Featured · Buffalo Trace"
-        },
-        {
-          "type": "image_picker",
-          "id": "promo_image",
-          "label": "Image",
-          "info": "A bottle shot works best. Shown whole, never cropped. Uses the product image when blank."
-        },
-        {
-          "type": "text",
-          "id": "promo_label",
-          "label": "Label",
-          "default": "Just Listed"
-        },
-        {
-          "type": "text",
-          "id": "promo_heading",
-          "label": "Heading",
-          "default": "New Allocated Arrivals",
-          "info": "Uses the product title when blank."
-        },
-        {
-          "type": "text",
-          "id": "promo_text",
-          "label": "Text",
-          "default": "Fresh drops from the vault, while they last."
-        },
-        {
-          "type": "text",
-          "id": "promo_cta",
-          "label": "Button Label",
-          "default": "Shop Now"
+          "id": "shop_label",
+          "label": "Shop All Label",
+          "info": "Replaces the default, e.g. Shop All Allocated"
         },
         {
           "type": "url",
-          "id": "promo_link",
+          "id": "shop_link",
+          "label": "Shop All Link",
+          "info": "Defaults to the menu item's page."
+        },
+        {
+          "type": "header",
+          "content": "Card 1"
+        },
+        {
+          "type": "collection",
+          "id": "card1_collection",
+          "label": "Collection",
+          "info": "Fills the image, title and link. Anything set below overrides it."
+        },
+        {
+          "type": "image_picker",
+          "id": "card1_image",
+          "label": "Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "card1_photo",
+          "label": "Fill Card With Image",
+          "info": "On for lifestyle photos. Off for bottle shots, shown whole.",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "card1_title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "card1_text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "card1_link",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Card 2"
+        },
+        {
+          "type": "collection",
+          "id": "card2_collection",
+          "label": "Collection",
+          "info": "Fills the image, title and link. Anything set below overrides it."
+        },
+        {
+          "type": "image_picker",
+          "id": "card2_image",
+          "label": "Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "card2_photo",
+          "label": "Fill Card With Image",
+          "info": "On for lifestyle photos. Off for bottle shots, shown whole.",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "card2_title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "card2_text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "card2_link",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Card 3"
+        },
+        {
+          "type": "collection",
+          "id": "card3_collection",
+          "label": "Collection",
+          "info": "Fills the image, title and link. Anything set below overrides it."
+        },
+        {
+          "type": "image_picker",
+          "id": "card3_image",
+          "label": "Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "card3_photo",
+          "label": "Fill Card With Image",
+          "info": "On for lifestyle photos. Off for bottle shots, shown whole.",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "card3_title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "card3_text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "card3_link",
+          "label": "Link"
+        },
+        {
+          "type": "header",
+          "content": "Card 4"
+        },
+        {
+          "type": "collection",
+          "id": "card4_collection",
+          "label": "Collection",
+          "info": "Fills the image, title and link. Anything set below overrides it."
+        },
+        {
+          "type": "image_picker",
+          "id": "card4_image",
+          "label": "Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "card4_photo",
+          "label": "Fill Card With Image",
+          "info": "On for lifestyle photos. Off for bottle shots, shown whole.",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "card4_title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "card4_text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "card4_link",
           "label": "Link"
         }
       ]

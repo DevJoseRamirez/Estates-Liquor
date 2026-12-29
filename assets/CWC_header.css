@@ -23,7 +23,7 @@
   --hd-icon-size: 44px;
   --hd-search-height: 48px;
   --hd-nav-pad-x: 14px;
-  --hd-nav-tracking: 0.16em;
+  --hd-nav-tracking: 0.14em;
   --hd-top-height: 0px;
   /* Scroll motion: one soft ease-out shared by every moving piece */
   --hd-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -717,6 +717,8 @@
 
 .cwc_header__nav-item--open .cwc_header__chevron {
   margin-top: 3px;
+  color: var(--highlight-color);
+  opacity: 1;
   transform: rotate(-135deg);
 }
 
@@ -747,8 +749,8 @@
   margin-top: 1px;
   background-color: var(--menu-bg);
   color: var(--text-color);
-  border-bottom: 1px solid var(--hd-line);
   border-radius: 0;
+  box-shadow: 0 10px 24px rgba(14, 27, 21, 0.1);
   /* never runs past the bottom of the screen; tall panels scroll inside (set in JS on open) */
   max-height: var(--hd-mega-max-height, none);
   overflow-y: auto;
@@ -772,58 +774,40 @@
 .cwc_header__mega-inner {
   display: flex;
   align-items: stretch;
-  gap: 40px;
-  padding-top: 32px;
-  padding-bottom: 36px;
+  gap: 48px;
+  padding-top: 30px;
+  padding-bottom: 30px;
 }
 
+/* Link columns are as wide as their links; the cards take the rest */
 .cwc_header__mega-columns {
-  flex: 1 1 auto;
-  min-width: 0;
+  flex: 0 0 auto;
   display: flex;
+  gap: 36px;
 }
 
-/* Column dividers 1px line */
 .cwc_header__mega-col {
-  flex: 1 1 0;
-  min-width: 0;
-  padding: 0 28px;
-}
-
-.cwc_header__mega-col:first-child {
-  padding-left: 0;
-}
-
-.cwc_header__mega-col+.cwc_header__mega-col {
-  border-left: 1px solid var(--border-color);
-  border: none;
+  min-width: 120px;
 }
 
 /* Column headers are eyebrows */
 .cwc_header__mega-heading {
   display: block;
-  margin: 0 0 14px;
-  padding-bottom: 12px;
+  margin: 0 0 8px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--border-color);
   font-family: var(--cwc-font-body);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.14em;
   line-height: 1.3;
   text-transform: uppercase;
   color: var(--highlight-color);
   text-decoration: none;
-  /* testing */
-  width: auto;
 }
 
 a.cwc_header__mega-heading:hover {
   color: var(--brand-color);
-}
-
-a.cwc_header__mega-heading:focus-visible {
-  outline: 2px solid var(--highlight-color);
-  outline-offset: 3px;
 }
 
 .cwc_header__mega-list {
@@ -832,26 +816,28 @@ a.cwc_header__mega-heading:focus-visible {
   list-style: none;
 }
 
-.cwc_header__mega-list li+li {
-  margin-top: 4px;
+/* The theme puts a bottom margin on every li */
+.cwc_header__mega-list li,
+.cwc_header__mega-cards li,
+.cwc_header__mega-quicks li {
+  margin: 0;
 }
 
-/* Two-level menus: one list flowed across the panel */
-.cwc_header__mega-list--flow {
-  columns: 4 160px;
-  column-gap: 40px;
-}
-
-.cwc_header__mega-list--flow li {
-  break-inside: avoid;
+/* Fills down the first column, then the second (row count set in Liquid) */
+.cwc_header__mega-list--split {
+  display: grid;
+  grid-template-rows: repeat(var(--mega-rows, 5), auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(110px, auto);
+  column-gap: 24px;
 }
 
 .cwc_header__mega-link {
-  display: inline-block;
-  padding: 5px 0;
-  color: var(--text-color);
+  display: block;
+  padding: 4px 0;
+  color: var(--hd-ink);
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 20px;
   text-decoration: none;
   transition: color 0.15s ease;
 }
@@ -864,221 +850,176 @@ a.cwc_header__mega-heading:focus-visible {
   text-underline-offset: 4px;
 }
 
-.cwc_header__mega-link:focus-visible {
+.cwc_header__mega-heading:focus-visible,
+.cwc_header__mega-link:focus-visible,
+.cwc_header__mega-card:focus-visible,
+.cwc_header__mega-all:focus-visible,
+.cwc_header__mega-quick:focus-visible {
   outline: 2px solid var(--highlight-color);
   outline-offset: 3px;
 }
 
-/* Text link: ink, 1px amber-text underline, small uppercase tracked */
-.cwc_header__mega-list li.cwc_header__mega-foot,
-div.cwc_header__mega-foot {
-  margin-top: 12px;
+/* --- Image cards ---
+   Same square tile as The Allocation's bottles: a quarter of what is left
+   beside its tabs, so every panel shows cards of one size. */
+.cwc_header__mega-cards {
+  --mega-card: clamp(176px, calc((min(100vw, 1500px) - var(--hd-gutter) * 2 - 308px) / 4), 282px);
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, var(--mega-card));
+  justify-content: end;
+  align-items: start;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cwc_header__mega-card {
+  display: flex;
+  flex-direction: column;
+  color: var(--brand-color);
+  text-decoration: none;
+}
+
+/* Same ground and bottle size as .cwc_header__mega-product-media */
+.cwc_header__mega-card-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 70% at 50% 46%, #FFFFFF 0%, #FFFFFF 38%, #E4EBE6 100%);
+}
+
+.cwc_header__mega-card-image {
+  position: absolute;
+  inset: 9%;
+  display: block;
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.3s ease;
+}
+
+.cwc_header__mega-card-media--photo .cwc_header__mega-card-image {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+.cwc_header__mega-card:hover .cwc_header__mega-card-image {
+  transform: scale(1.03);
+}
+
+.cwc_header__mega-card-title {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--cwc-font-heading);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.cwc_header__mega-card:hover .cwc_header__mega-card-title {
+  text-decoration: underline;
+  text-decoration-color: var(--highlight-color);
+  text-underline-offset: 3px;
+}
+
+.cwc_header__mega-card-text {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--hd-muted);
+}
+
+/* --- Bottom strip: shop all, quick links --- */
+.cwc_header__mega-strip {
+  background-color: var(--strip-bg);
+}
+
+.cwc_header__mega-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 30px;
+}
+
+/* Same button as The Allocation's, at the same width */
+.cwc_header__mega-strip .cwc_header__mega-button {
+  flex: 0 0 auto;
+  min-width: 220px;
+  white-space: nowrap;
 }
 
 .cwc_header__mega-all {
-  display: inline-block;
   padding-bottom: 3px;
-  border-bottom: 1px solid var(--highlight-color);
-  color: var(--hd-ink);
-  font-size: 11px;
-  font-weight: 600;
+  border-bottom: 2px solid var(--hd-amber);
+  color: var(--brand-color);
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.3;
   text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .cwc_header__mega-all:hover {
   color: var(--highlight-color);
 }
 
-.cwc_header__mega-all:focus-visible {
-  outline: 2px solid var(--highlight-color);
-  outline-offset: 3px;
+.cwc_header__mega-quicks {
+  display: flex;
+  gap: 30px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
 }
 
-/* Featured tile on tint */
-.cwc_header__mega-promo {
-  flex: 0 0 300px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 20px;
-  box-sizing: border-box;
-  background-color: var(--promo-bg);
+.cwc_header__mega-quick {
   color: var(--hd-ink);
+  font-size: 13.5px;
+  font-weight: 500;
   text-decoration: none;
-  /* testing */
-  height: max-content;
+  white-space: nowrap;
 }
 
-a.cwc_header__mega-promo:focus-visible {
-  outline: 2px solid var(--highlight-color);
-  outline-offset: 3px;
+.cwc_header__mega-quick:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--highlight-color);
+  text-underline-offset: 4px;
 }
 
-.cwc_header__mega-promo-media {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 200px;
-  padding: 16px;
-  box-sizing: border-box;
-  background-color: #ffffff;
-  border: 1px solid var(--border-color);
+@media (prefers-reduced-motion: reduce) {
+  .cwc_header__mega-card-image {
+    transition: none;
+  }
+
+  .cwc_header__mega-card:hover .cwc_header__mega-card-image {
+    transform: none;
+  }
 }
 
-.cwc_header__mega-promo-image {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+/* --- Product Tabs panel (The Allocation): its own layout, no bottom strip --- */
+.cwc_header__mega--products .cwc_header__mega-inner {
+  align-items: stretch;
+  gap: 40px;
+  padding-top: 32px;
+  padding-bottom: 36px;
 }
 
-.cwc_header__mega-promo-label {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  padding: 5px 9px;
-  background-color: var(--promo-label-bg);
-  color: var(--promo-label-text);
-  font-size: 10px;
+.cwc_header__mega--products .cwc_header__mega-heading {
+  padding-bottom: 12px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  line-height: 1;
-  text-transform: uppercase;
 }
 
-.cwc_header__mega-promo-label--inline {
-  position: static;
-  align-self: flex-start;
-}
-
-.cwc_header__mega-promo-body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.cwc_header__mega-promo-title {
-  font-family: var(--cwc-font-heading);
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--brand-color);
-}
-
-.cwc_header__mega-promo-text {
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--hd-muted);
-}
-
-/* Primary — card size */
-.cwc_header__mega-promo-cta {
-  display: inline-flex;
-  align-items: center;
-  height: 40px;
-  margin-top: 8px;
-  padding: 0 16px;
-  background-color: var(--hd-amber);
-  color: var(--hd-on-amber);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1;
-  text-transform: uppercase;
-  transition: background-color 0.2s ease;
-}
-
-a.cwc_header__mega-promo:hover .cwc_header__mega-promo-cta {
-  background-color: var(--hd-amber-hover);
-}
-
-/* --- Link Columns: split column, link notes --- */
-.cwc_header__mega-col--split {
-  flex-grow: 2;
-}
-
-.cwc_header__mega-list--split {
-  columns: 2;
-  column-gap: 32px;
-}
-
-.cwc_header__mega-list--split li {
-  break-inside: avoid;
-}
-
-.cwc_header__mega-list--split li+li {
-  margin-top: 0;
-  padding-top: 4px;
-}
-
-.cwc_header__mega-note {
-  margin-left: 8px;
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--hd-muted);
-}
-
-/* --- Featured tile: eyebrow, price row, dark style --- */
-.cwc_header__mega-promo-eyebrow {
-  font-family: var(--cwc-font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  line-height: 1.3;
-  text-transform: uppercase;
-  color: var(--highlight-color);
-}
-
-.cwc_header__mega-promo-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  align-self: stretch;
-  margin-top: 8px;
-}
-
-.cwc_header__mega-promo-foot .cwc_header__mega-promo-cta {
-  margin-top: 0;
-}
-
-.cwc_header__mega-promo-price {
-  font-family: var(--cwc-font-mono);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--hd-ink);
-}
-
-.cwc_header__mega-promo--dark {
-  background-color: var(--promo-dark-bg);
-  color: var(--promo-dark-text);
-}
-
-.cwc_header__mega-promo--dark .cwc_header__mega-promo-eyebrow,
-.cwc_header__mega-promo--dark .cwc_header__mega-promo-price {
-  color: var(--promo-price);
-}
-
-.cwc_header__mega-promo--dark .cwc_header__mega-promo-title {
-  color: var(--promo-dark-text);
-}
-
-.cwc_header__mega-promo--dark .cwc_header__mega-promo-text {
-  color: var(--promo-dark-text);
-  opacity: 0.7;
-}
-
-.cwc_header__mega-promo--dark .cwc_header__mega-promo-media {
-  border-color: transparent;
-}
-
-/* --- Product Tabs panel --- */
 .cwc_header__mega-side {
   flex: 0 0 220px;
   display: flex;
@@ -1141,7 +1082,7 @@ a.cwc_header__mega-promo:hover .cwc_header__mega-promo-cta {
   background-color: var(--hd-amber);
   color: var(--hd-on-amber);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.14em;
   line-height: 1;
   text-transform: uppercase;
@@ -1226,6 +1167,21 @@ a.cwc_header__mega-promo:hover .cwc_header__mega-promo-cta {
 .cwc_header__mega-product:focus-visible {
   outline: 2px solid var(--highlight-color);
   outline-offset: 3px;
+}
+
+/* Allocated / Barrel Pick / New badge */
+.cwc_header__mega-promo-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 9px;
+  background-color: var(--promo-label-bg);
+  color: var(--promo-label-text);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 /* Image ground matches the collection grid cards (CWC_product_card.css):
@@ -1770,17 +1726,26 @@ html.cwc-menu-locked {
     --hd-nav-tracking: 0.12em;
   }
 
-  .cwc_header__top-inner,
-  .cwc_header__mega-inner {
+  .cwc_header__top-inner {
     gap: 28px;
   }
 
-  .cwc_header__mega-col {
-    padding: 0 20px;
+  .cwc_header__mega-inner,
+  .cwc_header__mega-columns {
+    gap: 28px;
   }
 
-  .cwc_header__mega-promo {
-    flex-basis: 260px;
+  .cwc_header__mega-quicks {
+    gap: 22px;
+  }
+
+  /* Links keep their room; image cards drop off the end */
+  .cwc_header__mega-cards li:nth-child(n + 4) {
+    display: none;
+  }
+
+  .cwc_header__mega--products .cwc_header__mega-inner {
+    gap: 28px;
   }
 
   .cwc_header__mega-side {
@@ -1789,6 +1754,16 @@ html.cwc-menu-locked {
 
   .cwc_header__mega-products {
     gap: 12px;
+  }
+}
+
+@media screen and (max-width: 1139px) {
+  .cwc_header__mega-cards li:nth-child(n + 3) {
+    display: none;
+  }
+
+  .cwc_header__mega--wide .cwc_header__mega-cards li:nth-child(n + 2) {
+    display: none;
   }
 }
 
@@ -2343,11 +2318,16 @@ html.cwc-menu-locked {
     pointer-events: none;
   }
 
-  /* Centered nav with even spacing */
+  /* Links run edge to edge, in line with the panel below them */
   .cwc_header--logo-center .cwc_header__nav-list {
+    --hd-nav-pad-x: 0px;
     justify-content: center;
     justify-content: space-between;
     gap: 0 20px;
+  }
+
+  .cwc_header--logo-center .cwc_header__nav-link {
+    min-height: 54px;
   }
 
   /* Highlight link is just amber text, no leading square */

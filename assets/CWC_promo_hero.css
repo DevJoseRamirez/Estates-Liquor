@@ -317,8 +317,8 @@
   min-height: 52px;
   padding: 0 30px;
   font-family: var(--cwc-font-body);
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -405,6 +405,43 @@ a.cwc_promo-hero__button:focus-visible {
   height: auto;
 }
 
+/* Text badge: round yellow stamp. Type is sized off the badge (cqw), so it
+   scales as one piece. */
+.cwc_promo-hero__badge--text {
+  container-type: inline-size;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: #E9A23B;
+  color: #13241C;
+}
+
+.cwc_promo-hero__badge-ring {
+  position: absolute;
+  inset: 4%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  text-align: center;
+}
+
+.cwc_promo-hero__badge-line {
+  font-family: var(--cwc-font-body);
+  font-size: 11.5cqw;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.cwc_promo-hero__badge-value {
+  font-family: var(--cwc-font-heading);
+  font-size: 28cqw;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
 /* === Empty State === */
 .cwc_promo-hero__empty {
   text-align: center;
@@ -483,6 +520,11 @@ a.cwc_promo-hero__button:focus-visible {
    Mobile Responsive
    ============================== */
 @media screen and (max-width: 768px) {
+
+  /* First card sits right under the section above */
+  .cwc_promo-hero {
+    padding-top: 0;
+  }
 
   /* Cards run edge to edge on mobile */
   .cwc_promo-hero__container {
@@ -634,7 +676,7 @@ a.cwc_promo-hero__button:focus-visible {
     width: 100%;
     min-height: 52px;
     padding: 0 30px;
-    font-size: 13px;
+    font-size: 15px;
     background-color: var(--btn-bg);
     color: var(--btn-text);
     border-bottom: none;
@@ -669,6 +711,403 @@ a.cwc_promo-hero__button:focus-visible {
 }
 
 /* ==============================
+   Split Cards (Card Style: text on solid color, photo fades in)
+   Copy sits on the solid card color and the photo's edge fades into it, so
+   there is no overlay.
+   - Mobile: short cards, copy on the left, photo in the bottom right.
+   - Tablet: one card per row, photo on the right.
+   - Desktop: side by side. The wide card keeps the photo on the right; the
+     other cards put it under the copy.
+   Last in the file, so it wins over the overlay-card rules.
+   ============================== */
+.cwc_promo-hero__grid--split .cwc_promo-hero__panel {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  height: auto;
+  min-height: 0;
+  background-color: var(--card-bg);
+}
+
+.cwc_promo-hero__grid--split .cwc_promo-hero__media {
+  position: relative;
+  inset: auto;
+  flex: 0 0 auto;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Out of flow, so the photo's own size can't stretch the media box */
+.cwc_promo-hero__grid--split .cwc_promo-hero__picture,
+.cwc_promo-hero__grid--split .cwc_promo-hero__placeholder {
+  position: absolute;
+  inset: 0;
+}
+
+.cwc_promo-hero__grid--split .cwc_promo-hero__image {
+  object-position: var(--img-pos, center);
+}
+
+.cwc_promo-hero__grid--split .cwc_promo-hero__content {
+  box-sizing: border-box;
+  max-width: none;
+  padding: 1.5rem;
+}
+
+.cwc_promo-hero__grid--split .cwc_promo-hero__eyebrow {
+  margin-bottom: 10px;
+}
+
+.cwc_promo-hero__grid--split .cwc_promo-hero__heading {
+  margin-bottom: 12px;
+}
+
+.cwc_promo-hero__grid--split .cwc_promo-hero__text {
+  margin-bottom: 20px;
+}
+
+.cwc_promo-hero__grid--split .cwc_promo-hero__text p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Badges stay on the photo */
+.cwc_promo-hero__grid--split .cwc_promo-hero__badge {
+  top: 1rem;
+  bottom: auto;
+  transform: none;
+}
+
+/* === Mobile: short cards === */
+@media screen and (max-width: 768px) {
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel {
+    flex-direction: row;
+    align-items: center;
+    min-height: clamp(190px, 51vw, 280px);
+  }
+
+  /* Sized off the screen, so the bottles stay clear of the copy at every
+     phone width. Fades at the left and top. */
+  .cwc_promo-hero__grid--split .cwc_promo-hero__media {
+    position: absolute;
+    inset: auto -3% 0 auto;
+    width: auto;
+    height: min(43vw, 250px);
+    aspect-ratio: 1.6;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.5) 12%, #000 28%), linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.7) 12%, #000 22%);
+    mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.5) 12%, #000 28%), linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.7) 12%, #000 22%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel--wide .cwc_promo-hero__media {
+    height: min(46vw, 260px);
+    aspect-ratio: 1.2;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__content {
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__eyebrow {
+    margin-bottom: 8px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__heading--small,
+  .cwc_promo-hero__grid--split .cwc_promo-hero__heading--medium {
+    --panel-heading-size: clamp(19px, 5.8vw, 34px);
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__badge--text {
+    top: 0.5rem;
+    right: 0.5rem;
+    width: clamp(60px, 17vw, 96px);
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel .cwc_promo-hero__heading {
+    margin-bottom: 14px;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__text p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__button:not(.cwc_promo-hero__button--link, .cwc_promo-hero__button--m-link) {
+    display: inline-flex;
+    width: auto;
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* === Tablet: rows === */
+@media screen and (min-width: 769px) {
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel {
+    flex-direction: row;
+    align-items: center;
+    min-height: 280px;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__media {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(560px, calc(100% - 300px));
+    aspect-ratio: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.5) 12%, #000 26%);
+    mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.5) 12%, #000 26%);
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__content {
+    padding: 1.5rem 2rem;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__heading--medium {
+    --panel-heading-size: 34px;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__text {
+    max-width: 260px;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__badge--text {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 88px;
+  }
+}
+
+/* === Desktop: side by side === */
+@media screen and (min-width: 992px) {
+  .cwc_promo-hero__grid--split .cwc_promo-hero__heading--small {
+    --panel-heading-size: clamp(28px, 2.5vw, 42px);
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__heading--medium {
+    --panel-heading-size: clamp(34px, 3.5vw, 56px);
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__text {
+    max-width: 340px;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel {
+    min-height: min(38vw, 600px);
+  }
+
+  /* Badge: top right of the wide card; on the others it sits where the photo
+     starts (margin % follows the card width, like the photo's height) */
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel--wide .cwc_promo-hero__badge--text {
+    top: 1.25rem;
+    right: 1.25rem;
+    width: min(17%, 150px);
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) .cwc_promo-hero__badge--text {
+    top: auto;
+    right: 1.25rem;
+    bottom: 0;
+    width: clamp(80px, 21%, 130px);
+    margin-bottom: 54%;
+  }
+
+  /* Smaller badge than the wide card's, so its words run a bit larger */
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) .cwc_promo-hero__badge-line {
+    font-size: 14cqw;
+  }
+
+  /* Copy on top, photo underneath, fading up into the copy */
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) .cwc_promo-hero__media {
+    position: relative;
+    inset: auto;
+    order: 1;
+    width: 100%;
+    margin-top: auto;
+    aspect-ratio: 8 / 5;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.5) 8%, #000 18%);
+    mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.5) 8%, #000 18%);
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) .cwc_promo-hero__content {
+    padding: clamp(1.5rem, 2vw, 2.25rem) clamp(1.5rem, 2.4vw, 2.5rem) 0;
+    margin-bottom: -5%;
+  }
+
+  /* Photo box is sized off the card, so the copy column and the bottles keep
+     the same split at every width. It sits on the bottom edge, runs slightly
+     past the right one, and fades out at the left and top. */
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel--wide .cwc_promo-hero__media {
+    inset: auto -4% 0 auto;
+    width: 62%;
+    max-height: 100%;
+    aspect-ratio: 1.15;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.5) 10%, #000 24%), linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.2) 8%, rgba(0, 0, 0, 0.7) 20%, #000 32%);
+    mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.5) 10%, #000 24%), linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.2) 8%, rgba(0, 0, 0, 0.7) 20%, #000 32%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel--wide .cwc_promo-hero__content {
+    max-width: 43%;
+    padding: 2rem 0 2rem clamp(2rem, 3.5vw, 5rem);
+  }
+}
+
+/* Small desktops: a tighter button, so it stays in the copy column */
+@media screen and (min-width: 992px) and (max-width: 1279px) {
+  .cwc_promo-hero__grid--split .cwc_promo-hero__button {
+    padding: 0 18px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+}
+
+/* Very wide screens: flatter photo so the cards don't get too tall */
+@media screen and (min-width: 1600px) {
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) .cwc_promo-hero__media {
+    aspect-ratio: 2 / 1;
+  }
+
+  .cwc_promo-hero__grid--split .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) .cwc_promo-hero__badge--text {
+    margin-bottom: 44%;
+  }
+}
+
+/* ==============================
+   Split Cards: Photo Blend set to None or Dark gradient
+   No fade into the card color. The photo fills the card, except on the narrow desktop cards,
+   where it would crop bottles out: there it sits under the copy, and its own
+   blurred background is carried on up to the top of the card.
+   ============================== */
+.cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel .cwc_promo-hero__media {
+  position: absolute;
+  inset: -2px;
+  width: auto;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Keeps the bottles clear of the copy without cutting the last one */
+.cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__image {
+  object-position: 78% 60%;
+}
+
+/* Phones: the second card's bottles start further left, so its photo shifts
+   over. Both headings share one size that clears the bottles. */
+@media screen and (max-width: 768px) {
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) .cwc_promo-hero__image {
+    object-position: 32% 60%;
+  }
+
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel .cwc_promo-hero__heading {
+    --panel-heading-size: clamp(16px, 5vw, 34px);
+  }
+
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__button:not(.cwc_promo-hero__button--link, .cwc_promo-hero__button--m-link) {
+    padding: 0 clamp(10px, 3vw, 16px);
+    font-size: clamp(11px, 3vw, 13px);
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Tablet: tall enough to show the photo top to bottom */
+@media screen and (min-width: 769px) and (max-width: 991px) {
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel {
+    min-height: 43vw;
+  }
+}
+
+/* Black behind the copy only: eases out from the left edge and is gone by
+   mid card, so the bottles stay clear */
+.cwc_promo-hero__grid--split.cwc_promo-hero__grid--blend-dark .cwc_promo-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+      rgba(0, 0, 0, 0.72) 0,
+      rgba(0, 0, 0, 0.66) 12%,
+      rgba(0, 0, 0, 0.53) 24%,
+      rgba(0, 0, 0, 0.34) 35%,
+      rgba(0, 0, 0, 0.15) 45%,
+      rgba(0, 0, 0, 0.04) 52%,
+      transparent 58%);
+  pointer-events: none;
+}
+
+@media screen and (min-width: 992px) {
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel--wide .cwc_promo-hero__badge--text {
+    top: 1rem;
+    width: min(14%, 150px);
+  }
+
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) .cwc_promo-hero__media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 8 / 5;
+  }
+
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) .cwc_promo-hero__media {
+    overflow: visible;
+    transition: transform 0.6s ease;
+  }
+
+  /* The top sliver of the photo (background only, above the lights), flipped so it
+     meets the photo's top edge, and stretched up behind the copy */
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) .cwc_promo-hero__media::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: calc(100% - 2px);
+    left: 0;
+    height: 130%;
+    background: var(--photo-strip) 78% 0 / var(--strip-width, 140%) 8000% no-repeat;
+    transform: scaleY(-1);
+  }
+
+  /* Copy is at the top here, so the dark gradient runs down from the top */
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) .cwc_promo-hero__media::after {
+    inset: auto 0 0;
+    height: 230%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 25%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.2) 60%, transparent 72%);
+  }
+
+  /* Photo and extension zoom as one piece on hover */
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide):hover .cwc_promo-hero__image {
+    transform: none;
+  }
+
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide):hover .cwc_promo-hero__media {
+    transform: scale(1.03);
+  }
+
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) .cwc_promo-hero__content {
+    margin-bottom: clamp(1rem, 1.6vw, 1.75rem);
+  }
+}
+
+@media screen and (min-width: 1600px) {
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide) .cwc_promo-hero__media {
+    --strip-width: 112%;
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* ==============================
    Reduced Motion
    ============================== */
 @media (prefers-reduced-motion: reduce) {
@@ -679,6 +1118,10 @@ a.cwc_promo-hero__button:focus-visible {
   }
 
   .cwc_promo-hero__panel:hover .cwc_promo-hero__image {
+    transform: none;
+  }
+
+  .cwc_promo-hero__grid--split.cwc_promo-hero__grid--open .cwc_promo-hero__panel:not(.cwc_promo-hero__panel--wide):hover .cwc_promo-hero__media {
     transform: none;
   }
 }
