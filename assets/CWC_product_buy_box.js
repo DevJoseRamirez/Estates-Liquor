@@ -914,8 +914,17 @@
     var transitMin = parseInt(data.transitMin, 10) || 0;
     var transitMax = Math.max(parseInt(data.transitMax, 10) || 0, transitMin);
 
-    var earliest = addBusinessDays(addBusinessDays(start, processingMin, isBusinessDay), transitMin, isBusinessDay);
-    var latest = addBusinessDays(addBusinessDays(start, processingMax, isBusinessDay), transitMax, isBusinessDay);
+    // Orders only leave Mon–Thu: one ready on a Friday ships the next Monday
+    var shipDate = function (processingDays) {
+      var date = addBusinessDays(start, processingDays, isBusinessDay);
+      while (date.getUTCDay() === 5 || !isBusinessDay(date)) {
+        date = addBusinessDays(date, 1, isBusinessDay);
+      }
+      return date;
+    };
+
+    var earliest = addBusinessDays(shipDate(processingMin), transitMin, isBusinessDay);
+    var latest = addBusinessDays(shipDate(processingMax), transitMax, isBusinessDay);
 
     var format = function (date) {
       return date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });

@@ -415,7 +415,8 @@
                 comment
                   Delivery = processing (counted from today if ordered on a business day
                   before the cutoff, otherwise from the next business day) + UPS transit,
-                  in business days. Shows one fixed date (slowest or fastest case, per
+                  in business days. Orders only leave Mon–Thu, so one ready on a
+                  Friday ships the next Monday. Shows one fixed date (slowest or fastest case, per
                   "Date Shown"). CWC_product_buy_box.js fills in the date in store
                   (Pacific) time and unhides the line; without JS it stays hidden.
                 endcomment
@@ -1657,7 +1658,7 @@
         },
         {
           "type": "paragraph",
-          "content": "Estimated delivery = processing time + UPS transit time, in business days (Mon–Fri). Uses store time (Pacific)."
+          "content": "Estimated delivery = processing time + UPS transit time, in business days (Mon–Fri). Orders ship Mon–Thu only, so one ready on a Friday ships the next Monday. Uses store time (Pacific)."
         },
         {
           "type": "range",

@@ -1933,6 +1933,16 @@ html.cwc-menu-locked {
   outline-offset: -4px;
 }
 
+/* Desktop: white input so the search stands out on the dark bar. Only the
+   typing area is white; the icon button keeps the dark field, as does mobile. */
+@media screen and (min-width: 992px) {
+  .cwc_header__top .cwc_header__search-input {
+    --hd-ink: #1C1C19;
+    --hd-muted: #5C5C57;
+    background-color: #FFFFFF;
+  }
+}
+
 /* Compact MENU button: bare icon, no outline or fill; accent on hover/open */
 .cwc_header__nav-toggle {
   box-shadow: none;
@@ -2288,7 +2298,7 @@ html.cwc-menu-locked {
     margin-left: -2px;
   }
 
-  /* Search: icon leads, no divider, lighter field */
+  /* Search: icon leads, no divider */
   .cwc_header--logo-center .cwc_header__top .cwc_header__search {
     max-width: 480px;
   }
@@ -2311,7 +2321,7 @@ html.cwc-menu-locked {
   }
 
   .cwc_header--logo-center .cwc_header__top .cwc_header__search-input {
-    padding-left: 0;
+    padding-left: 12px;
     font-size: 14px;
   }
 

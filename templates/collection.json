@@ -328,7 +328,7 @@
       ],
       "settings": {
         "eyebrow": "600+ Bottles in Stock",
-        "heading": "<p>Shop by Distillery</p>",
+        "heading": "<p>Shop by Brand</p>",
         "subtext": "",
         "show_rule": true,
         "button_label": "View All Brands",
@@ -344,7 +344,7 @@
         "card_title_color": "#13241c",
         "card_text_color": "#5c5c57",
         "button_text_color": "#13241c",
-        "bg_image": "shopify://shop_images/image_437_1.png",
+        "bg_image": "",
         "overlay_color": "#000000",
         "overlay_opacity": 0,
         "padding_top": 40,

@@ -26,6 +26,8 @@
   case layout
     when 'equal'
       assign grid_cols = 'repeat(' | append: panel_count | append: ', 1fr)'
+    when 'slight_left'
+      assign grid_cols = 'minmax(0, 1.25fr) minmax(0, 1fr)'
     when 'wide_right', 'featured_right'
       assign grid_cols = '1fr 1.7fr'
     else
@@ -46,6 +48,8 @@
   if is_featured
     assign layout_slug = layout | replace: '_', '-'
     assign grid_class = ' cwc_promo-hero__grid--featured cwc_promo-hero__grid--' | append: layout_slug
+  elsif layout == 'slight_left' and panel_count == 2
+    assign grid_class = ' cwc_promo-hero__grid--slight-left'
   endif
 -%}
 
@@ -264,6 +268,7 @@
       "options": [
         { "value": "featured_left", "label": "Featured left, stacked cards right" },
         { "value": "featured_right", "label": "Stacked cards left, featured right" },
+        { "value": "slight_left", "label": "Slightly wider left (two panels)" },
         { "value": "wide_left", "label": "Wide left, narrow right" },
         { "value": "wide_right", "label": "Narrow left, wide right" },
         { "value": "equal", "label": "Equal columns" }

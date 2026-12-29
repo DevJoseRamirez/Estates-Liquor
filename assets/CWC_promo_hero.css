@@ -61,6 +61,15 @@
   grid-column: 1;
 }
 
+/* Slightly wider left (two panels, 1.25 / 1): the height eases down with the
+   screen, so the second card lands at about 1:1 just before the cards stack.
+   43vw is that card's own width; Desktop Height is the cap. */
+@media screen and (min-width: 992px) {
+  .cwc_promo-hero__grid--slight-left .cwc_promo-hero__panel {
+    height: min(var(--panel-height), 43vw);
+  }
+}
+
 /* Side cards get tighter copy padding */
 .cwc_promo-hero__panel--side .cwc_promo-hero__content {
   padding: 1.75rem 2rem;
