@@ -905,7 +905,13 @@
     }
 
     var start = now.date;
-    if (!isBusinessDay(start) || now.hour >= (parseInt(data.cutoffHour, 10) || 0)) {
+    var today = start.getUTCDay();
+    var pastCutoff = now.hour >= (parseInt(data.cutoffHour, 10) || 0);
+    if (today === 0 || today === 6) {
+      // Weekend orders count from Friday, so Monday is their first processing day
+      start = new Date(start);
+      start.setUTCDate(start.getUTCDate() - (today === 0 ? 2 : 1));
+    } else if (!isBusinessDay(start) || (pastCutoff && today !== 5)) {
       start = addBusinessDays(start, 1, isBusinessDay);
     }
 
@@ -923,7 +929,17 @@
       return date;
     };
 
-    var earliest = addBusinessDays(shipDate(processingMin), transitMin, isBusinessDay);
+    // Nothing ships Fri–Sun: when the order has to wait out the weekend, the
+    // summary line says which day it leaves instead
+    var firstShip = shipDate(processingMin);
+    var daysToShip = Math.round((firstShip - now.date) / 86400000);
+    var summary = sectionEl.querySelector("[data-weekend-summary]");
+    if (summary && (today || 7) + daysToShip > 7) {
+      var shipDay = firstShip.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
+      summary.textContent = summary.dataset.weekendSummary.replace("[ship_day]", shipDay);
+    }
+
+    var earliest = addBusinessDays(firstShip, transitMin, isBusinessDay);
     var latest = addBusinessDays(shipDate(processingMax), transitMax, isBusinessDay);
 
     var format = function (date) {
@@ -949,6 +965,17 @@
       });
     }
     estimate.hidden = false;
+  }
+
+  /* ---------- Temporary Stock Message ----------
+     Shown through the end of its last day, in store (Pacific) time. */
+  function initStockMessage(sectionEl) {
+    var message = sectionEl.querySelector("[data-stock-temp]");
+    if (!message) return;
+    var until = message.dataset.until;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(until) && storeNow().date.toISOString().slice(0, 10) <= until) {
+      message.textContent = message.dataset.stockTemp;
+    }
   }
 
   function storeNow() {
@@ -1146,6 +1173,7 @@
     initVariantSelect(sectionEl);
     initAddToCart(sectionEl);
     initFbt(sectionEl);
+    initStockMessage(sectionEl);
     initDeliveryEstimate(sectionEl);
     initTestimonial(sectionEl);
     initRating(sectionEl);

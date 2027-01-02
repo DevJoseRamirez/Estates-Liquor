@@ -494,24 +494,24 @@
             "text": "<p>Every marked-down bottle in the store, on one shelf.</p>",
             "hide_text_mobile": true,
             "content_position": "middle-left",
+            "card_color": "#7a2226",
             "text_color": "#ffffff",
             "eyebrow_color": "#e9a23b",
             "bold_color": "#e9a23b",
             "button_label": "Shop the clearout",
             "button_style": "solid",
             "button_style_mobile": "same",
-            "link": "https://estatesliquor.com/collections/sale?sort_by=best-selling&filter.v.price.gte=200.00",
+            "link": "https://estatesliquor.com/collections/sale?filter.v.availability=1",
             "link_whole_panel": true,
             "button_bg_color": "#e9a23b",
             "button_text_color": "#13241c",
             "button_hover_color": "#d68f27",
             "logo_width": 120,
-            "badge_position": "bottom-right",
-            "badge_width": 180,
             "badge_line_1": "save up to",
             "badge_value": "$500",
             "badge_line_2": "a bottle",
-            "card_color": "#7a2226"
+            "badge_position": "bottom-right",
+            "badge_width": 180
           }
         },
         "cwc_promo_hero_p1": {
@@ -531,6 +531,7 @@
             "text": "",
             "hide_text_mobile": true,
             "content_position": "middle-left",
+            "card_color": "",
             "text_color": "#ffffff",
             "eyebrow_color": "#e9a23b",
             "bold_color": "#e9a23b",
@@ -543,11 +544,11 @@
             "button_text_color": "#13241c",
             "button_hover_color": "#d68f27",
             "logo_width": 120,
-            "badge_position": "bottom-right",
-            "badge_width": 180,
             "badge_line_1": "pick",
             "badge_value": "3+",
-            "badge_line_2": "bottles"
+            "badge_line_2": "bottles",
+            "badge_position": "bottom-right",
+            "badge_width": 180
           }
         }
       },
@@ -559,7 +560,7 @@
         "layout": "wide_left",
         "card_style": "split",
         "photo_blend": "dark",
-        "card_bg_color": "#13241C",
+        "card_bg_color": "#13241c",
         "desktop_height": 590,
         "mobile_height": 460,
         "panel_gap": 10,
@@ -1207,66 +1208,6 @@
         "padding_bottom": 80
       }
     },
-    "cwc_trust_bar": {
-      "type": "CWC_trust_bar",
-      "blocks": {
-        "cwc_trust_bar_b1": {
-          "type": "item",
-          "settings": {
-            "icon": "arrow",
-            "custom_icon_alt": "",
-            "title": "Use code WELCOME15",
-            "subtext": "$15 off your order when you spend $150+"
-          }
-        },
-        "cwc_trust_bar_b2": {
-          "type": "item",
-          "settings": {
-            "icon": "shield",
-            "custom_icon_alt": "",
-            "title": "Shipping Protection",
-            "subtext": "Replaced if broken or lost"
-          }
-        },
-        "cwc_trust_bar_b3": {
-          "type": "item",
-          "settings": {
-            "icon": "truck",
-            "custom_icon_alt": "",
-            "title": "Ships Mon – Thu",
-            "subtext": "Most orders leave same day"
-          }
-        },
-        "cwc_trust_bar_b4": {
-          "type": "item",
-          "settings": {
-            "icon": "check",
-            "custom_icon_alt": "",
-            "title": "Licensed Retailer",
-            "subtext": "21+ signature on delivery"
-          }
-        }
-      },
-      "block_order": [
-        "cwc_trust_bar_b1",
-        "cwc_trust_bar_b2",
-        "cwc_trust_bar_b3",
-        "cwc_trust_bar_b4"
-      ],
-      "disabled": true,
-      "settings": {
-        "bg_color": "#f4f0e8",
-        "text_color": "#13241c",
-        "subtext_color": "#5c5c57",
-        "bold_color": "#8a6a2e",
-        "icon_color": "#8a6a2e",
-        "show_border": true,
-        "border_color": "#ecece8",
-        "icon_size": 36,
-        "padding_top": 20,
-        "padding_bottom": 20
-      }
-    },
     "cwc_shop_category": {
       "type": "CWC_shop_category",
       "blocks": {
@@ -1672,7 +1613,6 @@
         "card_title_color": "#13241c",
         "card_text_color": "#5c5c57",
         "button_text_color": "#13241c",
-        "bg_image": "",
         "overlay_color": "#000000",
         "overlay_opacity": 0,
         "padding_top": 40,
@@ -1895,7 +1835,6 @@
     "cwc_collection_highlight",
     "cwc_product_tabs_2",
     "cwc_hero_VbRH83",
-    "cwc_trust_bar",
     "cwc_shop_category",
     "cwc_shop_brand",
     "cwc_store_reviews",

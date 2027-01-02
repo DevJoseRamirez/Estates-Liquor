@@ -38,8 +38,10 @@
           "type": "text-with-icon",
           "settings": {
             "icon": "clock",
-            "text": "Instant email delivery",
+            "text": "Sent by email, nothing to ship",
             "link": "",
+            "override_text_and_icon_size": false,
+            "text_and_icon_size": 20,
             "margin_bottom": 8,
             "text_color": "#242424"
           }
@@ -50,6 +52,8 @@
             "icon": "wallet",
             "text": "Secure checkout",
             "link": "",
+            "override_text_and_icon_size": false,
+            "text_and_icon_size": 20,
             "margin_bottom": 17,
             "text_color": "#242424"
           }
@@ -69,6 +73,8 @@
             "size_guide_label": "Size guide",
             "size_guide_page": "",
             "size_option_name": "Size",
+            "size_guide_override_heading_font_size": false,
+            "size_guide_heading_font_size": 24,
             "margin_bottom": 20
           }
         },
@@ -83,7 +89,10 @@
           "settings": {
             "show_smart_checkout": true,
             "enable_gift_card_recipient_form": true,
-            "margin_bottom": 20
+            "margin_bottom": 20,
+            "override_button_colors": false,
+            "button_background_color": "#e68819",
+            "button_text_color": "#ffffff"
           }
         },
         "a55b9011-1b1a-4353-9d97-7bdcd60949f2": {
@@ -99,6 +108,7 @@
         },
         "b3864090-4f25-4db2-bddb-c549e9472be6": {
           "type": "collapsible-tab",
+          "disabled": true,
           "settings": {
             "heading": "Shipping",
             "open_close_icon": "caret",
@@ -130,12 +140,23 @@
         "b3864090-4f25-4db2-bddb-c549e9472be6",
         "4fdb087c-4728-4785-b270-a71a092b7898"
       ],
+      "custom_css": [
+        ".gpo-container {display: none; }"
+      ],
       "settings": {
         "enable_sticky": true,
+        "media_position": "left",
         "image_size": "medium",
+        "image_shape": "square",
+        "show_only_variant_media": false,
         "image-display": "thumbnails",
         "thumbnail_position": "left",
+        "image_display_mobile": "slider",
         "enable_video_loop": true,
+        "enable_autoplay": false,
+        "show_video_controls": false,
+        "override_form_labels_size": false,
+        "labels_font_size": 20,
         "app_margin_bottom": 20
       }
     }

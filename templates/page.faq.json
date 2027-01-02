@@ -9,91 +9,6 @@
  */
 {
   "sections": {
-    "gallery_slideshow_YhhWHm": {
-      "type": "gallery-slideshow",
-      "blocks": {
-        "image_iYbmwc": {
-          "type": "image",
-          "settings": {
-            "link": "/",
-            "button_label": "",
-            "subheading": "Smooth",
-            "title": "Strawberry and Banana",
-            "text_color": "#ffffff",
-            "overlay_color": "#242424",
-            "overlay_opacity": 25
-          }
-        },
-        "image_mbCJxT": {
-          "type": "image",
-          "settings": {
-            "link": "/",
-            "button_label": "",
-            "subheading": "Fresh",
-            "title": "Spinach and Pineapple",
-            "text_color": "#ffffff",
-            "overlay_color": "#242424",
-            "overlay_opacity": 25
-          }
-        },
-        "image_kixVkb": {
-          "type": "image",
-          "settings": {
-            "link": "/",
-            "button_label": "",
-            "subheading": "Filling",
-            "title": "Almond and Banana",
-            "text_color": "#ffffff",
-            "overlay_color": "#242424",
-            "overlay_opacity": 25
-          }
-        },
-        "image_EFqmJc": {
-          "type": "image",
-          "settings": {
-            "link": "/",
-            "button_label": "",
-            "subheading": "Tart",
-            "title": "Beet and Berry",
-            "text_color": "#ffffff",
-            "overlay_color": "#242424",
-            "overlay_opacity": 25
-          }
-        }
-      },
-      "block_order": [
-        "image_iYbmwc",
-        "image_mbCJxT",
-        "image_kixVkb",
-        "image_EFqmJc"
-      ],
-      "disabled": true,
-      "settings": {
-        "title": "We're on Instagram @flow_smoothies",
-        "description": "",
-        "section_header_alignment": "center",
-        "image_shape": "square",
-        "layout_style_desktop": "grid",
-        "hover_navigation_desktop": "none",
-        "peek_desktop": true,
-        "images_per_row_desktop": 4,
-        "text_position_desktop": "bottom_left",
-        "show_on_hover": true,
-        "layout_style_mobile": "grid",
-        "navigation_mobile": "peek",
-        "images_per_row_mobile": "2",
-        "text_position_mobile": "bottom_left",
-        "buttons_style": "filled",
-        "override_button_colors": false,
-        "button_background_color": "#e68819",
-        "button_text_color": "#ffffff",
-        "section_width": "full",
-        "remove_spacing": true,
-        "section_padding_top": 30,
-        "section_padding_bottom": 0,
-        "colors": "white"
-      }
-    },
     "cwc_faq_qtP6LK": {
       "type": "CWC_faq",
       "blocks": {
@@ -101,7 +16,7 @@
           "type": "item",
           "settings": {
             "question": "When will this ship?",
-            "answer": "<p>Orders are processed within 1 to 5 business days. Once processed and packaged, standard ground shipping typically takes 3 to 5 business days. Orders placed on weekends or holidays begin processing the next business day, and processing and delivery may take longer during peak periods like Black Friday and December. We ship via UPS, and tracking is emailed as soon as your order leaves.</p>",
+            "answer": "<p>Orders take 1 to 3 business days to pack, then usually 3 to 6 business days to arrive with UPS Ground. We ship Monday to Thursday, so orders placed Friday to Sunday ship Monday at the earliest. Packing and delivery may take longer around holidays and during peak periods like Black Friday and December. Tracking is emailed as soon as your order leaves.</p>",
             "open_by_default": true
           }
         },
@@ -110,6 +25,14 @@
           "settings": {
             "question": "Which states do you ship to?",
             "answer": "<p>We ship to most US states, but not to Tennessee, US territories, or APO/FPO addresses. Enter your ZIP code at checkout and we will confirm delivery to your address before you pay. Not sure? Email <a href=\"mailto:support@estatesliquor.com\">support@estatesliquor.com</a> before ordering.</p>",
+            "open_by_default": false
+          }
+        },
+        "item_ship_cost": {
+          "type": "item",
+          "settings": {
+            "question": "How much is shipping?",
+            "answer": "<p>Shipping is priced by the number of bottles in your order, and it is the same in every state we ship to:</p><p>1 bottle: <strong>$26.99</strong><br/>2 bottles: <strong>$29.99</strong><br/>3 to 5 bottles: <strong>$32.99</strong><br/>6 to 9 bottles: <strong>$44.99</strong><br/>10 to 12 bottles: <strong>$64.99</strong></p><p>These are standard shipping prices. Any faster options and their prices are shown at checkout.</p>",
             "open_by_default": false
           }
         },
@@ -157,6 +80,7 @@
       "block_order": [
         "item_Ajhrme",
         "item_aRAyL6",
+        "item_ship_cost",
         "item_A9cXVC",
         "item_iRze6Q",
         "item_K4jC4J",
@@ -211,7 +135,6 @@
     }
   },
   "order": [
-    "gallery_slideshow_YhhWHm",
     "cwc_faq_qtP6LK",
     "cwc_about_order_cQ3NDr"
   ]

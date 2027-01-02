@@ -17,9 +17,9 @@
         "announcement_cellar_clearout": {
           "type": "announcement",
           "settings": {
-            "text": "<p>🎉 End-of-Year Cellar Clearout. Shop the markdowns → 🎉</p>",
-            "text_mobile": "<p>🎉 End-of-Year Cellar Clearout → 🎉</p>",
-            "link": "https://estatesliquor.com/collections/sale?sort_by=best-selling&filter.v.price.gte=200.00",
+            "text": "<p>🎉 New Year Cellar Clearout. Shop the markdowns → 🎉</p>",
+            "text_mobile": "<p>🎉 New Year Cellar Clearout → 🎉</p>",
+            "link": "https://estatesliquor.com/collections/sale?filter.v.availability=1",
             "show_from": "",
             "hide_after": ""
           }
@@ -240,11 +240,11 @@
             "shop_label": "",
             "shop_link": "",
             "card1_collection": "",
+            "card1_image": "shopify://shop_images/image_468_1.png",
             "card1_photo": true,
             "card1_title": "Build-a-Box",
             "card1_text": "Pick 3 or more bottles",
             "card1_link": "/pages/bundle-builder",
-            "card1_image": "shopify://shop_images/image_468_1.png",
             "card2_collection": "bourbon-bundles",
             "card2_photo": false,
             "card2_title": "Bourbon Bundles",
@@ -285,6 +285,17 @@
         "nav_label": "Main",
         "highlight_links": "Featured",
         "view_all_label": "View All",
+        "shop_all_label": "Shop All",
+        "quick1_label": "New Arrivals",
+        "quick1_link": "shopify://collections/just-landed",
+        "quick2_label": "Best Sellers",
+        "quick2_link": "shopify://collections/best-selling-products",
+        "quick3_label": "Build-a-Box",
+        "quick3_link": "/pages/bundle-builder",
+        "quick4_label": "Sale",
+        "quick4_link": "shopify://collections/sale",
+        "quick5_label": "Engraving",
+        "quick5_link": "shopify://collections/engraving",
         "show_search": true,
         "search_placeholder": "Search a bottle or brand",
         "search_button_label": "Search",
@@ -328,26 +339,15 @@
         "bar_line_color": "#514b29",
         "menu_bg_color": "#ffffff",
         "promo_bg_color": "#ffffff",
+        "promo_label_bg_color": "#13241c",
+        "promo_label_text_color": "#e9a23b",
         "drawer_footer_bg_color": "#13241c",
         "show_lights": false,
         "light_red_color": "#e5484d",
         "light_gold_color": "#f2b84b",
         "light_white_color": "#fff6e0",
         "padding_top": 15,
-        "padding_bottom": 15,
-        "shop_all_label": "Shop All",
-        "quick1_label": "New Arrivals",
-        "quick1_link": "shopify://collections/just-landed",
-        "quick2_label": "Best Sellers",
-        "quick2_link": "shopify://collections/best-selling-products",
-        "quick3_label": "Build-a-Box",
-        "quick3_link": "/pages/bundle-builder",
-        "quick4_label": "Sale",
-        "quick4_link": "shopify://collections/sale",
-        "quick5_label": "Engraving",
-        "quick5_link": "shopify://collections/engraving",
-        "promo_label_bg_color": "#13241c",
-        "promo_label_text_color": "#e9a23b"
+        "padding_bottom": 15
       }
     },
     "cwc_trust_ribbon": {
@@ -457,188 +457,12 @@
         "padding_top": 30,
         "padding_bottom": 30
       }
-    },
-    "header": {
-      "type": "header",
-      "blocks": {
-        "content": {
-          "type": "content",
-          "disabled": true,
-          "settings": {
-            "mega-menu": "whiskey",
-            "mega_image_1": "shopify://shop_images/HighlandParkCaskStrengthSingleMaltBatch_4.webp",
-            "image_1_aspect_ratio": "square",
-            "mega_image_link_1": "/",
-            "mega_image_header_1": "50% OFF LIMITED SALE",
-            "mega_image_subheader_1": "Until midnight Sunday",
-            "show_promo_1_in_mobile_drawer": true,
-            "overlay_text_on_image_promo_1": false,
-            "overlay_text_color_promo_1": "#ffffff",
-            "mega_image_2": "shopify://shop_images/BuyOctomoreEdition15Online.webp",
-            "image_2_aspect_ratio": "square",
-            "mega_image_link_2": "/",
-            "mega_image_header_2": "GIFT CARD",
-            "mega_image_subheader_2": "Treat your friends and family",
-            "show_promo_2_in_mobile_drawer": true,
-            "overlay_text_on_image_promo_2": false,
-            "overlay_text_color_promo_2": "#ffffff"
-          }
-        },
-        "b9761f95-e4d2-4de1-82e6-ae6f7d56a8f7": {
-          "type": "content",
-          "disabled": true,
-          "settings": {
-            "mega-menu": "Tequila & Mezcal",
-            "image_1_aspect_ratio": "square",
-            "mega_image_link_1": "/",
-            "mega_image_header_1": "OUR STORY",
-            "mega_image_subheader_1": "Origin and future vision",
-            "show_promo_1_in_mobile_drawer": true,
-            "overlay_text_on_image_promo_1": false,
-            "overlay_text_color_promo_1": "#ffffff",
-            "image_2_aspect_ratio": "square",
-            "mega_image_link_2": "/",
-            "mega_image_header_2": "RECIPES",
-            "mega_image_subheader_2": "Create your healthy lifestyle",
-            "show_promo_2_in_mobile_drawer": true,
-            "overlay_text_on_image_promo_2": false,
-            "overlay_text_color_promo_2": "#ffffff"
-          }
-        },
-        "content_9pkgwx": {
-          "type": "content",
-          "disabled": true,
-          "settings": {
-            "mega-menu": "Wine & Champagne",
-            "image_1_aspect_ratio": "square",
-            "mega_image_link_1": "",
-            "mega_image_header_1": "",
-            "mega_image_subheader_1": "",
-            "show_promo_1_in_mobile_drawer": true,
-            "overlay_text_on_image_promo_1": true,
-            "overlay_text_color_promo_1": "#ffffff",
-            "image_2_aspect_ratio": "square",
-            "mega_image_link_2": "",
-            "mega_image_header_2": "",
-            "mega_image_subheader_2": "",
-            "show_promo_2_in_mobile_drawer": true,
-            "overlay_text_on_image_promo_2": true,
-            "overlay_text_color_promo_2": "#ffffff"
-          }
-        },
-        "content_p9nace": {
-          "type": "content",
-          "disabled": true,
-          "settings": {
-            "mega-menu": "Spirits",
-            "image_1_aspect_ratio": "square",
-            "mega_image_link_1": "",
-            "mega_image_header_1": "",
-            "mega_image_subheader_1": "",
-            "show_promo_1_in_mobile_drawer": true,
-            "overlay_text_on_image_promo_1": true,
-            "overlay_text_color_promo_1": "#ffffff",
-            "image_2_aspect_ratio": "square",
-            "mega_image_link_2": "",
-            "mega_image_header_2": "",
-            "mega_image_subheader_2": "",
-            "show_promo_2_in_mobile_drawer": true,
-            "overlay_text_on_image_promo_2": true,
-            "overlay_text_color_promo_2": "#ffffff"
-          }
-        },
-        "content_66MciQ": {
-          "type": "content",
-          "disabled": true,
-          "settings": {
-            "mega-menu": "Featured",
-            "image_1_aspect_ratio": "square",
-            "mega_image_link_1": "",
-            "mega_image_header_1": "",
-            "mega_image_subheader_1": "",
-            "show_promo_1_in_mobile_drawer": true,
-            "overlay_text_on_image_promo_1": true,
-            "overlay_text_color_promo_1": "#ffffff",
-            "image_2_aspect_ratio": "square",
-            "mega_image_link_2": "",
-            "mega_image_header_2": "",
-            "mega_image_subheader_2": "",
-            "show_promo_2_in_mobile_drawer": true,
-            "overlay_text_on_image_promo_2": true,
-            "overlay_text_color_promo_2": "#ffffff"
-          }
-        },
-        "content_3da8kr": {
-          "type": "content",
-          "disabled": true,
-          "settings": {
-            "mega-menu": "Shop All",
-            "image_1_aspect_ratio": "square",
-            "mega_image_link_1": "",
-            "mega_image_header_1": "",
-            "mega_image_subheader_1": "",
-            "show_promo_1_in_mobile_drawer": true,
-            "overlay_text_on_image_promo_1": true,
-            "overlay_text_color_promo_1": "#ffffff",
-            "image_2_aspect_ratio": "square",
-            "mega_image_link_2": "",
-            "mega_image_header_2": "",
-            "mega_image_subheader_2": "",
-            "show_promo_2_in_mobile_drawer": true,
-            "overlay_text_on_image_promo_2": true,
-            "overlay_text_color_promo_2": "#ffffff"
-          }
-        }
-      },
-      "block_order": [
-        "content",
-        "b9761f95-e4d2-4de1-82e6-ae6f7d56a8f7",
-        "content_9pkgwx",
-        "content_p9nace",
-        "content_66MciQ",
-        "content_3da8kr"
-      ],
-      "disabled": true,
-      "settings": {
-        "sticky_header": true,
-        "overlay_header_homepage": false,
-        "overlay_header_collection": false,
-        "overlay_header_list_collection": false,
-        "overlay_header_article": false,
-        "overlay_header_contact": false,
-        "logo": "shopify://shop_images/Estates-liquor-new-logo_1.png",
-        "logo-placement": "left",
-        "logo_max_width": 140,
-        "logo_max_width_mobile": 110,
-        "logo_padding": 10,
-        "main_linklist": "main-drop-down",
-        "dropdown_alignment": "left",
-        "mobile_social_icons": false,
-        "show_currency_selector": true,
-        "show_locale_selector": false,
-        "show_icons": true,
-        "enable_search": true,
-        "customer_account_menu": "customer-account-main-menu",
-        "cart-style": "shopping-cart",
-        "cart_count": true,
-        "show_offers_drawer": false,
-        "offers_drawer_icon": "fire",
-        "offers_drawer_icon_color": "#f2bd35",
-        "offers_drawer_color_override": false,
-        "offers_drawer_show_tooltip": true,
-        "offers_drawer_tooltip_test_mode": false,
-        "offers_drawer_tooltip_text": "Don't miss today's offers!",
-        "offers_drawer_tooltip_text_color": "#ffffff",
-        "offers_drawer_tooltip_background_color": "#f2bd35",
-        "overlay_opacity": 0
-      }
     }
   },
   "order": [
     "cwc_announcement_bar",
     "cwc_header_JMrPr8",
     "cwc_trust_ribbon",
-    "cwc_christmas_cutoff",
-    "header"
+    "cwc_christmas_cutoff"
   ]
 }

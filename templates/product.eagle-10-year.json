@@ -9,223 +9,6 @@
  */
 {
   "sections": {
-    "product-form": {
-      "type": "template--product",
-      "blocks": {
-        "star_rating_Xzpi9G": {
-          "type": "star_rating",
-          "settings": {
-            "show_rating_as": "average_rating",
-            "star_size": 16,
-            "show_product_rating_if_no_reviews": false,
-            "no_reviews_label": "No reviews",
-            "margin_bottom": 5
-          }
-        },
-        "title": {
-          "type": "title",
-          "settings": {
-            "title_font": "h1",
-            "margin_bottom": 0
-          }
-        },
-        "price": {
-          "type": "price",
-          "settings": {
-            "price_font": "h3",
-            "shipping_policy": false,
-            "tax_included": false,
-            "margin_bottom": 25
-          }
-        },
-        "f0f0e917-92a5-4957-a68e-2d0bb38d7819": {
-          "type": "separator",
-          "settings": {
-            "margin_bottom": 15
-          }
-        },
-        "2f3ddc8d-6514-403d-a884-88c9a0294300": {
-          "type": "stock-level-indicator",
-          "settings": {
-            "stock-range": 20,
-            "stock-level-notice": "always",
-            "show-stock-count": false,
-            "in-stock-message": "Ready to ship",
-            "low-stock-message": "Selling fast!",
-            "out-of-stock-message": "Back in stock soon",
-            "preorder-message": "Preorder today",
-            "stock-level-indicator-style": "classic",
-            "bar-indicator-color": "standard",
-            "stock_indicator_animation": true,
-            "margin_bottom": 8
-          }
-        },
-        "a7717974-ed85-4cde-80ef-4751178acf57": {
-          "type": "text-with-icon",
-          "settings": {
-            "icon": "truck",
-            "text": "Worldwide shipping available",
-            "link": "",
-            "override_text_and_icon_size": false,
-            "text_and_icon_size": 20,
-            "margin_bottom": 8,
-            "text_color": "#242424"
-          }
-        },
-        "text_with_icon_dtPE3H": {
-          "type": "text-with-icon",
-          "settings": {
-            "icon": "price-tag",
-            "text": "Buy 5 and get 2 free!",
-            "link": "",
-            "override_text_and_icon_size": false,
-            "text_and_icon_size": 20,
-            "margin_bottom": 17,
-            "text_color": "#242424"
-          }
-        },
-        "separator_j9tcaD": {
-          "type": "separator",
-          "settings": {
-            "margin_bottom": 30
-          }
-        },
-        "options": {
-          "type": "options",
-          "settings": {
-            "variant_style": "swatches",
-            "hide_out_of_stock_variants": false,
-            "thumbnail_changes_variant": false,
-            "size_guide_label": "Size guide",
-            "size_guide_page": "",
-            "size_option_name": "Size",
-            "size_guide_override_heading_font_size": false,
-            "size_guide_heading_font_size": 24,
-            "margin_bottom": 20
-          }
-        },
-        "quantity": {
-          "type": "quantity",
-          "settings": {
-            "margin_bottom": 30
-          }
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_smart_checkout": false,
-            "enable_gift_card_recipient_form": false,
-            "margin_bottom": 20,
-            "override_button_colors": false,
-            "button_background_color": "#e68819",
-            "button_text_color": "#ffffff"
-          }
-        },
-        "a55b9011-1b1a-4353-9d97-7bdcd60949f2": {
-          "type": "product-description",
-          "settings": {
-            "collapsible_tab": true,
-            "icon": "none",
-            "heading": "Description",
-            "open_close_icon": "caret",
-            "open_by_default": true,
-            "margin_bottom": 0
-          }
-        },
-        "b0c19132-8e54-4664-b8ce-0a8c7f1f7737": {
-          "type": "collapsible-tab",
-          "settings": {
-            "heading": "Ingredients",
-            "open_close_icon": "caret",
-            "open_by_default": false,
-            "icon": "none",
-            "text": "<p>Share some information about your product</p>",
-            "page": "",
-            "margin_bottom": 0
-          }
-        },
-        "9c341458-2d2c-4317-a2cc-346e220f53e0": {
-          "type": "collapsible-tab",
-          "settings": {
-            "heading": "Storage",
-            "open_close_icon": "caret",
-            "open_by_default": false,
-            "icon": "none",
-            "text": "<p>Share some information about your product</p>",
-            "page": "",
-            "margin_bottom": 0
-          }
-        },
-        "b3864090-4f25-4db2-bddb-c549e9472be6": {
-          "type": "collapsible-tab",
-          "settings": {
-            "heading": "Shipping",
-            "open_close_icon": "caret",
-            "open_by_default": false,
-            "icon": "none",
-            "text": "<p>We offer free shipping on orders over $50. Orders processed here will take 5-7 business days to arrive. Delivery details will be provided in your confirmation email.</p>",
-            "page": "",
-            "margin_bottom": 40
-          }
-        },
-        "fbfe241f-1b44-41cd-ae22-e866bdad9aaf": {
-          "type": "cross-sells",
-          "settings": {
-            "title": "You may also like...",
-            "cross_sell_product_1": "",
-            "cross_sell_product_2": "",
-            "cross_sell_product_3": "",
-            "collapsible_tab": false,
-            "icon": "none",
-            "open_close_icon": "plus_minus",
-            "open_by_default": false,
-            "margin_bottom": 20
-          }
-        },
-        "4fdb087c-4728-4785-b270-a71a092b7898": {
-          "type": "social_sharing",
-          "settings": {
-            "margin_bottom": 20
-          }
-        }
-      },
-      "block_order": [
-        "star_rating_Xzpi9G",
-        "title",
-        "price",
-        "f0f0e917-92a5-4957-a68e-2d0bb38d7819",
-        "2f3ddc8d-6514-403d-a884-88c9a0294300",
-        "a7717974-ed85-4cde-80ef-4751178acf57",
-        "text_with_icon_dtPE3H",
-        "separator_j9tcaD",
-        "options",
-        "quantity",
-        "buy_buttons",
-        "a55b9011-1b1a-4353-9d97-7bdcd60949f2",
-        "b0c19132-8e54-4664-b8ce-0a8c7f1f7737",
-        "9c341458-2d2c-4317-a2cc-346e220f53e0",
-        "b3864090-4f25-4db2-bddb-c549e9472be6",
-        "fbfe241f-1b44-41cd-ae22-e866bdad9aaf",
-        "4fdb087c-4728-4785-b270-a71a092b7898"
-      ],
-      "disabled": true,
-      "settings": {
-        "enable_sticky": true,
-        "media_position": "left",
-        "image_size": "medium",
-        "image_shape": "square",
-        "show_only_variant_media": false,
-        "image-display": "thumbnails",
-        "thumbnail_position": "left",
-        "image_display_mobile": "paginated",
-        "enable_video_loop": true,
-        "enable_autoplay": false,
-        "show_video_controls": false,
-        "override_form_labels_size": false,
-        "labels_font_size": 20,
-        "app_margin_bottom": 20
-      }
-    },
     "cwc_breadcrumb": {
       "type": "CWC_breadcrumb",
       "disabled": true,
@@ -289,7 +72,10 @@
             "in_stock_text": "In stock — ships this week",
             "low_text": "Only [count] left — ships this week",
             "low_threshold": 10,
-            "sold_out_text": "Sold out — join the waitlist"
+            "sold_out_text": "Sold out — join the waitlist",
+            "temp_in_stock_text": "In stock — ships next week",
+            "temp_low_text": "Only [count] left — ships next week",
+            "temp_until": "2027-01-03"
           }
         },
         "cwc_product_buy_box_b7": {
@@ -507,7 +293,7 @@
           "type": "item",
           "settings": {
             "question": "When will this ship?",
-            "answer": "<p>Orders placed Monday through Thursday are processed and ship within 3–5 business days. Orders placed Friday through Sunday are processed the following Monday. We ship from Coronado, CA via UPS, and tracking is emailed as soon as your order leaves.</p>",
+            "answer": "<p>Orders take 1 to 3 business days to pack, then usually 3 to 6 business days to arrive with UPS Ground. We ship Monday to Thursday, so orders placed Friday to Sunday ship Monday at the earliest. We ship from Coronado, CA, and tracking is emailed as soon as your order leaves.</p>",
             "open_by_default": true
           }
         },
@@ -822,7 +608,6 @@
     }
   },
   "order": [
-    "product-form",
     "cwc_breadcrumb",
     "cwc_product_buy_box",
     "cwc_product_details",

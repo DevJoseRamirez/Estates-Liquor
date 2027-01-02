@@ -390,14 +390,17 @@
               {% liquid
                 assign stock_message = ''
                 assign stock_state = ''
+                assign stock_temp_message = ''
                 if buy_product.available == false
                   assign stock_message = block.settings.sold_out_text
                   assign stock_state = 'out'
                 elsif current_variant.inventory_management != blank and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= block.settings.low_threshold
                   assign stock_message = block.settings.low_text | replace: '[count]', current_variant.inventory_quantity
+                  assign stock_temp_message = block.settings.temp_low_text | replace: '[count]', current_variant.inventory_quantity
                   assign stock_state = 'low'
                 else
                   assign stock_message = block.settings.in_stock_text
+                  assign stock_temp_message = block.settings.temp_in_stock_text
                 endif
               %}
               {% if stock_message != blank %}
@@ -406,7 +409,18 @@
                   {{ block.shopify_attributes }}
                 >
                   <span class="cwc_product-buy-box__stock-dot" aria-hidden="true"></span>
-                  {{ stock_message }}
+                  {% comment %}
+                    The script swaps in the temporary message through its end
+                    date (page HTML can be cached), then the normal one returns.
+                  {% endcomment %}
+                  <span
+                    {% if stock_temp_message != blank and block.settings.temp_until != blank %}
+                      data-stock-temp="{{ stock_temp_message | escape }}"
+                      data-until="{{ block.settings.temp_until | strip | escape }}"
+                    {% endif %}
+                  >
+                    {{- stock_message -}}
+                  </span>
                 </p>
               {% endif %}
 
@@ -416,7 +430,8 @@
                   Delivery = processing (counted from today if ordered on a business day
                   before the cutoff, otherwise from the next business day) + UPS transit,
                   in business days. Orders only leave Mon–Thu, so one ready on a
-                  Friday ships the next Monday. Shows one fixed date (slowest or fastest case, per
+                  Friday ships the next Monday. Fri–Sun orders all count Monday as
+                  their first processing day. Shows one fixed date (slowest or fastest case, per
                   "Date Shown"). CWC_product_buy_box.js fills in the date in store
                   (Pacific) time and unhides the line; without JS it stays hidden.
                 endcomment
@@ -512,11 +527,17 @@
                 {% comment %}
                   Native details/summary: opens without JS and keeps keyboard
                   and screen reader behaviour. [processing], [transit] and
-                  [cutoff] are filled from the estimate settings above.
+                  [cutoff] are filled from the estimate settings above. The
+                  weekend line is swapped in by the script (page HTML can be
+                  cached), which also fills in [ship_day].
                 {% endcomment %}
                 <details class="cwc_product-buy-box__fulfillment-details">
                   <summary class="cwc_product-buy-box__fulfillment-summary">
-                    <span>
+                    <span
+                      {% if block.settings.fulfillment_summary_weekend != blank %}
+                        data-weekend-summary="{{ block.settings.fulfillment_summary_weekend | escape }}"
+                      {% endif %}
+                    >
                       {{- block.settings.fulfillment_summary
                         | default: 'Ships in [processing] business days'
                         | replace: '[processing]', processing_range
@@ -1468,6 +1489,28 @@
           "id": "sold_out_text",
           "label": "Sold Out Text",
           "default": "Sold out — join the waitlist"
+        },
+        {
+          "type": "header",
+          "content": "Temporary Message"
+        },
+        {
+          "type": "text",
+          "id": "temp_in_stock_text",
+          "label": "Temporary In Stock Text",
+          "info": "Replaces the in stock text until the date below"
+        },
+        {
+          "type": "text",
+          "id": "temp_low_text",
+          "label": "Temporary Low Stock Text",
+          "info": "Replaces the low stock text until the date below. Use [count] for the remaining quantity."
+        },
+        {
+          "type": "text",
+          "id": "temp_until",
+          "label": "Show Until",
+          "info": "YYYY-MM-DD, Pacific time. The normal text returns once this day ends. Leave empty to turn it off"
         }
       ]
     },
@@ -1668,7 +1711,7 @@
           "max": 23,
           "step": 1,
           "default": 16,
-          "info": "Orders after this hour, on weekends or closed dates count from the next business day. 16 = 4 PM."
+          "info": "Orders after this hour or on closed dates count from the next business day. Friday to Sunday orders all count Monday as day one. 16 = 4 PM."
         },
         {
           "type": "range",
@@ -1751,6 +1794,13 @@
           "label": "Summary Line",
           "default": "Ships Mon–Thu · allow [processing] business days for processing",
           "info": "[processing], [transit] and [total] fill in the day ranges set above"
+        },
+        {
+          "type": "text",
+          "id": "fulfillment_summary_weekend",
+          "label": "Summary Line, Weekend Orders",
+          "default": "Orders placed now ship as early as [ship_day]",
+          "info": "Replaces the summary line when an order has to wait out the weekend to ship. [ship_day] fills in the day it leaves. Leave empty to keep the regular line"
         },
         {
           "type": "text",

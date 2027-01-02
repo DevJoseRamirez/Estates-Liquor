@@ -179,66 +179,11 @@
         "padding_top": 65,
         "padding_bottom": 140
       }
-    },
-    "footer-main": {
-      "type": "footer-main",
-      "blocks": {
-        "5c637888-418b-4cc8-baea-a83083df2e8c": {
-          "type": "menu",
-          "settings": {
-            "menu_title": "Quick links",
-            "footer_linklist": "footer"
-          }
-        },
-        "social": {
-          "type": "social",
-          "settings": {
-            "social_title": "Follow us"
-          }
-        },
-        "newsletter": {
-          "type": "newsletter",
-          "settings": {
-            "newsletter_title": "Newsletter",
-            "footer_newsletter_description": "<p>Be the first to know about our biggest and best sales.</p>",
-            "buttons_style": "filled",
-            "override_button_colors": false,
-            "button_background_color": "#e68819",
-            "button_text_color": "#ffffff"
-          }
-        }
-      },
-      "block_order": [
-        "5c637888-418b-4cc8-baea-a83083df2e8c",
-        "social",
-        "newsletter"
-      ],
-      "disabled": true,
-      "settings": {
-        "alignment": "left",
-        "alignment_mobile": "center",
-        "heading_font_size": 16,
-        "color_scheme": "accent"
-      }
-    },
-    "footer-bottom": {
-      "type": "footer-bottom",
-      "disabled": true,
-      "settings": {
-        "show_methods_of_payment": true,
-        "center_content_on_desktop": false,
-        "footer_text": "",
-        "show_currency_selector": true,
-        "show_locale_selector": false,
-        "color_scheme": "accent"
-      }
     }
   },
   "order": [
     "cwc_why_estates",
     "cwc_email_signup_AzwVWa",
-    "cwc_footer_38VdLH",
-    "footer-main",
-    "footer-bottom"
+    "cwc_footer_38VdLH"
   ]
 }
